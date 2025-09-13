@@ -15,6 +15,7 @@
         </div>
     </div>
 </section> --}}
+
 {{-- <section class="about bg-white seccion-normal" id="about">
     <div class="container">
         <div class="row justify-content-center">
@@ -116,8 +117,6 @@
         </div>
     </div>
 </section> --}}
-
-
 
 {{-- <section class="seccion-fichas pb2">
     <div class="contenido-fichas">
@@ -272,7 +271,6 @@
 </section> --}}
 
 
-
 {{-- HERO --}}
 @include('web_andamios.productos.banqueteros.sbt6.components.hero_producto.hero')
 
@@ -288,6 +286,7 @@
 {{-- DROP --}}
 @include('web_andamios.productos.banqueteros.sbt6.components.drop_producto.drop')
 
+{{-- MEDIDAS --}}
 <section class="seccion-fichas">
     <div class="contenido-fichas">
         <div class="grid-flex wrapper">
@@ -309,24 +308,50 @@
                 @include('web_andamios.productos.banqueteros.sbt6.img-svg-sbt-6')
             </div>
         </div>
-        <div class="row mb-4">
+        {{-- <div class="row my-4">
 			<div class="col-12 text-center">
                 <a class="hero-btn" href="{{ url('/tienda/andamio-plegable-galvanizado-multiusos-sbt-6') }}">
 					COMPRAR AHORA</a>
 			</div>
-		</div>
+		</div> --}}
 
     </div>
 </section>
 
-{{-- SEPARADOR 2 --}}
-@include('web_andamios.productos.banqueteros.sbt6.components.separador_producto.separador')
+{{-- PAQUETES --}}
+@include('web_andamios.productos.banqueteros.sbt6.components.cards_paquetes.cards_paquetes')
+
+{{-- SEPARADOR 3 --}}
+<section class="mb-4">
+   @include('web_andamios.productos.banqueteros.sbt6.components.separador_producto.separador')
+</section>
+
+{{-- CARACTERISTICAS --}}
+@include('web_andamios.productos.banqueteros.sbt6.components.caracteristicas.caracteristicas')
+
 
 {{-- PREGUNTAS --}}
 @include('web_andamios.productos.banqueteros.sbt6.components.preguntas_producto.preguntas')
 
+{{-- CAROUSEL TESTIMONNIOS --}}
+@include('web_andamios.productos.banqueteros.sbt6.components.carousel_testimonios.carousel_testimonios')
+
+
+{{-- SEPARADOR 2 --}}
+@include('web_andamios.productos.banqueteros.sbt6.components.separador_producto.separador')
+
+
+
+{{-- IMG INTERACTIVA --}}
+@include('web_andamios.productos.banqueteros.sbt6.components.imagen_interactiva.sbt6-explainer')
+
+
+{{-- @include('web_andamios.productos.banqueteros.sbt6.components.videos_producto.videos_producto') --}}
+
+
 {{-- CAROUSEL --}}
 @include('web_andamios.productos.banqueteros.sbt6.components.carousel_marcas_producto.carousel')
+
 
 {{-- BANNER OFICIAL --}}
 @include('web_andamios.index.banner-financial')
