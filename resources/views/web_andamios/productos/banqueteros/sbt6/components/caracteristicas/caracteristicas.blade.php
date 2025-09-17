@@ -10,37 +10,37 @@
             <div class="andamios-card">
                 <i class="fas fa-hard-hat"></i>
                 <h3>Máxima Seguridad</h3>
-                <p>Diseñado con materiales de alta resistencia...</p>
+                <p>Diseñado con materiales de alta resistencia para absorber daños en obra y mantener la seguridad del usuario.</p>
             </div>
 
             <div class="andamios-card">
                 <i class="fas fa-tools"></i>
                 <h3>Fácil Montaje</h3>
-                <p>Su sistema modular permite un armado rápido...</p>
+                <p>Su sistema modular permite un armado rápido para ahorrar tiempo sin importar la circunstancia en la que se presenta.</p>
             </div>
 
             <div class="andamios-card">
                 <i class="fas fa-truck-loading"></i>
                 <h3>Ligero y Transportable</h3>
-                <p>Su peso reducido facilita el traslado...</p>
+                <p>Su peso reducido facilita el traslado de punto A al punto B sin inconvenientes que detengan el flujo laboral.</p>
             </div>
 
             <div class="andamios-card">
                 <i class="fas fa-building"></i>
                 <h3>Versatilidad</h3>
-                <p>Ideal para proyectos de construcción...</p>
+                <p>Ideal para proyectos de construcción en alturas de 20 metros y más, hasta cambiar un foco en una oficina.</p>
             </div>
 
             <div class="andamios-card">
                 <i class="fas fa-recycle"></i>
                 <h3>Durabilidad</h3>
-                <p>Fabricado en acero galvanizado...</p>
+                <p>Fabricado en acero galvanizado evitando que este se oxide y pueda resistir el pasar del tiempo</p>
             </div>
 
             <div class="andamios-card">
                 <i class="fas fa-cogs"></i>
                 <h3>Compatibilidad</h3>
-                <p>Compatible con accesorios y sistemas de altura</p>
+                <p>Compatible con accesorios y sistemas de altura para una amplia comodidad al momento de laborar en el cualquier tipo de altura.</p>
             </div>
         </div>
     </div>
@@ -52,7 +52,7 @@
     .andamios-section {
         /* background: rgba(12, 50, 132, 0.795); */
         /* Azul con opacidad */
-        padding: 4rem 1.5rem;
+        /* padding: 4rem 1.5rem; */
         margin: 4rem 1.5rem;
         text-align: center;
         border-radius: 1rem;

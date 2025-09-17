@@ -5,7 +5,7 @@
     <image overflow="visible" width="735" height="1023" xlink:href="{{url('web/img/andamios/psvgs/medidas-sbt-6.png')}}"  transform="matrix(1.0774 0 0 1.0774 193.2119 118.0688)">
 	</image>
 	<g id="MEDIDAS_1_">
-		<g class="groups" id="longitud">
+		<g class="groups grupo-activo" id="longitud">
 			<path fill="none" stroke="#000000" stroke-width="3" stroke-miterlimit="10" d="M510.693,1133.782
 				c82.251,42.983,158.835,86.046,239.781,130.293"/>
 			<path fill="none" stroke="#000000" stroke-width="3" stroke-miterlimit="10" d="M188.38,986.59
@@ -25,7 +25,7 @@
 				c-41.307,49.283-81.813,100.362-123.774,152.177"/>
 			<text id="TXT_ANCHO_2_" transform="matrix(1 0 0 1 929.6074 1220.9805)" font-family="'Futura-Bold'" font-size="46.2565">0.82m</text>
 		</g>
-		<g id="altura" class="groups  grupo-activo">
+		<g id="altura" class="groups">
 			
 				<line fill="none" stroke="#000000" stroke-width="4" stroke-miterlimit="10" x1="156.132" y1="201.762" x2="169.562" y2="909.334"/>
 			<polygon stroke="#000000" stroke-width="3" stroke-miterlimit="10" points="167.587,209.778 144.677,211.145 155.319,192.378 			

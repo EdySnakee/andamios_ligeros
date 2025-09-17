@@ -56,7 +56,7 @@
                             Meyerbeer 131-137, Vallejo Poniente, Gustavo A. Madero, Ciudad de México<br>
                             07790  CDMX</a>
                         </p>
-                        <p class="item-contact"
+                        {{-- <p class="item-contact"
                             style="cursor: pointer; font-size: 17px; transition: color 0.3s, transform 0.3s;"
                             onmouseover="this.style.color='#ffbb01'; this.style.transform='scale(1.1)';"
                             onmouseout="this.style.color=''; this.style.transform='';">
@@ -66,7 +66,7 @@
                             href="https://maps.app.goo.gl/TsitjFRjoW6wZ9fV9">
                             Prol. Av. Tepeyac 268, Col. Paraíso Colli,<br>
                             45069 Guadalajara, Jal.</a>
-                        </p>
+                        </p> --}}
                     </div>
 
                 </div>

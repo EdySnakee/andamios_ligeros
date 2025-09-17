@@ -297,9 +297,9 @@
                     </div>
                 </div>
                 <ul>
-                    <li><a href="#" class="btn-med active-med" attr-med="altura">Altura</a></li>
+                    <li><a href="#" class="btn-med " attr-med="altura">Altura</a></li>
                     <li><a href="#" class="btn-med" attr-med="ancho">Ancho</a></li>
-                    <li><a href="#" class="btn-med" attr-med="longitud">Longitud</a></li>
+                    <li><a href="#" class="btn-med active-med" attr-med="longitud">Longitud</a></li>
                 </ul>
             </div>
         </div>
@@ -325,6 +325,10 @@
 <section class="mb-4">
    @include('web_andamios.productos.banqueteros.sbt6.components.separador_producto.separador')
 </section>
+
+{{-- GIF DEL PRODUCTO --}}
+@include('web_andamios.productos.banqueteros.sbt6.components.gif_producto.gif-producto')
+
 
 {{-- CARACTERISTICAS --}}
 @include('web_andamios.productos.banqueteros.sbt6.components.caracteristicas.caracteristicas')
