@@ -1,6 +1,6 @@
 <section class="andamios-section">
     <div class="max-w-2xl mx-auto text-center">
-        <h2>Andamio SBT-6</h2>
+        {{-- <h2>Andamio SBT-6</h2> --}}
         <p>
             Nuestro modelo <span class="font-semibold">SBT-6</span>
             está diseñado para ser resistencia en cada proyecto. Conoce sus beneficios principales:
@@ -50,10 +50,6 @@
 <style>
     /* Sección general */
     .andamios-section {
-        /* background: rgba(12, 50, 132, 0.795); */
-        /* Azul con opacidad */
-        /* padding: 4rem 1.5rem; */
-        margin: 4rem 1.5rem;
         text-align: center;
         border-radius: 1rem;
     }

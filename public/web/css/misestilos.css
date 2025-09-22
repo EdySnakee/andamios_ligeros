@@ -2077,7 +2077,7 @@ div#materiales-longit {
 }
 
 .cont-img-svg svg {
-    width: 40vw;
+    width: 37vw;
     height: auto;
     z-index: 2
 }
@@ -2113,7 +2113,7 @@ div#materiales-longit {
 }
 
 .seccion-fichas {
-    padding: 2.5vw 0 0;
+    /* padding: 2.5vw 0 0; */
     position: relative
 }
 

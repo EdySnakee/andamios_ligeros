@@ -50,8 +50,8 @@
                         <div id="collapseOne" class="collapse show" aria-labelledby="headingOne"
                             data-parent="#accordionExample">
                             <div class="card-body" data-aos="fade-up" data-aos-anchor-placement="center-bottom">
-                                <p>
-                                    Con una altura máxima de 1.6 metros y una capacidad de carga de hasta 500 kg,
+                                <p style="text-align: justify;">
+                                    Con una altura de 1.6 metros y una capacidad de carga de hasta 500 kg,
                                     nuestros andamios ligeros SBT-6 te permiten trabajar en diferentes áreas y realizar
                                     una amplia variedad de tareas. Además, su diseño sencillo y fácil de montar te
                                     permite ahorrar tiempo y ser más eficiente en tu trabajo.
@@ -61,19 +61,24 @@
                         <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo"
                             data-parent="#accordionExample">
                             <div class="card-body" data-aos="fade-up" data-aos-anchor-placement="center-bottom">
-                                <p>Tubería de Acero Galvanizado de Alta Resistencia:
+                                <p style="text-align: justify">Tubería de Acero Galvanizado de Alta Resistencia:
                                     Fabricada en acero galvanizado de 1 1/2 pulgadas, esta tubería es la columna
                                     vertebral de cualquier estructura confiable. Su soldadura con tecnología de
                                     microalambre garantiza una unión sólida y duradera, mientras que su acabado
-                                    electrogalvanizado añade una capa de protección contra la corrosión, asegurando un
-                                    rendimiento óptimo en cualquier condición climática.</p>
+                                    electrogalvanizado añade una capa de protección contra la corrosión.</p>
                             </div>
                         </div>
                         <div id="collapseTree" class="collapse" aria-labelledby="headingTwo"
                             data-parent="#accordionExample">
                             <div class="card-body" data-aos="fade-up" data-aos-anchor-placement="center-bottom">
                                 {{-- <h3>Descargar ficha tecnica</h3> --}}
-                                <button id="open_ficha" attr-ficha="andamios-ligeros-galvanizados-baqueteros-plegables-SBT-6.pdf"
+                                <p style="text-align: justify">
+                                    Accede a la ficha técnica oficial de este andamio, homologado bajo normas vigentes y
+                                    respaldado con memoria de cálculo y análisis estructurales que garantizan seguridad,
+                                    resistencia y cumplimiento normativo en cada proyecto.
+                                </p>
+                                <button id="open_ficha"
+                                    attr-ficha="andamios-ligeros-galvanizados-baqueteros-plegables-SBT-6.pdf"
                                     class="btn btn-primary modern-btn">Descarga ficha
                                     tecnica</button>
                             </div>

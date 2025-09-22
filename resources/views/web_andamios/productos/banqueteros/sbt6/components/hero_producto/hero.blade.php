@@ -16,7 +16,7 @@
     .hero-producto-img,
     .hero-titulo,
     .hero-btn {
-        width: 100%;
+        width: 90%;
     }
 
     .hero-producto-img {
@@ -32,8 +32,18 @@
         box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.46);
         animation: btnhero 1.5s ease-out infinite;
         width: min(80%, 400px);
-        padding: 10px 0px;
+        padding: 11px 71px;
         text-align: center;
+    }
+
+    .hero-descripcion {
+        margin-top: 22px;
+        font-size: 24px;
+        text-align: center;
+        max-width: 1412px;
+        line-height: 1.4;
+        color: #FFBB00;
+        font-weight: 800;
     }
 
     .hero-img-bg {
@@ -121,17 +131,26 @@
 <section class="hero-section">
     <div class="hero-izquierda" data-aos="zoom-out-right" data-aos-offset="300">
         <img class="hero-producto-img mobile"
-        src="{{ url('web/img/andamios/andamios-plegables-multiusos-galvanizados.webp') }}">
+            src="{{ url('web/img/andamios/andamios-plegables-multiusos-galvanizados.webp') }}">
         <img class="hero-titulo" src="{{ url('web/img/titulo-andamio-plegable-nor.png') }}" alt="">
-        <a class="hero-btn" href="{{ url('/promociones/promo-mayo-2025-3100') }}">
-            COMPRAR AHORA</a>
-        {{-- <a id="comprar" href="#" class="hero-btn">
-            COTIZAR AHORA</a> --}}
+        <div style="margin: 40px 0px;"  >
+
+            <a class="hero-btn" href="{{ url('/promociones/promocion-andamio-ligero-plegable-sbt6') }}">
+                COMPRAR AHORA</a>
+        </div>
+
+        <p class="hero-descripcion">
+            Conoce nuestra linea más exclusiva de
+            andamios ligeros con bisagra integrada, los
+            más prácticos, versátiles y fáciles
+            de utilizar<b style="color: blue"> Andamios plegables</b>.
+        </p>
     </div>
     <div class="hero-derecha desktop">
-        <div class="hero-img-bg" data-aos="fade-down" data-aos-offset="300" >
-            <img class="hero-producto-img" src="{{ url('web/img/andamios/andamios-plegables-multiusos-galvanizados.webp') }}"
-            alt="Andamios Ligeros Galvanizados Plegables">
+        <div class="hero-img-bg" data-aos="fade-down" data-aos-offset="300">
+            <img class="hero-producto-img"
+                src="{{ url('web/img/andamios/andamios-plegables-multiusos-galvanizados.webp') }}"
+                alt="Andamios Ligeros Galvanizados Plegables">
         </div>
     </div>
 </section>

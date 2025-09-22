@@ -64,7 +64,10 @@
                         <div id="one" class="panel-collapse collapse show" aria-labelledby="one"
                             data-parent="#accordion-1" style="">
                             <div class="panel-body">
-                                <p>Con una altura máxima de 1.6 metros y una capacidad de carga de hasta 500 kg</p>
+                                <p>Con una altulra de 1.6 metros y una capacidad de carga de hasta 800 kg
+                                    nuestros andamios ligeros SBT-6 te permiten trabajar en diferentes áreas y
+                                    realizar una amplia variedad de tareas.
+                                </p>
                             </div>
                         </div>
                     </div>
