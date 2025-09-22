@@ -10,7 +10,7 @@
                         <ul class="testimonial-list">
                             <li>
                                 <div class="card card_caracteristicas p-3 " data-toggle="collapse"
-                                    data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne"
+                                    data-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne"
                                     data-aos="fade-right" data-aos-offset="100" data-aos-easing="ease-in-sine">
                                     <div class="d-flex flex-row align-items-center">
                                         <img src="https://img.icons8.com/?size=100&id=DD7ChOITzFAz&format=png&color=000000"
@@ -41,13 +41,24 @@
                                     </div>
                                 </div>
                             </li>
+                            <li>
+                                <div class="card card_caracteristicas p-3" data-toggle="collapse"
+                                    data-target="#collapseFour" aria-expanded="true" aria-controls="collapseFour"
+                                    data-aos="fade-right" data-aos-offset="100" data-aos-easing="ease-in-sine">
+                                    <div class="d-flex flex-row align-items-center">
+                                        <img src="https://img.icons8.com/material-outlined/48/magazine--v1.png?color=1E3A8A"
+                                            width="50" class="mr-2" alt="Revista digital">
+                                        <span class="font-weight-normal">Revista digital</span>
+                                    </div>
+                                </div>
+                            </li>
                         </ul>
                     </div>
                 </div>
 
                 <div class="col-md-6">
                     <div class="p-1">
-                        <div id="collapseOne" class="collapse show" aria-labelledby="headingOne"
+                        <div id="collapseOne" class="collapse" aria-labelledby="headingOne"
                             data-parent="#accordionExample">
                             <div class="card-body" data-aos="fade-up" data-aos-anchor-placement="center-bottom">
                                 <p style="text-align: justify;">
@@ -71,7 +82,6 @@
                         <div id="collapseTree" class="collapse" aria-labelledby="headingTwo"
                             data-parent="#accordionExample">
                             <div class="card-body" data-aos="fade-up" data-aos-anchor-placement="center-bottom">
-                                {{-- <h3>Descargar ficha tecnica</h3> --}}
                                 <p style="text-align: justify">
                                     Accede a la ficha técnica oficial de este andamio, homologado bajo normas vigentes y
                                     respaldado con memoria de cálculo y análisis estructurales que garantizan seguridad,
@@ -81,6 +91,14 @@
                                     attr-ficha="andamios-ligeros-galvanizados-baqueteros-plegables-SBT-6.pdf"
                                     class="btn btn-primary modern-btn">Descarga ficha
                                     tecnica</button>
+                            </div>
+                        </div>
+                        <div id="collapseFour" class="collapse show" aria-labelledby="headingFour"
+                            data-parent="#accordionExample">
+                            <div class="card-body" data-aos="fade-up" data-aos-anchor-placement="center-bottom">
+                                <iframe allowfullscreen="allowfullscreen" allow="clipboard-write" scrolling="no"
+                                    class="fp-iframe" src="https://heyzine.com/flip-book/6e2d28d457.html"
+                                    style="border: 0px solid lightgray; width: 100%; height: 400px;"></iframe>
                             </div>
                         </div>
                     </div>

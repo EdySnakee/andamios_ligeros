@@ -2,7 +2,7 @@
     /* ===== Hotspots CSS sin Tailwind ===== */
     .sbt6-wrap {
         max-width: 960px;
-        margin: 24px auto;
+        margin: 4px auto;
         padding: 0 12px;
         position: relative
     }
@@ -253,7 +253,7 @@
 <div class="sbt6-sheet" id="sbt6-sheet" aria-hidden="true">
     <h4 id="sbt6-sheet-title"></h4>
     <p id="sbt6-sheet-desc"></p>
-    <button class="sbt6-close" type="button" id="sbt6-sheet-close">Cerrar</button>
+    {{-- <button class="sbt6-close" type="button" id="sbt6-sheet-close">Cerrar</button> --}}
 </div>
 
 <script>
