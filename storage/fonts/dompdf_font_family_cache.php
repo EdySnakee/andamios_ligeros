@@ -78,12 +78,12 @@
     'normal' => $rootDir . '/lib/fonts/DejaVuSerif',
   ),
   'centurygothic' => array(
-    'normal' => $fontDir . '/centurygothic-normal_7481658edc8e2e7fae4642451a15e8db',
+    'normal' => $fontDir . '/centurygothic-normal_827b4acd0f5760f741b61bedf9f0cb37',
   ),
   'centurygothicbold' => array(
     'normal' => $fontDir . '/centurygothicbold-normal_58348b4f3b7e4ad5427bc44b6416b963',
   ),
   'boldfont' => array(
-    'normal' => $fontDir . '/boldfont-normal_58348b4f3b7e4ad5427bc44b6416b963',
+    'normal' => $fontDir . '/boldfont-normal_89b8c9b887db54c558b6be6ef132e10b',
   ),
 ) ?>

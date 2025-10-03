@@ -10,7 +10,7 @@
             <div class="col-12 col-md-6 col-lg-4 mb-4">
                 <div class="ratio ratio-9x16 shadow rounded overflow-hidden">
                     <video controls playsinline preload="none"
-                        poster="/web/img/andamios/SBT-6/portadas_videos/port-1.jpeg" class="lazy-video w-100 h-100">
+                        poster="/web/img/andamios/SBT-6/portadas_videos/port-5.jpeg" class="lazy-video w-100 h-100">
                         <source data-src="/web/img/andamios/SBT-6/videos/vid-01.mp4" type="video/mp4">
                     </video>
                 </div>
@@ -30,7 +30,7 @@
             <div class="col-12 col-md-6 col-lg-4 mb-4">
                 <div class="ratio ratio-9x16 shadow rounded overflow-hidden">
                     <video controls playsinline preload="none"
-                        poster="/web/img/andamios/SBT-6/portadas_videos/port-3.jpeg" class="lazy-video w-100 h-100">
+                        poster="/web/img/andamios/SBT-6/portadas_videos/port-6.jpeg" class="lazy-video w-100 h-100">
                         <source data-src="/web/img/andamios/SBT-6/videos/vid-v-03.mp4" type="video/mp4">
                     </video>
                 </div>
@@ -60,7 +60,7 @@
             <div class="col-12 col-md-6 col-lg-4 mb-4">
                 <div class="ratio ratio-9x16 shadow rounded overflow-hidden">
                     <video controls playsinline preload="none"
-                        poster="/web/img/andamios/SBT-6/portadas_videos/port-6.jpeg" class="lazy-video w-100 h-100">
+                        poster="/web/img/andamios/SBT-6/portadas_videos/port-1.jpeg" class="lazy-video w-100 h-100">
                         <source data-src="/web/img/andamios/SBT-6/videos/vid-v-06.mp4" type="video/mp4">
                     </video>
                 </div>

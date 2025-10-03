@@ -27,11 +27,11 @@
 
                         <div class="col-12 col-md-6 col-lg-3 mb-3">
                             <div class="testimonial-card text-center animable">
-                                <img src="https://randomuser.me/api/portraits/women/44.jpg" class="testimonial-img"
+                                <img src="/web/img/andamios/SBT-6/logos_compani/casitas.png" class="testimonial-img"
                                     alt="Cliente 2">
                                 <div class="stars">⭐⭐⭐⭐⭐</div>
-                                <p>“El modelo SBT-6 es perfecto para mis obras, ligero y resistente.”</p>
-                                <h6 class="text-warning mt-3">María Gómez</h6>
+                                <p>“Su peso reducido y sistema plegable nos permiten moverlos fácilmente entre frentes de trabajo.”</p>
+                                <h6 class="text-warning mt-3">Constructora Altavia</h6>
                             </div>
                         </div>
 
@@ -47,11 +47,11 @@
 
                         <div class="col-12 col-md-6 col-lg-3 mb-3 d-none d-lg-block">
                             <div class="testimonial-card text-center animable">
-                                <img src="https://randomuser.me/api/portraits/women/12.jpg" class="testimonial-img"
+                                <img src="/web/img/andamios/SBT-6/logos_compani/construc2.png" class="testimonial-img"
                                     alt="Cliente 4">
                                 <div class="stars">⭐⭐⭐⭐⭐</div>
-                                <p>“Durabilidad impresionante, lo usamos diario.”</p>
-                                <h6 class="text-warning mt-3">Ana Martínez</h6>
+                                <p>“En proyectos de altura siempre buscamos seguridad y practicidad. Estos andamios nos han dado la confianza”</p>
+                                <h6 class="text-warning mt-3">Obras & Infraestructura MX</h6>
                             </div>
                         </div>
                     </div>
@@ -72,11 +72,11 @@
 
                         <div class="col-12 col-md-6 col-lg-3 mb-3">
                             <div class="testimonial-card text-center animable">
-                                <img src="https://randomuser.me/api/portraits/women/22.jpg" class="testimonial-img"
+                                <img src="/web/img/andamios/SBT-6/logos_compani/conustro.png" class="testimonial-img"
                                     alt="Cliente 6">
                                 <div class="stars">⭐⭐⭐⭐</div>
-                                <p>“La seguridad del SBT-6 es incomparable, me da tranquilidad.”</p>
-                                <h6 class="text-warning mt-3">Sofía Torres</h6>
+                                <p>“Los usamos tanto en interiores como en exteriores. Son resistentes y versátiles, incluso en proyectos grandes.”</p>
+                                <h6 class="text-warning mt-3">Grupo Edifica</h6>
                             </div>
                         </div>
 
@@ -92,28 +92,17 @@
 
                         <div class="col-12 col-md-6 col-lg-3 mb-3 d-none d-lg-block">
                             <div class="testimonial-card text-center animable">
-                                <img src="https://randomuser.me/api/portraits/women/29.jpg" class="testimonial-img"
+                                <img src="/web/img/andamios/SBT-6/Andamio-Ligero-SBT6.png" class="testimonial-img"
                                     alt="Cliente 8">
                                 <div class="stars">⭐⭐⭐⭐⭐</div>
-                                <p>“Prácticos y resistentes, justo lo que necesitábamos.”</p>
-                                <h6 class="text-warning mt-3">Fernanda Silva</h6>
+                                <p>“Son de esos productos que se recomiendan solos. Los clientes vuelven por más módulos y accesorios”</p>
+                                <h6 class="text-warning mt-3">Distribuidora Construmax</h6>
                             </div>
                         </div>
                     </div>
                 </div>
 
             </div>
-
-            <!-- Controles -->
-            {{-- <a class="carousel-control-prev" href="#testimoniosCarousel" role="button" data-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="sr-only">Anterior</span>
-            </a>
-            <a class="carousel-control-next" href="#testimoniosCarousel" role="button" data-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="sr-only">Siguiente</span>
-            </a> --}}
-
         </div>
     </div>
 
@@ -128,9 +117,7 @@
             background: #1E3A8A;
             padding: 2rem 1.5rem;
             border-radius: 1.25rem;
-            /* box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); */
             min-height: 260px;
-            /* opacity: 0; */
             transform: translateY(20px);
         }
 
@@ -218,17 +205,14 @@
                 });
             }
 
-            // 1) Animar al terminar cada slide
             $car.on('slid.bs.carousel', function() {
                 play($(this).find('.carousel-item.active'));
             });
 
-            // 2) Animar el primer slide en carga
             $(function() {
                 play($car.find('.carousel-item.active'));
             });
 
-            // 3) Swipe táctil (Bootstrap 4 no lo incluye)
             var startX = null,
                 threshold = 50;
             $car.on('touchstart', function(e) {

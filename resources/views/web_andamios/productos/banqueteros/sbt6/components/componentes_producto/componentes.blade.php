@@ -5,8 +5,8 @@
         <div class="row comp-row">
             <!-- Niples -->
             <div class="col-6 col-lg-20 mb-3">
-                <a target="new" class="comp-card d-flex h-100"
-                    href="http://app_andamios.test/tienda/juego-de-4-niples-de-ensamblaje-para-andamio-ligero"
+                <a target="_blank" class="comp-card d-flex h-100"
+                    href="https://andamiosligeros.com/tienda/juego-de-4-niples-de-ensamblaje-para-andamio-ligero"
                     aria-label="Ver Niples de conexión">
                     <div class="comp-figure">
                         <div class="ratio ratio-4x3">
@@ -23,7 +23,7 @@
 
             <!-- Ruedas -->
             <div class="col-6 col-lg-20 mb-3">
-                <a target="new" class="comp-card d-flex h-100"
+                <a target="_blank" class="comp-card d-flex h-100"
                     href="https://andamiosligeros.com/tienda/juego-de-rueda-para-andamio"
                     aria-label="Ver Ruedas con freno">
                     <div class="comp-figure">
@@ -40,7 +40,7 @@
 
             <!-- Plataformas -->
             <div class="col-6 col-lg-20 mb-3">
-                <a class="comp-card d-flex h-100"
+                <a target="_blank" class="comp-card d-flex h-100"
                     href="https://andamiosligeros.com/tienda/plataforma-metalica-de-1.60m-x-.20m"
                     aria-label="Ver Plataforma metálica">
                     <div class="comp-figure">
@@ -58,7 +58,7 @@
 
             <!-- Charolas -->
             <div class="col-6 col-lg-20 mb-3">
-                <a target="new" class="comp-card d-flex h-100"
+                <a target="_blank" class="comp-card d-flex h-100"
                     href="https://andamiosligeros.com/tienda/charola-repisa-para-andamio-ligero-plegable-multiusos-sbt-8"
                     aria-label="Ver Charola para herramientas">
                     <div class="comp-figure">
@@ -76,7 +76,7 @@
 
             <!-- Barandales -->
             <div class="col-6 col-lg-20 mb-3">
-                <a target="new" class="comp-card d-flex h-100"
+                <a target="_blank" class="comp-card d-flex h-100"
                     href="https://andamiosligeros.com/tienda/barandal-plegable-para-andamios-spl-5"
                     aria-label="Ver Barandal STP-5">
                     <div class="comp-figure">
@@ -93,7 +93,7 @@
 
             <!-- Escalera -->
             <div class="col-6 col-lg-20 mb-3">
-                <a target="new" class="comp-card d-flex h-100"
+                <a target="_blank" class="comp-card d-flex h-100"
                     href="https://andamiosligeros.com/tienda/escalera-para-andamio"
                     aria-label="Ver Barandal STP-5">
                     <div class="comp-figure">
