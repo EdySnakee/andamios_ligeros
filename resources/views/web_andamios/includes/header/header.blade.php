@@ -74,7 +74,8 @@
             </div>
 
             {{-- boton de catalogo --}}
-            <button class="nav-minicart-btn" id="miniCarrito" onclick="window.open('{{ url('https://andamiosligeros.com/catalogo-virtual-andamios-ligeros') }}', '_blank')">
+            <button class="nav-minicart-btn" id="miniCarrito"
+                onclick="window.open('{{ url('https://andamiosligeros.com/catalogo-virtual-andamios-ligeros') }}', '_blank')">
                 <img src="{{ url('web/img/catalog.png') }}" width="30" alt="catalogo">
             </button>
 
@@ -86,7 +87,7 @@
                     </span>
                 </span>
             </button>
-            
+
         </div>
 
         {{-- OPCIONES DE LA NAVBAR (SUPERMENÚ) --}}
@@ -104,25 +105,31 @@
                     <a href="{{ route('web_stp4') }}">Andamio STP-4 <i class="fa fa-certificate"
                             aria-hidden="true"></i></a>
                     <a href="{{ url('/tienda/andamio-plegable-galvanizado-multiusos-stp-5') }}">Andamio STP-5 </a>
-                </section>
-                <section class="supermenu-categoria">
-                    <h3>Banqueteros</h3>
+                      <h3>Banqueteros</h3>
                     <a href="{{ url('/andamios-ligeros-galvanizados-baqueteros-5-peldanos-SBT1') }}">Andamio
                         SBT-1</a>
                     <a href="{{ url('/andamios-ligeros-galvanizados-baqueteros-4-peldanos-SBT2') }}">Andamio
                         SBT-2</a>
                     <a href="{{ url('/andamios-ligeros-galvanizados-baqueteros-SBT4') }}">
-                    Andamio SBT-4 <i class="fa fa-certificate" aria-hidden="true"></i></a>
+                        Andamio SBT-4 <i class="fa fa-certificate" aria-hidden="true"></i></a>
                     <a href="{{ url('/andamios-plegables-multiusos-galvanizados') }}">Andamio SBT-6 <i
                             class="fa fa-certificate" aria-hidden="true"></i></a>
                 </section>
                 <section class="supermenu-categoria">
-                    <h3>Barandales</h3>
-                    <a href="{{ url('/tienda/barandal-tradicional-spl-1') }}">Tradicional SPL-1 <i class="fa fa-certificate" aria-hidden="true"></i></a>
-                    <a href="{{ url('/tienda/barandal-plafonero-spl-2') }}">Plafonero SPL-2</a>
-                    <a href="{{ url('/tienda/barandal-spl-3') }}">Banquetero SPL-3  </a>
-                    {{-- <a href="{{ url('/tienda/barandal-plegable-para-andamios-spl-5') }}">Plafonero Banq SPL-4 <i class="fa fa-certificate" aria-hidden="true"></i></a> --}}
-                    <a href="{{ url('/tienda/barandal-plegable-para-andamios-spl-5') }}">Plegable SPL-5 <i class="fa fa-certificate" aria-hidden="true"></i></a>
+                    <h3>Vallas</h3>
+                    <a href="{{ url('tienda/valla-galvanizada-deportiva-vrs-2-carrera') }}">Valla Metálica VRS-2</a>
+                    <a href="{{ url('tienda/valla-metalica-galvanizada-vrt-5-de-2.00m-de-largo-con-senalamiento') }}">Valla Metálica VRT-5</a>
+                    <a href="{{ url('tienda/valla-metalica-galvanizada-vrt-6-de-2.00m-de-largo-con-senalamiento') }}">Valla Metálica VRT-6 <i class="fa fa-certificate" aria-hidden="true"></i></a>
+                    <a href="{{ url('tienda/valla-metalica-de-seguridad-ligera-portatil-con-barrera-de-seguridad-de-1.50-metros') }}">Valla Metálica 1.50m</a>
+                    <a href="{{ url('tienda/valla-metalica-de-seguridad-ligera-portatil-con-barrera-de-seguridad-de-2-metros') }}">Valla Metálica de 2m</a>
+                </section>
+                <section class="supermenu-categoria">
+                    <h3>Escenarios</h3>
+                    <a href="{{ url('/tienda/tarima-para-escenario') }}">Tarima Para Escenario <i class="fa fa-certificate" aria-hidden="true"></i></a>
+                    <a href="{{ url('tienda/andamio-para-tarima-tipo-c-de-60cm') }}">Andamio para tarima TIPO-C</a>
+                    <a href="{{ url('tienda/andamio-tijera-tipo-c-para-escenario-de-1m-de-alto') }}">Andamio Tijera TIPO-C</a>
+                    <a href="{{ url('tienda/corona-de-union-para-tarimas') }}">Corona de Unión</a>
+                
                 </section>
 
                 <section class="supermenu-categoria supermenu-categoria-chingones">

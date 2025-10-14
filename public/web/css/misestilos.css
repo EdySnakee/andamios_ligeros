@@ -1334,7 +1334,7 @@ div#materiales-longit {
 
 .col-footer {
     width: 33.33%;
-    padding: 0 1em;
+    /* padding: 0 1em; */
 }
 
 .info-politicas li {
@@ -3079,3 +3079,61 @@ tspan {
         display: none;
     }
 }
+
+    /* ICONOS SOCIALES FOOTER*/
+    .col-footer.colf-2 .footer-social {
+        margin-top: 14px;
+    }
+
+    .col-footer.colf-2 .social-links {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+
+    .col-footer.colf-2 .social-links li {
+        margin: 0;
+    }
+
+    .col-footer.colf-2 .social-links a {
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #fff;
+        color: #1E3A8A;
+        text-decoration: none;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, .08);
+        transition: transform .2s ease, background .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+
+    .col-footer.colf-2 .social-links a:hover {
+        transform: translateY(-2px);
+        background: #ffbb01;
+        color: #111;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, .12);
+    }
+
+    .col-footer.colf-2 .social-links i {
+        font-size: 22px;
+        line-height: 1;
+    }
+
+    @media (max-width:576px) {
+        .col-footer.colf-2 .social-links a {
+            width: 36px;
+            height: 36px;
+        }
+
+        .col-footer.colf-2 .social-links i {
+            font-size: 16px;
+        }
+    }
+    /* FIN  */
