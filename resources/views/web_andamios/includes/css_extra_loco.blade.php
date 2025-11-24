@@ -335,6 +335,62 @@
 
     /* FIN ESTILOS CARRITO */
 
+    /* DETALLE PRODUCTO TIENDA */
+    .video-card {
+        max-width: 80%;
+        background: #fff;
+        border-radius: 14px;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, .08);
+        padding: 7px;
+        transition: transform .18s ease, box-shadow .18s ease;
+        border: 1px solid rgba(248, 240, 21, 0.12);
+    }
+
+    .video-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, .12);
+    }
+
+    .video-vertical {
+        position: relative;
+        width: 100%;
+        border-radius: 12px;
+        overflow: hidden;
+        background: linear-gradient(180deg, rgba(152, 139, 63, 0.08), rgba(152, 146, 63, 0.02));
+        border: 3px solid rgba(151, 144, 62, 0.2);
+    }
+
+    .video-vertical::before {
+        content: "";
+        display: block;
+        padding-top: 177.78%;
+    }
+
+    .video-vertical__media {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    @media (max-width: 575.98px) {
+
+        .video-card {
+            max-width: 100%;
+        }
+
+        .ra-videos .section-title {
+            font-size: 1.4rem;
+        }
+
+        .video-card {
+            padding: 12px;
+        }
+    }
+
+    /* FIN */
+
     .cont-img-activa {
         width: 100%;
         padding: 1em 10em;
@@ -367,7 +423,7 @@
 
     .price .sale {
         order: 2;
-        font-size: .9em;
+        font-size: 1.7em;
         font-weight: 600;
     }
 

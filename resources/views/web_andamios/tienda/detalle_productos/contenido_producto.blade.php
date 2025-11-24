@@ -1,5 +1,5 @@
 <div class="container-md cont-princ-product shadow">
-        {{-- SCRIPT PARA TIKTOK --}}
+    {{-- SCRIPT PARA TIKTOK --}}
     @if ($info_producto->id_product == 1)
         <script>
             ttq.track('ViewContent', {
@@ -44,7 +44,7 @@
                 value: '{{ $value }}'
             });
         </script>
-        
+
         @if ($info_producto->id_product == 1)
             <script>
                 ttq.track('AddToCart', {
@@ -59,12 +59,15 @@
             </script>
         @endif
     @endif
+
     <div class="row">
-        <div class="col-md-5"></div>
-        <div class="col-md-7">
+        {{-- titulo --}}
+        <div class="col-md-12">
             <h1 class="mb-0 font-weight-bold text-7">{{ $info_producto->post_titulo }}</h1>
         </div>
-        <div class="col-md-5 mb-5 mb-md-0">
+
+        {{-- galeria --}}
+        <div class="col-md-6 mb-md-0">
             <div class="thumb-gallery-wrapper">
 
                 <div class="thumb-gallery-detail owl-carousel owl-theme manual nav-inside nav-style-1 nav-dark mb-3">
@@ -97,12 +100,40 @@
                 </div>
             </div>
         </div>
+
+        @if ($info_producto->id_product == 42)
+            <!-- Video 1 -->
+            <div class="col-md-6">
+                <script>
+                    console.log('si ->'
+                        '$info_producto')
+                </script>
+                <div class="entry-summary position-relative">
+                    <div class="video-card">
+                        <div class="video-vertical">
+                            <video class="video-vertical__media" controls preload="metadata"
+                                poster="{{ url('/web/videos-productos/portadas/portada001.png') }}">
+                                <source src="{{ url('/web/videos-productos/Video-Tarimas-Andamio-Ligeros.mp4') }}"
+                                    type="video/mp4">
+                                Tu navegador no soporta el video.
+                            </video>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @endif
+
+
+        {{-- realidad virtual --}}
         @if (!empty($info_producto->ar_enlace))
             <a class="boton-amarillo ar-button" href="{{ $info_producto->ar_enlace }}" target="_blank">
                 VER EN REALIDAD AUMENTADA
             </a>
         @endif
-        <div class="col-md-7">
+
+        {{-- Informacion --}}
+        <div class="{{ isset($info_producto) && $info_producto->id_product == 42 ? 'col-md-12' : 'col-md-6' }}">
+
             <div class="entry-summary position-relative">
 
                 <div class="divider divider-small">
@@ -233,6 +264,8 @@
             </div>
         </div>
     </div>
+
+    {{-- descripcion --}}
     <div class="row mb-4 mt-3em">
         <div class="col">
             <div id="description" class="tabs tabs-simple tabs-simple-full-width-line tabs-product tabs-dark mb-2">
@@ -266,4 +299,5 @@
             </div>
         </div>
     </div>
+
 </div>
