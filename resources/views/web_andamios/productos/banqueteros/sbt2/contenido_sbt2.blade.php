@@ -23,10 +23,10 @@
 @include('web_andamios.productos.banqueteros.sbt6.components.bondades_producto.bondades')
 
 {{-- GALERIA --}}
-@include('web_andamios.productos.banqueteros.sbt6.components.galeria_producto.galeria')
+@include('web_andamios.productos.banqueteros.sbt2.galeria_producto.galeria')
 
 {{-- DROP --}}
-@include('web_andamios.productos.banqueteros.sbt6.components.drop_producto.drop')
+@include('web_andamios.productos.banqueteros.sbt2.drop_producto.drop')
 
 {{-- GIF DEL PRODUCTO --}}
 @include('web_andamios.productos.banqueteros.sbt6.components.gif_producto.gif-producto')
@@ -103,7 +103,7 @@
 
 
 {{-- PREGUNTAS --}}
-@include('web_andamios.productos.banqueteros.sbt6.components.preguntas_producto.preguntas')
+@include('web_andamios.productos.banqueteros.sbt2.preguntas_producto.preguntas')
 
 
 {{-- CAROUSEL TESTIMONNIOS --}}
