@@ -254,6 +254,7 @@
                             @endif
                         </div>
                         <button type="submit" class="boton-amarillo producto-atc">Agregar al carrito</button>
+                        <button type="submit" class="boton-azul producto-atc">Comprar ahora</button>
                     </form>
                 @endif
                 <hr>
