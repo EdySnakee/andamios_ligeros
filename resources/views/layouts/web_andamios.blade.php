@@ -65,6 +65,7 @@
   <footer>
     @include('web_andamios.includes.footer')
     @include('web_andamios.includes.redes_sociales_web')
+    @include('web_andamios.includes.promo-emergente')
   </footer>
 
   <script src="{{url('web/js/jquery.min.js')}}"></script>
