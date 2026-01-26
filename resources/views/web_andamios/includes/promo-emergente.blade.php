@@ -255,34 +255,48 @@
 
 
 <script>
-    (function() {
-        const POPUP_DELAY_MS = 1000;
-        const POPUP_STORAGE_KEY = 'promo_popup_shown_v1';
+    (function () {
+        const POPUP_DELAY_MS = 3200; 
+        const POPUP_STORAGE_KEY = 'promo_popup_shown_session_v1';
 
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             const overlay = document.getElementById('promo-popup');
             if (!overlay) return;
 
-            // if (localStorage.getItem(POPUP_STORAGE_KEY) === '1') return;
+            // Si en esta sesión ya se mostró, no volver a mostrar
+            if (sessionStorage.getItem(POPUP_STORAGE_KEY) === '1') {
+                return;
+            }
 
             setTimeout(() => {
+                // Mostrar popup
                 overlay.classList.add('is-visible');
-                overlay.removeAttribute('inert'); // permitir interacción
+                overlay.removeAttribute('inert');
+
+                // Marcar como mostrado en esta sesión
+                sessionStorage.setItem(POPUP_STORAGE_KEY, '1');
             }, POPUP_DELAY_MS);
-
-
 
             const closeBtn = overlay.querySelector('.promo-popup-close');
 
             const close = () => {
                 overlay.classList.remove('is-visible');
                 overlay.setAttribute('inert', '');
-                localStorage.setItem(POPUP_STORAGE_KEY, '1');
+                
+                // Redundante pero seguro: asegurar flag en sesión
+                sessionStorage.setItem(POPUP_STORAGE_KEY, '1');
             };
 
-            closeBtn.addEventListener('click', close);
+            if (closeBtn) {
+                closeBtn.addEventListener('click', close);
+            }
+
+            // Si quieres cerrar haciendo click fuera del popup, descomenta:
             // overlay.addEventListener('click', e => e.target === overlay && close());
-            document.addEventListener('keydown', e => e.key === 'Escape' && close());
+
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape') close();
+            });
         });
     })();
 </script>

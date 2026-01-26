@@ -245,7 +245,7 @@
                                         @endif
                                         
                                         <div class="cont-contacto col-md">
-                                            <p><small><b>DATOS DE CONTACTO Y ENVIO</b></small></p>
+                                            <p><small><b>DATOS DE CONTACTO Y ENVIO0000</b></small></p>
                                             <div class="form-contacto">
                                                 <div class="cont-flex">
                                                     <div class="col6">
