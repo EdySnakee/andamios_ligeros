@@ -423,7 +423,7 @@
 
     .price .sale {
         order: 2;
-        font-size: 1.7em;
+        font-size: 28px;
         font-weight: 600;
     }
 

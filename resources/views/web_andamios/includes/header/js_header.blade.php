@@ -12,14 +12,14 @@
         let navSupermenuOpciones = document.querySelector('.nav-opciones-supermenu');
         let navSupermenuRegresar = document.querySelector('.supermenu-regresar');
 
+        //Desplegar menú en móvil
+        navHamburger.addEventListener('click', () => {
+            navOpciones.classList.toggle('nav-opciones-active');
+            navOverlay.classList.toggle('nav-overlay-mobile-active')
+        });
+
         // Lógica para dispositivos hasta tablet
         if (tamanoPantalla < 1026) {
-            //Desplegar menú en móvil
-            navHamburger.addEventListener('click', () => {
-                navOpciones.classList.toggle('nav-opciones-active');
-                navOverlay.classList.toggle('nav-overlay-mobile-active')
-            });
-
             //Cerrar menú dando click al overlay
             navOverlay.addEventListener('click', () => {
                 navOpciones.classList.toggle('nav-opciones-active');

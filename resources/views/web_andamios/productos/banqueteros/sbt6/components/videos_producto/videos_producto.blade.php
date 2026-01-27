@@ -72,7 +72,7 @@
 
 
 <style>
-    /* Relaci√≥n vertical 9:16 */
+    /* Relaci®Æn vertical 9:16 */
     .ratio-9x16 {
         position: relative;
         width: 100%;

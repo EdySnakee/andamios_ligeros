@@ -460,8 +460,10 @@
 
         if (scrollPos > navPos) {
             navbar.classList.add('sticky');
+            navbar.classList.add('scrolled');
         } else {
             navbar.classList.remove('sticky');
+            navbar.classList.remove('scrolled');
         }
     }
 </script>

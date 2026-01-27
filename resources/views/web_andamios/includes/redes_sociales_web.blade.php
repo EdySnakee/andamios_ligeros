@@ -1,5 +1,5 @@
 <div class="social-whats-footer">
-    <a href="https://api.whatsapp.com/send/?phone=528126819115&text=Hola,+quiero+recibir+informacion+sobre+Andamios+Ligeros&app_absent=0" id="whatsapp_widget" class="whatsapp_widget_big" style="width:80px; height:80px; " target="_blank">
+    <a href="https://api.whatsapp.com/send/?phone=529996461314&text=Hola,+quiero+recibir+informacion+sobre+Andamios+Ligeros&app_absent=0" id="whatsapp_widget" class="whatsapp_widget_big" style="width:80px; height:80px; " target="_blank">
         <img src="{{url('web/img/icon_whatsApp.png')}}" alt="whatsapp icon" id="icon_whatsapp_widget">
     </a>
 </div>

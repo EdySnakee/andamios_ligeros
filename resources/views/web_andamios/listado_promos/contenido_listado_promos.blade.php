@@ -1,6 +1,11 @@
 
 <div class="container-md cont-princ-product">
     <div class="row">
+        {{-- 
+        <div class="col-md-12">
+            <h1>Nuestras promociones</h1>
+        </div>
+         --}}
         @if (!empty($items_promos))
             @foreach ($items_promos as $item)
                 <div class="col-md-6" style="margin-top: 2vw; margin-bottom: 2vw;">

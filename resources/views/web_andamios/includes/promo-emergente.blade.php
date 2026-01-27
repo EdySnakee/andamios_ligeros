@@ -37,7 +37,7 @@
 
     /* Contenido interno: centrado y con buen padding */
     .promo-popup-content {
-        padding: 24px 26px 32px;
+        padding: 24px 34px 32px;
         /* ← padding general */
         display: flex;
         flex-direction: column;
@@ -79,6 +79,7 @@
         font-size: clamp(20px, 2.4vw, 28px);
         font-weight: 900;
         color: var(--al-dark);
+        max-width: 90%;
     }
 
     .promo-popup-content p {
@@ -202,31 +203,18 @@
 
 
 @php
-    $promociones = [
-        [
-            'link' => 'https://andamiosligeros.com/promociones/promocion-plataforma-gratis-en-la-compra-de-tu-andamio',
-            'img' => 'https://andamiosligeros.com/web/prom/55_Promo-Andamio-Plataforma-Gratis-Al-Comprar-Andamio.webp',
-            'titulo' => '🎄🎁 Descubre nuestras promociones navideñas 🎁🎄',
-            'texto' => 'Promoción válida por tiempo limitado. Aprovecha antes de que termine.',
-        ],
-        [
-            'link' => 'https://andamiosligeros.com/promociones/promocion-plataforma-gratis-en-la-compra-de-tu-andamio',
-            'img' => 'https://andamiosligeros.com/web/prom/55_Promo-Andamio-Plataforma-Gratis-Al-Comprar-Andamio.webp',
-            'titulo' => '🎄🎁 Descubre nuestras promociones navideñas 🎁🎄',
-            'texto' => 'Promoción válida por tiempo limitado. Aprovecha antes de que termine.',
-        ],
-        [
-            'link' => 'https://andamiosligeros.com/promociones/promocion-plataforma-gratis-en-la-compra-de-tu-andamio',
-            'img' => 'https://andamiosligeros.com/web/prom/55_Promo-Andamio-Plataforma-Gratis-Al-Comprar-Andamio.webp',
-            'titulo' => '🎄🎁 Descubre nuestras promociones navideñas 🎁🎄',
-            'texto' => 'Promoción válida por tiempo limitado. Aprovecha antes de que termine.',
-        ],
-    ];
+// Importar modelo (asegúrate que el namespace sea correcto, suele ser App\PromocionesModel)
+use App\PromocionesModel;
 
-    // tomar una promoción aleatoria
-    $promo = $promociones[array_rand($promociones)];
+// Buscar UNA promoción que sea destacada (1) Y activa (1), en orden aleatorio
+$promo = PromocionesModel::where('destacado_modal', 1)
+->where('status', 1)
+->inRandomOrder()
+->first();
 @endphp
 
+{{-- Solo renderizamos el HTML si existe una promoción válida --}}
+@if($promo)
 
 {{-- Popup Promoción  --}}
 <div id="promo-popup" class="promo-popup-overlay" inert>
@@ -236,15 +224,13 @@
 
         <div class="promo-popup-content">
 
-            <h2>{{ $promo['titulo'] }}</h2>
+            <h2>⭐{{ $promo->nombre_promo }}⭐</h2>
 
-            {{-- <p>{{ $promo['texto'] }}</p> --}}
-
-            <a href="{{ $promo['link'] }}" class="promo-popup-img-link">
-                <img src="{{ $promo['img'] }}" alt="Promoción" class="promo-popup-img">
+            <a href="{{ url('promociones/' . $promo->url_promo) }}" class="promo-popup-img-link">
+                <img src="{{ url('web/prom/' . $promo->img_banner) }}" alt="{{ $promo->nombre_promo }}" class="promo-popup-img">
             </a>
 
-            <a href="{{ $promo['link'] }}" class="promo-popup-cta">
+            <a href="{{ url('promociones/' . $promo->url_promo) }}" class="promo-popup-cta">
                 Ver promoción
             </a>
 
@@ -255,11 +241,11 @@
 
 
 <script>
-    (function () {
-        const POPUP_DELAY_MS = 3200; 
+    (function() {
+        const POPUP_DELAY_MS = 3200;
         const POPUP_STORAGE_KEY = 'promo_popup_shown_session_v1';
 
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
             const overlay = document.getElementById('promo-popup');
             if (!overlay) return;
 
@@ -282,7 +268,6 @@
             const close = () => {
                 overlay.classList.remove('is-visible');
                 overlay.setAttribute('inert', '');
-                
                 // Redundante pero seguro: asegurar flag en sesión
                 sessionStorage.setItem(POPUP_STORAGE_KEY, '1');
             };
@@ -300,3 +285,4 @@
         });
     })();
 </script>
+@endif

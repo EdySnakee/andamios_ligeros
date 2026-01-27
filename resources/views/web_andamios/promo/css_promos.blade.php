@@ -1,16 +1,35 @@
 <style>
+    /* AJUSTES ESPECÍFICOS DEL HEADER PARA LAS PÁGINAS DE PROMOCIONES */
+    .andamios-header {
+        position: sticky !important;
+    }
+
+    .page-normal {
+        margin-top: 0px !important;
+    }
+
+    /*----*/
+
+    body {
+        overflow-x: hidden;
+    }
+
+    .seccion-promo {
+        margin-top: 20px;
+    }
+
     .tabla-resumen p {
 
         font-family: Montserrat, sans-serif;
-        font-size: 1.4vw;
         margin: 0 0 0.5vw;
         color: #232323;
-
+        font-size: 18px;
     }
 
     .txt-nomb-prod {
-        font-size: 1.2em !important;
-        font-weight: 500;
+        font-size: 32px !important;
+        font-weight: 600;
+        margin: 20px 0;
     }
 
     .text-vencido h2 {
@@ -25,6 +44,10 @@
         position: absolute;
         z-index: 1;
         text-align: center;
+    }
+
+    #edita_pedido {
+        display: none;
     }
 
     .cont-btn {
@@ -93,26 +116,32 @@
     }
 
     .promo-comic {
-        background: url({{ url('web/prom/bg-comic.jpg') }}) white;
-        background-position: center;
-        padding: 8vw 0 !important;
-        background-size: 170%;
-        background-repeat: no-repeat;
+        background: url({{ url('web/prom/bg-comic.jpg')
+    }
+    }) white;
+    background-position: center;
+    padding: 8vw 0 !important;
+    background-size: 170%;
+    background-repeat: no-repeat;
     }
 
     .promo {
-        background: url({{ url('web/prom/bg-promo-buen-fin.jpg') }}) white;
-        background-position: center;
-        padding: 8vw 0 !important;
-        background-size: 170%;
-        background-repeat: no-repeat;
+        background: url({{ url('web/prom/bg-promo-buen-fin.jpg')
+    }
+    }) white;
+    background-position: center;
+    padding: 8vw 0 !important;
+    background-size: 170%;
+    background-repeat: no-repeat;
     }
 
     .promo2 {
-        background: url({{ url('web/prom/bg-promo-paquete.jpg') }}) white;
-        background-position: center;
-        padding: 8vw 0 !important;
-        background-repeat: no-repeat;
+        background: url({{ url('web/prom/bg-promo-paquete.jpg')
+    }
+    }) white;
+    background-position: center;
+    padding: 8vw 0 !important;
+    background-repeat: no-repeat;
     }
 
     :root {
@@ -324,7 +353,6 @@
         }
 
         .tabla-resumen {
-            height: 55vw !important;
             margin-bottom: 1em !important;
             margin-top: 1em !important;
         }
@@ -473,7 +501,7 @@
         padding: 0.3em;
         z-index: 99999;
         /* position: relative; */
-        width: 100vw;
+        width: 100%;
         top: 0;
     }
 
@@ -582,7 +610,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            /* margin-top: 35vw; */
+            margin-top: 35vw;
         }
 
         .promo2 {
@@ -595,7 +623,7 @@
         }
 
         .nav-top {
-            position: relative;
+            /* position: relative; */
         }
     }
 
@@ -643,10 +671,13 @@
 
     .form-c {
         width: 100%;
-        border: 0;
-        padding: 0.7em 1em;
-        border-radius: 3px;
-        box-shadow: 0 0 3px #b5b4b4;
+        padding: .5em;
+        margin-bottom: 10px;
+        border: 1px solid #dadada;
+        border-radius: 10px;
+        box-shadow: 0px 8px 17px -10px #d7d7d7;
+        letter-spacing: 0.7px;
+        line-height: 1.4;
     }
 
     .col12 {
@@ -782,5 +813,76 @@
         display: flex;
         align-items: center;
         justify-content: center;
+    }
+
+    .detallepago_prom {
+        max-width: 1200px !important;
+        margin: 0 auto;
+    }
+
+    .btn-confirma {
+        background-color: #ffbb01;
+        font-size: 20px;
+        border: none;
+        border-radius: 5px;
+        padding: 15px 10px;
+        color: white;
+        font-weight: 600;
+        transition: 300ms;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        width: 100%;
+        text-align: center;
+    }
+
+    .btn-confirma:hover {
+        box-shadow: 0px 10px 20px -5px #ffce48;
+    }
+
+    .cont-contacto p {
+        font-size: 18px;
+    }
+
+    @-webkit-keyframes btnhero {
+        0% {
+            box-shadow: 0 0 8px 6px rgba(207, 8, 8, 0), 0 0 0 0 transparent, 0 0 0 0 rgba(207, 8, 8, 0)
+        }
+
+        10% {
+            box-shadow: 0 0 8px 6px, 0 0 12px 10px transparent, 0 0 12px 14px
+        }
+
+        100% {
+            box-shadow: 0 0 8px 6px rgba(207, 8, 8, 0), 0 0 0 40px transparent, 0 0 0 40px rgba(207, 8, 8, 0)
+        }
+    }
+
+    .hero-btn {
+        width: 90%;
+        color: #ffbb01;
+        border-radius: 15px;
+        font-size: 22px;
+        font-weight: 700;
+        box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.46);
+        animation: btnhero 1.5s ease-out infinite;
+        width: min(80%, 400px);
+        padding: 11px 71px;
+        text-align: center;
+    }
+
+    .producto-video .row {
+        margin-top: 65px;
+    }
+
+    @media (min-width: 768px) {
+        .hero-btn {
+            font-size: 30px;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .cont-contacto {
+            max-width: 450px !important;
+        }
     }
 </style>
