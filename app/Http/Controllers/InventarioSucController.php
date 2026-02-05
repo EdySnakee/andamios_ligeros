@@ -105,19 +105,19 @@ class InventarioSucController extends Controller
     {
         if (!empty(\Auth::User()->tipo_usuario) and \Auth::User()->estatus == 1) {
 
-              if(\Auth::User()->id == 26){
-                
+            if (\Auth::User()->id == 26) {
+
                 $sucursal_id = 5; //GDL
 
-            }elseif( \Auth::User()->id == 25){
+            } elseif (\Auth::User()->id == 25) {
 
                 $sucursal_id = 1; //MTY
 
-            }elseif( \Auth::User()->id == 16){
+            } elseif (\Auth::User()->id == 16) {
 
                 $sucursal_id = 3; //CDMX
 
-            }elseif( \Auth::User()->id == 32){
+            } elseif (\Auth::User()->id == 32) {
 
                 $sucursal_id = 3; //CDMX
 
@@ -331,24 +331,118 @@ class InventarioSucController extends Controller
                             ->get();
 
                         // Retornar solo la vista parcial de la tabla con los datos actualizados
-                        return view('app_redes.modulos.inventario.admin_dash.tabla_admin', compact('inventario_sucursal'))->render();
+                        return view('app_redes.modulos.inventarioSuc.view.tabla_inventarioSuc', compact('inventario_sucursal'))->render();
+                        break;
+                    case 'filtrarCategoria':
+                        $datos = $data_post;
+                        $categoria = $datos->categoria;
+
+                        // 1. DETECCIÓN AUTOMÁTICA DE SUCURSAL (Para no depender del JS)
+                        // Copiamos tu lógica de permisos para asegurar que vemos la sucursal correcta
+                        $id_sucursal = 3; // Default CDMX
+                        if (\Auth::User()->id == 26) {
+                            $id_sucursal = 5;
+                        }      // GDL
+                        elseif (\Auth::User()->id == 25) {
+                            $id_sucursal = 1;
+                        }  // MTY
+                        elseif (\Auth::User()->id == 16 || \Auth::User()->id == 32) {
+                            $id_sucursal = 3;
+                        } // CDMX
+
+                        // Si el JS mandó un ID específico diferente, podrías usarlo, 
+                        // pero por seguridad es mejor confiar en el Auth o usar el del JS si Auth falla.
+                        // $id_sucursal = $datos->id_sucursal ?? $id_sucursal; 
+
+                        $inventario = new InventarioSuc();
+                        $inventario_sucursal = $inventario
+                            ->select(
+                                'inventario_sucursal.*',
+                                'modelos_andamios.nombre as nombre_modelo',
+                                'modelos_andamios.descripcion as desc_modelo',
+                                'accesorios_andamios.nombre as nombre_accesorio',
+                                'accesorios_andamios.descripcion as desc_accesorio'
+                            )
+                            // CORRECCIÓN AQUÍ: Cambiamos 'join' por 'leftJoin'
+                            ->leftJoin('modelos_andamios', 'inventario_sucursal.producto_id', '=', 'modelos_andamios.id')
+                            ->leftJoin('accesorios_andamios', 'inventario_sucursal.producto_id', '=', 'accesorios_andamios.id')
+                            ->where('inventario_sucursal.sucursal_id', $id_sucursal)
+                            ->where('inventario_sucursal.tipo_producto', $categoria)
+                            ->get();
+
+                        return view('app_redes.modulos.inventarioSuc.view.tabla_inventarioSuc', compact('inventario_sucursal'))->render();
                         break;
                     case 'openModal':
+                        // Recibimos el tipo de movimiento
+                        $tipo_movimiento = $data_post->tipo_movimiento ?? 'salida';
 
-                        // dd('entrando');
- 
-                        $accion = $data_post->accion_condicion;
+                        // Llamamos a los datos necesarios
+                        $sucursales = $this->getSucursales();
+                        $modelos = $this->getModelosAndamios();
+                        $accesorios = $this->getAccesorios();
 
-                        // llamar a las sucursales
-                        $sucursales  = $this->getSucursales();
+                        // Pasamos $tipo_movimiento a la vista
+                        return view(
+                            'app_redes/modulos/inventarioSuc/modal/modal_inv_suc',
+                            compact('sucursales', 'modelos', 'accesorios', 'tipo_movimiento')
+                        );
+                        break;
 
-                        // llamar a los modelos andamios
-                        $modelos  = $this->getModelosAndamios();
+                    case 'guardarEntrada':
 
-                        // llamar a los accesorios andamios
-                        $accesorios  = $this->getAccesorios();
+                        $datos = $data_post;
+                        $sucursal_id = $datos->sucursal_id;
+                        $productos = $datos->productos;
+                        $referencia = $datos->referencia ?? 'Sin referencia'; // La factura o cotización
+                        $comentarios = $datos->comentarios ?? '';
 
-                        return view('app_redes/modulos/inventarioSuc/modal/modal_inv_suc', compact('accion', 'sucursales', 'modelos', 'accesorios'));
+                        foreach ($productos as $prod) {
+                            // 1. Determinar categoría texto para la BD
+                            $tipo_prod_bd = ($prod->tipo == 'andamio') ? 'andamio' : 'accesorio';
+
+                            // 2. ACTUALIZAR STOCK (Tu lógica actual)
+                            $inventario = InventarioSuc::where('sucursal_id', $sucursal_id)
+                                ->where('producto_id', $prod->modelo->id)
+                                ->where('tipo_producto', $tipo_prod_bd)
+                                ->first();
+
+                            if ($inventario) {
+                                $inventario->cantidad += $prod->cantidad;
+                                $inventario->fecha_actualizacion = \Carbon\Carbon::now();
+                                $inventario->save();
+                            } else {
+                                $nuevo = new InventarioSuc();
+                                $nuevo->sucursal_id = $sucursal_id;
+                                $nuevo->producto_id = $prod->modelo->id;
+                                $nuevo->tipo_producto = $tipo_prod_bd;
+                                $nuevo->cantidad = $prod->cantidad;
+                                $nuevo->fecha_actualizacion = \Carbon\Carbon::now();
+                                $nuevo->save();
+                            }
+
+                            // 3. --- NUEVO: GUARDAR EN HISTORIAL (MovimientoInv) ---
+                            $movimiento = new MovimientoInv();
+
+                            // En una entrada de compra, el origen suele ser nulo o 0, 
+                            // y el destino es tu sucursal.
+                            $movimiento->sucursal_origen_id = 0; // 0 representa "Externo" o "Proveedor"
+                            $movimiento->sucursal_destino_id = $sucursal_id;
+
+                            $movimiento->producto_id = $prod->modelo->id;
+                            $movimiento->tipo_producto = $tipo_prod_bd;
+
+                            $movimiento->tipo_movimiento = 'entrada'; // Importante para filtrar reportes
+                            $movimiento->cantidad = $prod->cantidad;
+
+                            // Usamos los campos de texto para guardar la referencia (Factura)
+                            $movimiento->paqueteria = 'Proveedor / Ajuste';
+                            $movimiento->num_guia = $referencia; // Aquí guardamos el núm de factura/cotización
+                            $movimiento->comentarios = $comentarios;
+
+                            $movimiento->save();
+                        }
+
+                        return response()->json(['success' => 'Entrada registrada e historial actualizado']);
                         break;
                     case 'guardarTransferenica':
 

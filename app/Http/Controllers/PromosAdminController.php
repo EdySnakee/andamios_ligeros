@@ -68,7 +68,7 @@ class PromosAdminController extends Controller
 
                 return '
                 <div class="btn-group">
-                    <a href="#" class="btn btn-facebook dropdown-toggle" data-toggle="dropdown" aria-expanded="false">AcciÃ³n <span class="caret"></span></a>
+                    <a href="#" class="btn btn-facebook dropdown-toggle" data-toggle="dropdown" aria-expanded="false">Accion <span class="caret"></span></a>
                     <ul class="dropdown-menu" id="productos-tienda-menu">
                         ' . $btns_st . '
                     </ul>
@@ -84,6 +84,19 @@ class PromosAdminController extends Controller
                      <img class="shadow-sm bg-white rounded" src="' . url('') . '/web/prom/' . $info_promo->img_banner . '" alt="">
                 </div>
                 ';
+            })
+            ->addColumn('destacado_modal', function ($info_promo) {
+                $checked = $info_promo->destacado_modal == 1 ? 'checked' : '';
+                // Usamos un input tipo checkbox con una clase espec¨ªfica para el JS
+                return '
+            <div class="custom-control custom-switch">
+                <input type="checkbox" class="custom-control-input toggle-destacado" 
+                       id="destacado_' . $info_promo->id_promo . '" 
+                       data-id="' . $info_promo->id_promo . '" 
+                       ' . $checked . '>
+                <label class="custom-control-label" for="destacado_' . $info_promo->id_promo . '"></label>
+            </div>
+        ';
             })
             ->editColumn('pstatus', function ($info_promo) {
                 if ($info_promo->status == 1) {
@@ -162,7 +175,7 @@ class PromosAdminController extends Controller
                         }
 
 
-                        // ValidaciÃ³n de que la cantidad mÃ­nima de compra sea mayor que la cantidad
+                        // Validaci¨®n de que la cantidad m¨ªnima de compra sea mayor que la cantidad
                         if (isset($datos_promo["activa_cant_min"])) {
                             // Convertir los valores a enteros
                             $min = intval($datos_promo["cant_min"]);
@@ -171,7 +184,7 @@ class PromosAdminController extends Controller
                             if ($min < $can) {
                                 return $swal_msjs = [
                                     "tit_swal" => "Ups!",
-                                    "msj_swal" => "La cantidad mÃ­nima de compra debe ser mayor a la cantidad",
+                                    "msj_swal" => "La cantidad m¨ªnima de compra debe ser mayor a la cantidad",
                                     "type_swal" => "error",
                                 ];
                             }
@@ -228,7 +241,7 @@ class PromosAdminController extends Controller
                         $objPromocion->editPromocion($datos_promo);
 
 
-                        
+
 
                         if (!empty($img_barra_pago) && $img_barra_pago['size'] != 0) {
                             $tipo_imagen = "banner";
@@ -251,7 +264,7 @@ class PromosAdminController extends Controller
                             $editImgMeta->img_social = $data_imgs->ruta_web_img;
                             $editImgMeta->save();
                         }
-                  
+
 
                         return $swal_msjs = [
                             "tit_swal" => "Genial! ",
@@ -272,6 +285,47 @@ class PromosAdminController extends Controller
                             ->find($data_post->id_promo);
                         $promo_activa->status = 1;
                         $promo_activa->save();
+                        break;
+                    case 'cambiarDestacado':
+                        $id_promo = $data_post->id_promo;
+                        $nuevo_estado = $data_post->nuevo_estado; // 1 o 0
+
+                        $promo = PromocionesModel::find($id_promo);
+
+                        // Si queremos ACTIVAR (poner en 1)
+                        if ($nuevo_estado == 1) {
+                            // 1. Validar que la promoci¨®n est¨¦ ACTIVA (status = 1)
+                            if ($promo->status != 1) {
+                                return response()->json([
+                                    "tit_swal" => "No permitido",
+                                    "msj_swal" => "No puedes destacar una promocion inactiva. Activala primero.",
+                                    "type_swal" => "warning",
+                                    "success" => false
+                                ]);
+                            }
+
+                            // 2. Validar que no haya m¨¢s de 3 activas
+                            $cantidad_actual = PromocionesModel::where('destacado_modal', 1)->count();
+                            if ($cantidad_actual >= 3) {
+                                return response()->json([
+                                    "tit_swal" => "Limite alcanzado",
+                                    "msj_swal" => "Solo puedes tener 3 promociones destacadas simultaneamente. Desactiva una para activar esta.",
+                                    "type_swal" => "error",
+                                    "success" => false
+                                ]);
+                            }
+                        }
+
+                        // Si pasamos las validaciones o estamos desactivando, procedemos
+                        $promo->destacado_modal = $nuevo_estado;
+                        $promo->save();
+
+                        return response()->json([
+                            "tit_swal" => "Actualizado",
+                            "msj_swal" => "Estado de destacado actualizado correctamente.",
+                            "type_swal" => "success",
+                            "success" => true
+                        ]);
                         break;
                     default:
                         break;

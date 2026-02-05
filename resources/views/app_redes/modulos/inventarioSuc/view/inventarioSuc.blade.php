@@ -16,7 +16,7 @@
     }
 
     .inventory-table thead {
-        background-color: #2870db;  
+        background-color: #2870db;
         color: white;
         text-transform: uppercase;
         letter-spacing: 0.05em;
@@ -43,7 +43,7 @@
         text-align: center;
         border-bottom: 1px solid #ddd;
         padding: 0;
-        vertical-align:middle;
+        vertical-align: middle;
     }
 
     /* Estilo para celdas de stock bajo */
@@ -104,7 +104,8 @@
     /* Responsividad para dispositivos pequeños */
     @media screen and (max-width: 768px) {
         .inventory-table thead {
-            display: none; /* Ocultar encabezado en pantallas pequeñas */
+            display: none;
+            /* Ocultar encabezado en pantallas pequeñas */
         }
 
         .inventory-table tbody tr {
@@ -128,155 +129,153 @@
             text-transform: uppercase;
         }
     }
-
 </style>
 @stop
 
 
 @section('content')
-    @include('app_redes.modulos.inventarioSuc.view.contenido_inventarioSuc')
+@include('app_redes.modulos.inventarioSuc.view.contenido_inventarioSuc')
 @stop
 
 @section('js')
-    <script>
+<script>
+    // Modal SALIDA
+    $(document).on("click", "#open_modal_salida", function(e) {
+        openModal(e, 'salida');
+    });
 
-        // Modal ->
-        $(document).on("click", "#open_modal", openModal);
+    // Modal ENTRADA
+    $(document).on("click", "#open_modal_entrada", function(e) {
+        openModal(e, 'entrada');
+    });
 
-        // Open modal ->
-        function openModal(e) {
-            e.preventDefault();
-            var accion_condicion = 'accion_condicion'
-            var condicion = 'condicion'
-            var data_json = {
-                "accion": "openModal",
-                "datos": {
-                    accion_condicion: accion_condicion,
-                    condicion: condicion
-                }
-            }
-            ajaxSetup();
-            $.ajax({
-                data: data_json,
-                url: '{{ route('ajax_inv_path') }}',
-                type: 'post',
-                datatype: 'html',
-                beforeSend: function() {},
-                success: function(result) {
-                    $("#modal_large_redes").html(result);
-                    $('#modal_large_redes').modal({
-                        backdrop: 'static',
-                        keyboard: false
-                    });
-                  
-                },
-                error: function(error) {
-                    console.log(error);
-                }
-            });
-        }
+    // Función openModal para entradas y salidas
+    function openModal(e, tipo) {
+        e.preventDefault();
 
-        // Actualizar el inventario
-        function actualizarInventario(id_sucursal) {
-            var data_json = {
-                "accion": "actualizarInv",
-                "datos": {
-                    "id_sucursal": id_sucursal
-                }
-            }
-            ajaxSetup();
-            $.ajax({
-                data: data_json,
-                url: '{{ route('ajax_inv_path') }}',
-                type: 'post',
-                datatype: 'html',
-                beforeSend: function() {},
-                success: function(result) {
-
-                    // Actualizamos la vista
-                    document.getElementById("tabla_inventario").innerHTML = result;
-
-                    swal({
-                        title: "Inventario actualizado!",
-                        text: " ",
-                        icon: "success",
-                        timer: 700,
-                        buttons: false
-                    });
-                },
-                error: function(error) {
-                    console.log(error);
-                }
-            });
-        }
-
-        // Cambiar la sucursal
-        function cambiarSucursal() {
-            var selectElement = document.getElementById("change-page-size");
-            var sucursalId = selectElement.value;
-
-            // Obtener el nombre de la sucursal seleccionada usando el atributo data-nombre
-            var sucursalNombre = selectElement.options[selectElement.selectedIndex].getAttribute('data-nombre');
-
-            if (sucursalId) {
-                // Mostrar el nombre de la sucursal en el HTML
-                document.getElementById("nombre-sucursal").innerText = sucursalNombre;
-
-                // Actualizar el inventario de la sucursal seleccionada
-                actualizarInventario(sucursalId);
-
+        var data_json = {
+            "accion": "openModal",
+            "datos": {
+                "tipo_movimiento": tipo // Enviamos el tipo (entrada/salida)
             }
         }
-
-          // Filtrar categoria
-        function filtrarCategoria(categoria) {
-            id_sucursal = 3;
-
-            var data_json = {
-                "accion": "filtrarCategoria",
-                "datos": {
-                    "categoria": categoria,
-                    "id_sucursal": id_sucursal
-                }
+        ajaxSetup();
+        $.ajax({
+            data: data_json,
+            url: '{{ route('ajax_inv_path') }}', // Ruta del InventarioSucController
+            type: 'post',
+            datatype: 'html',
+            beforeSend: function() {},
+            success: function(result) {
+                $("#modal_large_redes").html(result);
+                $('#modal_large_redes').modal({
+                    backdrop: 'static',
+                    keyboard: false
+                });
+            },
+            error: function(error) {
+                console.log(error);
             }
+        });
+    }
 
-            ajaxSetup();
-            $.ajax({
-                data: data_json,
-                url: '{{ route('path_inv_ajax') }}',
-                type: 'post',
-                datatype: 'html',
-                beforeSend: function() {},
-                success: function(result) {
-                    // Actualizamos la vista
-                    document.getElementById("tabla_inventario").innerHTML = result;
-                },
-                error: function(error) {
-                    console.log(error);
-                }
-            });
+    // Actualizar el inventario
+    function actualizarInventario(id_sucursal) {
+        var data_json = {
+            "accion": "actualizarInv",
+            "datos": {
+                "id_sucursal": id_sucursal
+            }
         }
+        ajaxSetup();
+        $.ajax({
+            data: data_json,
+            url: '{{ route('ajax_inv_path') }}',
+            type: 'post',
+            datatype: 'html',
+            beforeSend: function() {},
+            success: function(result) {
 
-        // filtrar Categorias 
-        function filtroCategoria() {
-            var selectElement = document.getElementById("change-category");
-            var categoria = selectElement.value;
+                // Actualizamos la vista
+                document.getElementById("tabla_inventario").innerHTML = result;
 
-
-            if (categoria !== "") {
-                filtrarCategoria(categoria);
-            } else {
                 swal({
-                    title: "Seleccione una categoria",
+                    title: "Inventario actualizado!",
                     text: " ",
-                    icon: "warning",
-                    timer: 777,
+                    icon: "success",
+                    timer: 700,
                     buttons: false
                 });
+            },
+            error: function(error) {
+                console.log(error);
             }
+        });
+    }
+
+    // Cambiar la sucursal
+    function cambiarSucursal() {
+        var selectElement = document.getElementById("change-page-size");
+        var sucursalId = selectElement.value;
+
+        // Obtener el nombre de la sucursal seleccionada usando el atributo data-nombre
+        var sucursalNombre = selectElement.options[selectElement.selectedIndex].getAttribute('data-nombre');
+
+        if (sucursalId) {
+            // Mostrar el nombre de la sucursal en el HTML
+            document.getElementById("nombre-sucursal").innerText = sucursalNombre;
+
+            // Actualizar el inventario de la sucursal seleccionada
+            actualizarInventario(sucursalId);
 
         }
+    }
 
-    </script>
+    function filtrarCategoria(categoria) {
+        var id_sucursal = 3; // O mantén tu hardcode si así lo requieres por ahora
+
+        var data_json = {
+            "accion": "filtrarCategoria",
+            "datos": {
+                "categoria": categoria,
+                "id_sucursal": id_sucursal
+            }
+        }
+
+        ajaxSetup();
+        $.ajax({
+            data: data_json,
+            url: '{{route('ajax_inv_path')}}',
+            type: 'post',
+            datatype: 'html',
+            beforeSend: function() {},
+            success: function(result) {
+                document.getElementById("tabla_inventario").innerHTML = result;
+            },
+            error: function(error) {
+                console.log(error);
+            }
+        });
+    }
+
+    // filtrar Categorias 
+    function filtroCategoria() {
+        var selectElement = document.getElementById("change-category");
+        var categoria = selectElement.value;
+
+
+        if (categoria !== "") {
+            filtrarCategoria(categoria);
+        } else {
+            swal({
+                title: "Seleccione una categoria",
+                text: " ",
+                icon: "warning",
+                timer: 777,
+                buttons: false
+            });
+        }
+
+    }
+</script>
 @stop
-

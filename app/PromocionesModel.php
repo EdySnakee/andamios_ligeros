@@ -27,7 +27,8 @@ class PromocionesModel extends Model
         'date_post',
         'tipo_promo',
 		'status',
-        'orden'
+        'orden',
+        'destacado_modal'
     ];
 
     public function postPromocion($datos_producto)

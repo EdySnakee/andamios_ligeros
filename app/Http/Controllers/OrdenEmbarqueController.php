@@ -477,7 +477,7 @@ class OrdenEmbarqueController extends Controller
             $movimientoSalida->tipo_movimiento = 'salida'; // Movimiento de salida
             $movimientoSalida->cantidad = $detalle->cantidad;
             $movimientoSalida->paqueteria = $ordenEm->conducto;
-            $movimientoSalida->num_guia = $ordenEm->guia ?: $ordenEm->conducto;
+            $movimientoSalida->num_guia = $ordenEm->guia ?: $ordenEm->responsable ?: $ordenEm->conducto;
             $movimientoSalida->comentarios = $ordenEm->nota;
             $movimientoSalida->save();
 
@@ -490,7 +490,7 @@ class OrdenEmbarqueController extends Controller
             $movimientoEntrada->tipo_movimiento = 'entrada'; // Movimiento de entrada
             $movimientoEntrada->cantidad = $detalle->cantidad;
             $movimientoEntrada->paqueteria = $ordenEm->conducto;
-            $movimientoSalida->num_guia = $ordenEm->guia ?: $ordenEm->conducto;
+            $movimientoSalida->num_guia = $ordenEm->guia ?: $ordenEm->responsable ?: $ordenEm->conducto;
             $movimientoEntrada->comentarios = $ordenEm->nota;
             $movimientoEntrada->save();
         }

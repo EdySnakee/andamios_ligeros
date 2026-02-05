@@ -65,10 +65,17 @@
                     <!-- Botón a la derecha -->
                     <div class="col-md-4 col-sm-12 text-md-right mt-3 mt-md-0">
                         @if (\Auth::User()->id !== 26)
-                            <button id="open_modal"
-                                class="btn btn-md btn-danger shadow rounded-pill px-4 py-2 font-weight-bold transition-all">
-                                <i class="fas fa-plus mr-2"></i> SALIDA
-                            </button>
+                        {{-- Botón de ENTRADA (Nuevo) --}}
+                        <button id="open_modal_entrada"
+                            class="btn btn-md btn-success shadow rounded-pill px-4 py-2 font-weight-bold transition-all mr-2">
+                            <i class="fas fa-arrow-down mr-2"></i> ENTRADA
+                        </button>
+
+                        {{-- Botón de SALIDA (Existente) --}}
+                        <button id="open_modal_salida"
+                            class="btn btn-md btn-danger shadow rounded-pill px-4 py-2 font-weight-bold transition-all">
+                            <i class="fas fa-arrow-up mr-2"></i> SALIDA
+                        </button>
                         @endif
                     </div>
                 </div>
@@ -88,55 +95,55 @@
                         </thead>
                         <tbody id="tabla_inventario">
                             @if (!$inventario_sucursal->isEmpty())
-                                @foreach ($inventario_sucursal as $item)
-                                    <tr class="accordion-toggle info-inventario">
+                            @foreach ($inventario_sucursal as $item)
+                            <tr class="accordion-toggle info-inventario">
 
-                                        @if ($item->tipo_producto === 'andamio')
-                                            <td>
-                                                {{ $item->nombre_modelo }}
-                                            </td>
-                                            <td>
-                                                {{ $item->desc_modelo }}
-                                            </td>
-                                        @elseif ($item->tipo_producto === 'accesorio')
-                                            <td>
-                                                {{ $item->nombre_accesorio }}
-                                            </td>
-                                            <td>
-                                                {{ $item->desc_accesorio }}
-                                            </td>
-                                        @endif
+                                @if ($item->tipo_producto === 'andamio')
+                                <td>
+                                    {{ $item->nombre_modelo }}
+                                </td>
+                                <td>
+                                    {{ $item->desc_modelo }}
+                                </td>
+                                @elseif ($item->tipo_producto === 'accesorio')
+                                <td>
+                                    {{ $item->nombre_accesorio }}
+                                </td>
+                                <td>
+                                    {{ $item->desc_accesorio }}
+                                </td>
+                                @endif
 
-                                        <td>
-                                            {{ $item->tipo_producto }}
-                                        </td>
-                                        <td>
-                                            {{ $item->cantidad }}
-                                        </td>
-                                        <td>
-                                            <div class="progress-wrapper">
-                                                <div class="progress-label">
-                                                    {{ $item->cantidad > 0 ? 'Disponible' : 'Agotado' }}
-                                                </div>
-                                                <div class="progress">
-                                                    <div class="progress-bar {{ $item->cantidad <= 5 ? 'low-stock' : '5' }} {{ $item->cantidad <= 1 ? 'no-stock' : '' }}"
-                                                        role="progressbar"
-                                                        style="width: {{ min(($item->cantidad / 45) * 100, 100) }}%;"
-                                                        aria-valuenow="{{ $item->cantidad }}" aria-valuemin="0"
-                                                        aria-valuemax="500">
-                                                        {{ $item->cantidad }} pz
-                                                    </div>
-                                                </div>
+                                <td>
+                                    {{ $item->tipo_producto }}
+                                </td>
+                                <td>
+                                    {{ $item->cantidad }}
+                                </td>
+                                <td>
+                                    <div class="progress-wrapper">
+                                        <div class="progress-label">
+                                            {{ $item->cantidad > 0 ? 'Disponible' : 'Agotado' }}
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-bar {{ $item->cantidad <= 5 ? 'low-stock' : '5' }} {{ $item->cantidad <= 1 ? 'no-stock' : '' }}"
+                                                role="progressbar"
+                                                style="width: {{ min(($item->cantidad / 45) * 100, 100) }}%;"
+                                                aria-valuenow="{{ $item->cantidad }}" aria-valuemin="0"
+                                                aria-valuemax="500">
+                                                {{ $item->cantidad }} pz
                                             </div>
-                                        </td>
-                                    </tr>
-                                @endforeach
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            @endforeach
                             @else
-                                <tr>
-                                    <td colspan="10" class="text-center">
-                                        <h2>No hay productos en inventario para esta sucursal</h2>
-                                    </td>
-                                </tr>
+                            <tr>
+                                <td colspan="10" class="text-center">
+                                    <h2>No hay productos en inventario para esta sucursal</h2>
+                                </td>
+                            </tr>
                             @endif
                             <tr>
                                 <td colspan="10">

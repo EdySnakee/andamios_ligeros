@@ -10,8 +10,8 @@
             <div class="col-12 col-md-6 col-lg-4 mb-4">
                 <div class="ratio ratio-9x16 shadow rounded overflow-hidden">
                     <video controls playsinline preload="none"
-                        poster="/web/img/andamios/SBT-6/portadas_videos/port-5.jpeg" class="lazy-video w-100 h-100">
-                        <source data-src="/web/img/andamios/SBT-6/videos/vid-01.mp4" type="video/mp4">
+                        poster="/web/img/andamios/SBT-6/portadas_videos/port-7.jpg" class="lazy-video w-100 h-100">
+                        <source data-src="/web/img/andamios/SBT-6/videos/vid-v-07.mp4" type="video/mp4">
                     </video>
                 </div>
             </div>
@@ -20,8 +20,8 @@
             <div class="col-12 col-md-6 col-lg-4 mb-4">
                 <div class="ratio ratio-9x16 shadow rounded overflow-hidden">
                     <video controls playsinline preload="none"
-                        poster="/web/img/andamios/SBT-6/portadas_videos/port-2.jpeg" class="lazy-video w-100 h-100">
-                        <source data-src="/web/img/andamios/SBT-6/videos/vid-v-02.mp4" type="video/mp4">
+                        poster="/web/img/andamios/SBT-6/portadas_videos/port-8.jpg" class="lazy-video w-100 h-100">
+                        <source data-src="/web/img/andamios/SBT-6/videos/vid-v-08.mp4" type="video/mp4">
                     </video>
                 </div>
             </div>
@@ -30,8 +30,8 @@
             <div class="col-12 col-md-6 col-lg-4 mb-4">
                 <div class="ratio ratio-9x16 shadow rounded overflow-hidden">
                     <video controls playsinline preload="none"
-                        poster="/web/img/andamios/SBT-6/portadas_videos/port-6.jpeg" class="lazy-video w-100 h-100">
-                        <source data-src="/web/img/andamios/SBT-6/videos/vid-v-03.mp4" type="video/mp4">
+                        poster="/web/img/andamios/SBT-6/portadas_videos/port-9.jpg" class="lazy-video w-100 h-100">
+                        <source data-src="/web/img/andamios/SBT-6/videos/vid-v-09.mp4" type="video/mp4">
                     </video>
                 </div>
             </div>
@@ -41,12 +41,42 @@
                 <div class="ratio ratio-9x16 shadow rounded overflow-hidden">
                     <video controls playsinline preload="none"
                         poster="/web/img/andamios/SBT-6/portadas_videos/port-5.jpeg" class="lazy-video w-100 h-100">
-                        <source data-src="/web/img/andamios/SBT-6/videos/vid-v-04.mp4" type="video/mp4">
+                        <source data-src="/web/img/andamios/SBT-6/videos/vid-01.mp4" type="video/mp4">
                     </video>
                 </div>
             </div>
 
             <!-- Video 5 -->
+            <div class="col-12 col-md-6 col-lg-4 mb-4">
+                <div class="ratio ratio-9x16 shadow rounded overflow-hidden">
+                    <video controls playsinline preload="none"
+                        poster="/web/img/andamios/SBT-6/portadas_videos/port-2.jpeg" class="lazy-video w-100 h-100">
+                        <source data-src="/web/img/andamios/SBT-6/videos/vid-v-02.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+
+            <!-- Video 6 -->
+            <div class="col-12 col-md-6 col-lg-4 mb-4">
+                <div class="ratio ratio-9x16 shadow rounded overflow-hidden">
+                    <video controls playsinline preload="none"
+                        poster="/web/img/andamios/SBT-6/portadas_videos/port-6.jpeg" class="lazy-video w-100 h-100">
+                        <source data-src="/web/img/andamios/SBT-6/videos/vid-v-03.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+
+            <!-- Video 7 -->
+            <div class="col-12 col-md-6 col-lg-4 mb-4">
+                <div class="ratio ratio-9x16 shadow rounded overflow-hidden">
+                    <video controls playsinline preload="none"
+                        poster="/web/img/andamios/SBT-6/portadas_videos/port-5.jpeg" class="lazy-video w-100 h-100">
+                        <source data-src="/web/img/andamios/SBT-6/videos/vid-v-04.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+
+            <!-- Video 8 -->
             <div class="col-12 col-md-6 col-lg-4 mb-4">
                 <div class="ratio ratio-9x16 shadow rounded overflow-hidden">
                     <video controls playsinline preload="none"
@@ -56,7 +86,7 @@
                 </div>
             </div>
 
-            <!-- Video 6 -->
+            <!-- Video 9 -->
             <div class="col-12 col-md-6 col-lg-4 mb-4">
                 <div class="ratio ratio-9x16 shadow rounded overflow-hidden">
                     <video controls playsinline preload="none"
@@ -72,7 +102,7 @@
 
 
 <style>
-    /* Relaci®Æn vertical 9:16 */
+    /* Relaci√≥n vertical 9:16 */
     .ratio-9x16 {
         position: relative;
         width: 100%;

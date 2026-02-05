@@ -19,6 +19,9 @@ use App\GaleriaClientes;
 use App\Http\Requests;
 use Redirect;
 use PHPMailer\PHPMailer;
+use MercadoPago\SDK;
+use MercadoPago\Preference;
+use MercadoPago\Item;
 
 //require_once("phpmailer/PHPMailerAutoload.php");
 
@@ -33,29 +36,30 @@ class WebProyectosRedesAnticaidasController extends Controller
         //print_r($Proyectos);
         return response()->view('web_redes/xml/sitemap', compact('Proyectos', 'Clientes', 'Blog'))->header('Content-Type', 'text/xml');
     }
-    public function verProyectosRedes(Request $request){
-	    //print_r($request->url_proyectos);
-    	$Proyectos = ProyectosRedes::where("url_proyecto", $request->url_proyectos)->first();
+    public function verProyectosRedes(Request $request)
+    {
+        //print_r($request->url_proyectos);
+        $Proyectos = ProyectosRedes::where("url_proyecto", $request->url_proyectos)->first();
         if (!empty($Proyectos->id_proyecto)) {
             //print_r($Proyectos->id_proyecto);
             $clientesRedes = ClientesRedes::where("id_proyecto", $Proyectos->id_proyecto)->get();
             $galeriaClientesRedesArray = GaleriaClientes::where("id_proyecto", $Proyectos->id_proyecto)->get();
-        	$urlProyectos = $Proyectos->url_proyecto;
-        }else{
+            $urlProyectos = $Proyectos->url_proyecto;
+        } else {
             return Redirect::to('/inicio');
         }
-        
+
         if (!empty($request)) {
-	    	if (!empty($urlProyectos) == $request->url_proyectos) {
+            if (!empty($urlProyectos) == $request->url_proyectos) {
 
                 $tipo_menu = "proyectos";
-    			return view('web_redes/proyectos/landing', compact("urlProyectos", "tipo_menu", "Proyectos", "clientesRedes","galeriaClientesRedesArray"));
-	    	}else{
-	    		echo "No existen registros en base de datos";
-	    	}
-    	}else{
-    		return Redirect::to('/inicio');
-    	}
+                return view('web_redes/proyectos/landing', compact("urlProyectos", "tipo_menu", "Proyectos", "clientesRedes", "galeriaClientesRedesArray"));
+            } else {
+                echo "No existen registros en base de datos";
+            }
+        } else {
+            return Redirect::to('/inicio');
+        }
     }
 
     public function seccionProyectos(Request $request)
@@ -79,41 +83,42 @@ class WebProyectosRedesAnticaidasController extends Controller
             ->get();
         $tipo_menu = "principal";
         return view('web_redes/proyectos/proyectos', array(
-                "tipo_menu" => $tipo_menu, 
-                "datos_estados" => $datos_estados,
-                "datos_clientes" => $datos_clientes
-            ));
+            "tipo_menu" => $tipo_menu,
+            "datos_estados" => $datos_estados,
+            "datos_clientes" => $datos_clientes
+        ));
     }
-    public function verObrasRedes(Request $request){
+    public function verObrasRedes(Request $request)
+    {
         $clientesRedes = ClientesRedes::where("url_cliente", $request->url_cliente)->first();
         if (!empty($clientesRedes->url_cliente)) {
             $galeriaClientesRedes = GaleriaClientes::where("id_cliente", $clientesRedes->id_cliente)->get();
-            return view('web_redes/obras/landing', compact("clientesRedes","galeriaClientesRedes"));
-        }else{
+            return view('web_redes/obras/landing', compact("clientesRedes", "galeriaClientesRedes"));
+        } else {
             return Redirect::to('/inicio');
-        }    
+        }
     }
 
-    public function UrlsGeolocalizable($value='')
+    public function UrlsGeolocalizable($value = '')
     {
         echo $_SERVER['REMOTE_ADDR'];
-        echo var_export(unserialize(file_get_contents('http://www.geoplugin.net/php.gp?ip='.$_SERVER['REMOTE_ADDR'])));
+        echo var_export(unserialize(file_get_contents('http://www.geoplugin.net/php.gp?ip=' . $_SERVER['REMOTE_ADDR'])));
     }
 
     public function verCotizacionClienteRedesAnticaidas(Request $request)
-    {   
+    {
         $tipo_vista = "Cotizaciones";
         $cotizacionesRedes = Cotizaciones::where("ruta_encrypt", $request->ruta_encrypt)->first();
         if (isset($cotizacionesRedes->id_cotizacion) and !empty($cotizacionesRedes->id_cotizacion and $cotizacionesRedes->status == 1 or $cotizacionesRedes->status == 3 or $cotizacionesRedes->status == 4 or $cotizacionesRedes->status == 5)) {
             $objDetalleCoti = new DetalleCotizaciones();
             $DetalleCotizaciones = $objDetalleCoti
-                                    ->select("*")
-                                    ->from("detalle_cotizaciones as dc")
-                                    ->leftJoin("productos AS pr", "pr.id_producto", "=", "dc.id_producto")
-                                    ->leftJoin("detalle_producto AS dpr", "dpr.id_producto", "=", "dc.id_producto")
-                                    ->where("id_cotizacion", $cotizacionesRedes->id_cotizacion)
-                                    ->orderBy("id_det_cotizacion", "ASC")
-                                    ->get();
+                ->select("*")
+                ->from("detalle_cotizaciones as dc")
+                ->leftJoin("productos AS pr", "pr.id_producto", "=", "dc.id_producto")
+                ->leftJoin("detalle_producto AS dpr", "dpr.id_producto", "=", "dc.id_producto")
+                ->where("id_cotizacion", $cotizacionesRedes->id_cotizacion)
+                ->orderBy("id_det_cotizacion", "ASC")
+                ->get();
 
             $infoCliente = Clientes::where("idcl", $cotizacionesRedes->id_cliente)->first();
 
@@ -125,11 +130,66 @@ class WebProyectosRedesAnticaidasController extends Controller
             }
             $idsproducts_unicos = array_unique($idsproductos);
             //print_r($cotizacionesRedes->giro_empresa);
-            return view('app_redes/modulos/cotizador/ver_cotizacion/ver_cotizacion', compact("cotizacionesRedes","DetalleCotizaciones", "infoCliente", "idsproducts_unicos", "tipo_vista"));
-        }else{
+            // --- INICIO: LÓGICA DE PREFERENCIA DE PAGO ---
+
+            $preference_id = null; // Inicializamos por si falla
+
+            // Solo generamos la preferencia si la cotización permite pago por MP
+            if ($cotizacionesRedes->mp_status == 'si' && ($cotizacionesRedes->status == 1 || $cotizacionesRedes->status == 5)) {
+
+                try {
+                    // 1. SDK de Mercado Pago
+                    \MercadoPago\SDK::setAccessToken(config('services.mercadopago.token'));
+
+                    // 2. Crea un objeto de preferencia
+                    $preference = new \MercadoPago\Preference();
+
+                    // 3. Crea un ítem en la preferencia
+                    $item = new \MercadoPago\Item();
+                    $item->title = 'Cotización ' . $cotizacionesRedes->cod_cotizacion;
+                    $item->quantity = 1;
+                    $item->unit_price = (float) $cotizacionesRedes->total; // Asegurarse de que sea float
+
+                    $preference->items = array($item);
+
+                    // 4. *** CONFIGURACIÓN DEL WEBHOOK CENTRAL ***
+
+                    // Obtenemos el prefijo del sitio desde el .env (debe ser 'andamios')
+                    $prefijo_sitio = env('SITIO_PREFIJO', 'andamios');
+
+                    // Usamos el ID de la cotización como ID de orden
+                    $id_orden_con_prefijo = $prefijo_sitio . '-' . $cotizacionesRedes->id_cotizacion;
+
+                    // URL del Webhook Central (Scoregol)
+                    $webhook_url = env('WEBHOOK_MP_URL', 'https://scoregol.com/mercadopago/webhook');
+
+                    $preference->external_reference = $id_orden_con_prefijo;
+                    $preference->notification_url = $webhook_url;
+
+                    // 5. *** URLs DE RETORNO (para el cliente) ***
+                    // Esta ruta 'pago.cotizacion.retorno' la crearemos en el paso 3
+                    $preference->back_urls = array(
+                        "success" => route('pago.cotizacion.retorno', ['id_cotizacion' => $cotizacionesRedes->id_cotizacion, 'status' => 'success']),
+                        "failure" => route('pago.cotizacion.retorno', ['id_cotizacion' => $cotizacionesRedes->id_cotizacion, 'status' => 'failure']),
+                        "pending" => route('pago.cotizacion.retorno', ['id_cotizacion' => $cotizacionesRedes->id_cotizacion, 'status' => 'pending'])
+                    );
+                    $preference->auto_return = "approved";
+
+                    // 6. Guardar la preferencia
+                    $preference->save();
+                    $preference_id = $preference->id; // Obtenemos el ID
+
+                } catch (\Exception $e) {
+                    // Manejar el error si MP falla
+                    \Log::error("Error al crear preferencia de MP para Cotización {$cotizacionesRedes->id_cotizacion}: " . $e->getMessage());
+                }
+            }
+            // --- FIN: LÓGICA DE PREFERENCIA DE PAGO ---
+
+            return view('app_redes/modulos/cotizador/ver_cotizacion/ver_cotizacion', compact("cotizacionesRedes","DetalleCotizaciones", "infoCliente", "idsproducts_unicos", "tipo_vista", "preference_id"));
+        } else {
             return Redirect::to('/');
         }
-        
     }
 
     public function verVentaClienteRedesAnticaidas(Request $request)
@@ -149,19 +209,18 @@ class WebProyectosRedesAnticaidasController extends Controller
             $idsproducts_unicos = array_unique($idsproductos);
             //print_r($ventasRedes->giro_empresa);
             if (!empty($ventasRedes->giro_empresa) and $ventasRedes->giro_empresa == 'ra') {
-                return view('app_redes/modulos/ventas/ver_ventas/ver_ventas_redes', compact("ventasRedes","DetalleCotizaciones", "infoCliente", "idsproducts_unicos", "tipo_vista"));
+                return view('app_redes/modulos/ventas/ver_ventas/ver_ventas_redes', compact("ventasRedes", "DetalleCotizaciones", "infoCliente", "idsproducts_unicos", "tipo_vista"));
             }
             if (!empty($ventasRedes->giro_empresa) and $ventasRedes->giro_empresa == 'rp') {
-                return view('app_redes/modulos/ventas/ver_ventas/ver_ventas_rp', compact("ventasRedes","DetalleCotizaciones", "infoCliente", "idsproducts_unicos", "tipo_vista"));
+                return view('app_redes/modulos/ventas/ver_ventas/ver_ventas_rp', compact("ventasRedes", "DetalleCotizaciones", "infoCliente", "idsproducts_unicos", "tipo_vista"));
             }
             if (!empty($ventasRedes->giro_empresa) and $ventasRedes->giro_empresa == 'al') {
-                return view('app_redes/modulos/ventas/ver_ventas/ver_ventas_al', compact("ventasRedes","DetalleCotizaciones", "infoCliente", "idsproducts_unicos", "tipo_vista"));
+                return view('app_redes/modulos/ventas/ver_ventas/ver_ventas_al', compact("ventasRedes", "DetalleCotizaciones", "infoCliente", "idsproducts_unicos", "tipo_vista"));
             }
             if (!empty($ventasRedes->giro_empresa) and $ventasRedes->giro_empresa == 'sg') {
-                return view('app_redes/modulos/ventas/ver_ventas/ver_ventas_sg', compact("ventasRedes","DetalleCotizaciones", "infoCliente", "idsproducts_unicos", "tipo_vista"));
+                return view('app_redes/modulos/ventas/ver_ventas/ver_ventas_sg', compact("ventasRedes", "DetalleCotizaciones", "infoCliente", "idsproducts_unicos", "tipo_vista"));
             }
-            
-        }else{
+        } else {
             return Redirect::to('/');
         }
     }
@@ -170,38 +229,38 @@ class WebProyectosRedesAnticaidasController extends Controller
     {
         $cotizacionesRedes = Cotizaciones::where("ruta_encrypt", $request->ruta_encrypt)->first();
         if (!empty($cotizacionesRedes->id_cotizacion)) {
-        $DetalleCotizaciones = DetalleCotizaciones::where("id_cotizacion", $cotizacionesRedes->id_cotizacion)->get();
-        $infoCliente = Clientes::where("idcl", $cotizacionesRedes->id_cliente)->first();
-        foreach ($DetalleCotizaciones as $key) {
+            $DetalleCotizaciones = DetalleCotizaciones::where("id_cotizacion", $cotizacionesRedes->id_cotizacion)->get();
+            $infoCliente = Clientes::where("idcl", $cotizacionesRedes->id_cliente)->first();
+            foreach ($DetalleCotizaciones as $key) {
                 # code...
                 $infoProducto = Productos::where("id_producto", $key->id_producto)->first();
                 $idsproductos[] = $infoProducto->id_producto;
             }
 
             $idsproducts_unicos = array_unique($idsproductos);
-            
-            $nombre_archivo_pdf = $cotizacionesRedes->cod_cotizacion."-".$cotizacionesRedes->fecha;
+
+            $nombre_archivo_pdf = $cotizacionesRedes->cod_cotizacion . "-" . $cotizacionesRedes->fecha;
 
             print_r($cotizacionesRedes->giro_empresa);
             if (!empty($cotizacionesRedes->giro_empresa) and $cotizacionesRedes->giro_empresa == 'ra') {
-                
-                $pdf = \PDF::loadView('app_redes/modulos/cotizador/crea_pdf/crea_pdf_ra', ["infoCliente"=>$infoCliente, "DetalleCotizaciones" => $DetalleCotizaciones, "cotizacionesRedes" => $cotizacionesRedes, "idsproducts_unicos" => $idsproducts_unicos]);
-                return $pdf->download($nombre_archivo_pdf.'.pdf');
+
+                $pdf = \PDF::loadView('app_redes/modulos/cotizador/crea_pdf/crea_pdf_ra', ["infoCliente" => $infoCliente, "DetalleCotizaciones" => $DetalleCotizaciones, "cotizacionesRedes" => $cotizacionesRedes, "idsproducts_unicos" => $idsproducts_unicos]);
+                return $pdf->download($nombre_archivo_pdf . '.pdf');
                 //return view('app_redes/modulos/cotizador/crea_pdf/crea_pdf_ra', compact("cotizacionesRedes","DetalleCotizaciones", "infoCliente", "idsproducts_unicos"));
 
-            }elseif (!empty($cotizacionesRedes->giro_empresa) and $cotizacionesRedes->giro_empresa == 'sg') {
-                $pdf = \PDF::loadView('app_redes/modulos/cotizador/crea_pdf/crea_pdf_sg', ["infoCliente"=>$infoCliente, "DetalleCotizaciones" => $DetalleCotizaciones, "cotizacionesRedes" => $cotizacionesRedes, "idsproducts_unicos" => $idsproducts_unicos]);
-                return $pdf->download($nombre_archivo_pdf.'.pdf');
-            }elseif (!empty($cotizacionesRedes->giro_empresa) and $cotizacionesRedes->giro_empresa == 'al') {
-                $pdf = \PDF::loadView('app_redes/modulos/cotizador/crea_pdf/crea_pdf_al', ["infoCliente"=>$infoCliente, "DetalleCotizaciones" => $DetalleCotizaciones, "cotizacionesRedes" => $cotizacionesRedes, "idsproducts_unicos" => $idsproducts_unicos]);
-                return $pdf->download($nombre_archivo_pdf.'.pdf');
-            }elseif (!empty($cotizacionesRedes->giro_empresa) and $cotizacionesRedes->giro_empresa == 'rp') {
-                $pdf = \PDF::loadView('app_redes/modulos/cotizador/crea_pdf/crea_pdf_rp', ["infoCliente"=>$infoCliente, "DetalleCotizaciones" => $DetalleCotizaciones, "cotizacionesRedes" => $cotizacionesRedes, "idsproducts_unicos" => $idsproducts_unicos]);
-                return $pdf->download($nombre_archivo_pdf.'.pdf');
-            }else{
+            } elseif (!empty($cotizacionesRedes->giro_empresa) and $cotizacionesRedes->giro_empresa == 'sg') {
+                $pdf = \PDF::loadView('app_redes/modulos/cotizador/crea_pdf/crea_pdf_sg', ["infoCliente" => $infoCliente, "DetalleCotizaciones" => $DetalleCotizaciones, "cotizacionesRedes" => $cotizacionesRedes, "idsproducts_unicos" => $idsproducts_unicos]);
+                return $pdf->download($nombre_archivo_pdf . '.pdf');
+            } elseif (!empty($cotizacionesRedes->giro_empresa) and $cotizacionesRedes->giro_empresa == 'al') {
+                $pdf = \PDF::loadView('app_redes/modulos/cotizador/crea_pdf/crea_pdf_al', ["infoCliente" => $infoCliente, "DetalleCotizaciones" => $DetalleCotizaciones, "cotizacionesRedes" => $cotizacionesRedes, "idsproducts_unicos" => $idsproducts_unicos]);
+                return $pdf->download($nombre_archivo_pdf . '.pdf');
+            } elseif (!empty($cotizacionesRedes->giro_empresa) and $cotizacionesRedes->giro_empresa == 'rp') {
+                $pdf = \PDF::loadView('app_redes/modulos/cotizador/crea_pdf/crea_pdf_rp', ["infoCliente" => $infoCliente, "DetalleCotizaciones" => $DetalleCotizaciones, "cotizacionesRedes" => $cotizacionesRedes, "idsproducts_unicos" => $idsproducts_unicos]);
+                return $pdf->download($nombre_archivo_pdf . '.pdf');
+            } else {
                 return "SIN PDF CONFIGURADO";
             }
-        }else{
+        } else {
             return Redirect::to('/');
         }
     }
@@ -210,38 +269,38 @@ class WebProyectosRedesAnticaidasController extends Controller
     {
         $ventasRedes = Ventas::where("ruta_encrypt", $request->ruta_encrypt)->first();
         if (!empty($ventasRedes->id_cotizacion)) {
-        $DetalleCotizaciones = DetalleCotizaciones::where("id_cotizacion", $ventasRedes->id_cotizacion)->get();
-        $infoCliente = Clientes::where("idcl", $ventasRedes->id_cliente)->first();
-        foreach ($DetalleCotizaciones as $key) {
+            $DetalleCotizaciones = DetalleCotizaciones::where("id_cotizacion", $ventasRedes->id_cotizacion)->get();
+            $infoCliente = Clientes::where("idcl", $ventasRedes->id_cliente)->first();
+            foreach ($DetalleCotizaciones as $key) {
                 # code...
                 $infoProducto = Productos::where("id_producto", $key->id_producto)->first();
                 $idsproductos[] = $infoProducto->id_producto;
             }
 
             $idsproducts_unicos = array_unique($idsproductos);
-            
-            $nombre_archivo_pdf = $ventasRedes->cod_venta."-".$ventasRedes->fecha_venta;
+
+            $nombre_archivo_pdf = $ventasRedes->cod_venta . "-" . $ventasRedes->fecha_venta;
 
             print_r($ventasRedes->giro_empresa);
             if (!empty($ventasRedes->giro_empresa) and $ventasRedes->giro_empresa == 'ra') {
-                
-                $pdf = \PDF::loadView('app_redes/modulos/ventas/crea_pdf/crea_pdf_ra', ["infoCliente"=>$infoCliente, "DetalleCotizaciones" => $DetalleCotizaciones, "ventasRedes" => $ventasRedes, "idsproducts_unicos" => $idsproducts_unicos]);
-                return $pdf->download($nombre_archivo_pdf.'.pdf');
+
+                $pdf = \PDF::loadView('app_redes/modulos/ventas/crea_pdf/crea_pdf_ra', ["infoCliente" => $infoCliente, "DetalleCotizaciones" => $DetalleCotizaciones, "ventasRedes" => $ventasRedes, "idsproducts_unicos" => $idsproducts_unicos]);
+                return $pdf->download($nombre_archivo_pdf . '.pdf');
                 //return view('app_redes/modulos/ventas/crea_pdf/crea_pdf_ra', compact("ventasRedes","DetalleCotizaciones", "infoCliente", "idsproducts_unicos"));
 
-            }elseif (!empty($ventasRedes->giro_empresa) and $ventasRedes->giro_empresa == 'sg') {
-                $pdf = \PDF::loadView('app_redes/modulos/ventas/crea_pdf/crea_pdf_sg', ["infoCliente"=>$infoCliente, "DetalleCotizaciones" => $DetalleCotizaciones, "ventasRedes" => $ventasRedes, "idsproducts_unicos" => $idsproducts_unicos]);
-                return $pdf->download($nombre_archivo_pdf.'.pdf');
-            }elseif (!empty($ventasRedes->giro_empresa) and $ventasRedes->giro_empresa == 'al') {
-                $pdf = \PDF::loadView('app_redes/modulos/ventas/crea_pdf/crea_pdf_al', ["infoCliente"=>$infoCliente, "DetalleCotizaciones" => $DetalleCotizaciones, "ventasRedes" => $ventasRedes, "idsproducts_unicos" => $idsproducts_unicos]);
-                return $pdf->download($nombre_archivo_pdf.'.pdf');
-            }elseif (!empty($ventasRedes->giro_empresa) and $ventasRedes->giro_empresa == 'rp') {
-                $pdf = \PDF::loadView('app_redes/modulos/ventas/crea_pdf/crea_pdf_rp', ["infoCliente"=>$infoCliente, "DetalleCotizaciones" => $DetalleCotizaciones, "ventasRedes" => $ventasRedes, "idsproducts_unicos" => $idsproducts_unicos]);
-                return $pdf->download($nombre_archivo_pdf.'.pdf');
-            }else{
+            } elseif (!empty($ventasRedes->giro_empresa) and $ventasRedes->giro_empresa == 'sg') {
+                $pdf = \PDF::loadView('app_redes/modulos/ventas/crea_pdf/crea_pdf_sg', ["infoCliente" => $infoCliente, "DetalleCotizaciones" => $DetalleCotizaciones, "ventasRedes" => $ventasRedes, "idsproducts_unicos" => $idsproducts_unicos]);
+                return $pdf->download($nombre_archivo_pdf . '.pdf');
+            } elseif (!empty($ventasRedes->giro_empresa) and $ventasRedes->giro_empresa == 'al') {
+                $pdf = \PDF::loadView('app_redes/modulos/ventas/crea_pdf/crea_pdf_al', ["infoCliente" => $infoCliente, "DetalleCotizaciones" => $DetalleCotizaciones, "ventasRedes" => $ventasRedes, "idsproducts_unicos" => $idsproducts_unicos]);
+                return $pdf->download($nombre_archivo_pdf . '.pdf');
+            } elseif (!empty($ventasRedes->giro_empresa) and $ventasRedes->giro_empresa == 'rp') {
+                $pdf = \PDF::loadView('app_redes/modulos/ventas/crea_pdf/crea_pdf_rp', ["infoCliente" => $infoCliente, "DetalleCotizaciones" => $DetalleCotizaciones, "ventasRedes" => $ventasRedes, "idsproducts_unicos" => $idsproducts_unicos]);
+                return $pdf->download($nombre_archivo_pdf . '.pdf');
+            } else {
                 return "SIN PDF CONFIGURADO";
             }
-        }else{
+        } else {
             return Redirect::to('/');
         }
     }
@@ -257,7 +316,7 @@ class WebProyectosRedesAnticaidasController extends Controller
         return view('web_redes/blog/blog', array(
             "tipo_menu" => $tipo_menu,
             "info_blog" => $info_blog
-            ));
+        ));
     }
 
     public function verDetalleBlog(Request $request)
@@ -287,10 +346,10 @@ class WebProyectosRedesAnticaidasController extends Controller
                     "datos_clientes" => $datos_clientes,
                     "info_blog" => $info_blog
                 ));
-            }else{
+            } else {
                 echo "No existen registros en base de datos";
             }
-        }else{
+        } else {
             return Redirect::to('/');
         }
     }
@@ -299,21 +358,21 @@ class WebProyectosRedesAnticaidasController extends Controller
     {
         $data_post = new \stdClass();
 
-        if(!empty($request->datos))
-        { $data_post = json_decode(json_encode($request->datos));}
+        if (!empty($request->datos)) {
+            $data_post = json_decode(json_encode($request->datos));
+        }
 
-        if(!empty($request->accion)){
-            switch($request->accion)
-            {
+        if (!empty($request->accion)) {
+            switch ($request->accion) {
                 case "activaCliente":
                     $clientesRedes = ClientesRedes::where("id_cliente", $data_post->id_cliente)->first();
                     $galeriaClientesRedes = GaleriaClientes::where("id_cliente", $data_post->id_cliente)->get();
                     //print_r($galeriaClientesRedes);
                     return view('web_redes/proyectos/info_cliente', array(
-                        "clientesRedes"=> $clientesRedes,
-                        "galeriaClientesRedes"=> $galeriaClientesRedes,
-                        ));
-                break;
+                        "clientesRedes" => $clientesRedes,
+                        "galeriaClientesRedes" => $galeriaClientesRedes,
+                    ));
+                    break;
 
                 case 'enviaFormulario':
                     //$mail = new PHPMailer();
@@ -328,21 +387,21 @@ class WebProyectosRedesAnticaidasController extends Controller
                     <title>Inscripción Cliente</title>
                     </head>
                     <body>
-                    <strong>CONTACTO DESDE : </strong>'.$data_post->url_contacto.'<br>
-                    <strong>Nombre : </strong>'.$data_post->name.'<br>
-                    <strong>Email : </strong>'.$data_post->email.'<br>
-                    <strong>Teléfono : </strong>'.$data_post->telefono.'<br>
-                    <strong>Celular: </strong>'.$data_post->celular.'<br>
-                    <strong>Mensaje : </strong>'.$data_post->message.'<br>
+                    <strong>CONTACTO DESDE : </strong>' . $data_post->url_contacto . '<br>
+                    <strong>Nombre : </strong>' . $data_post->name . '<br>
+                    <strong>Email : </strong>' . $data_post->email . '<br>
+                    <strong>Teléfono : </strong>' . $data_post->telefono . '<br>
+                    <strong>Celular: </strong>' . $data_post->celular . '<br>
+                    <strong>Mensaje : </strong>' . $data_post->message . '<br>
                     </body>
                     </html>
                     ';
                     $mail->FromName = "mallasanticaidas.com";
                     $titulo = "Contacto desde mallasanticaidas";
                     $correo_agente = "ventas@scoregol.com";
-                    echo $mensaje_enviado = $enviaMail->envia_Correos_inscripcion($correo_agente,$titulo, $mensaje_cliente, $mail);
+                    echo $mensaje_enviado = $enviaMail->envia_Correos_inscripcion($correo_agente, $titulo, $mensaje_cliente, $mail);
 
-                    $titulo2 = $data_post->name." gracias por contactarnos";
+                    $titulo2 = $data_post->name . " gracias por contactarnos";
                     $mensaje = '
                     <html xmlns="http://www.w3.org/1999/xhtml">
                     <head>
@@ -365,7 +424,7 @@ class WebProyectosRedesAnticaidasController extends Controller
                                                 <table border="0" cellpadding="0" cellspacing="0" width="100%">
                                                     <tr>
                                                         <td style="color: #153643; font-family: Arial, sans-serif; font-size: 24px;">
-                                                            <b><p>Hola, '.$data_post->name.'</p></b>
+                                                            <b><p>Hola, ' . $data_post->name . '</p></b>
                                                         </td>
                                                     </tr>
                                                     <tr>
@@ -427,9 +486,9 @@ class WebProyectosRedesAnticaidasController extends Controller
                     </body>
                     </html>
                     ';
-                    $mensaje_enviado = $enviaMail->envia_Correos_inscripcion($data_post->email,$titulo2, $mensaje, $mail);
+                    $mensaje_enviado = $enviaMail->envia_Correos_inscripcion($data_post->email, $titulo2, $mensaje, $mail);
                     //print_r($data_post->email);
-                break;
+                    break;
 
                 case 'enviaFormularioLandings':
                     //$mail = new PHPMailer();
@@ -444,20 +503,20 @@ class WebProyectosRedesAnticaidasController extends Controller
                     <title>Inscripción Cliente</title>
                     </head>
                     <body>
-                    <strong>CONTACTO DESDE : </strong>'.$data_post->url_contacto.'<br>
-                    <strong>Nombre : </strong>'.$data_post->name.'<br>
-                    <strong>Email : </strong>'.$data_post->email.'<br>
-                    <strong>Celular: </strong>'.$data_post->celular.'<br>
-                    <strong>Mensaje : </strong>'.$data_post->message.'<br>
+                    <strong>CONTACTO DESDE : </strong>' . $data_post->url_contacto . '<br>
+                    <strong>Nombre : </strong>' . $data_post->name . '<br>
+                    <strong>Email : </strong>' . $data_post->email . '<br>
+                    <strong>Celular: </strong>' . $data_post->celular . '<br>
+                    <strong>Mensaje : </strong>' . $data_post->message . '<br>
                     </body>
                     </html>
                     ';
                     $mail->FromName = "mallasanticaidas.com";
                     $titulo = "Contacto desde mallasanticaidas";
                     $correo_agente = "ventas@scoregol.com";
-                    echo $mensaje_enviado = $enviaMail->envia_Correos_inscripcion($correo_agente,$titulo, $mensaje_cliente, $mail);
+                    echo $mensaje_enviado = $enviaMail->envia_Correos_inscripcion($correo_agente, $titulo, $mensaje_cliente, $mail);
                     //print_r($data_post->email);
-                    $titulo2 = $data_post->name." gracias por contactarnos";
+                    $titulo2 = $data_post->name . " gracias por contactarnos";
                     $mensaje = '
                     <html xmlns="http://www.w3.org/1999/xhtml">
                     <head>
@@ -480,7 +539,7 @@ class WebProyectosRedesAnticaidasController extends Controller
                                                 <table border="0" cellpadding="0" cellspacing="0" width="100%">
                                                     <tr>
                                                         <td style="color: #153643; font-family: Arial, sans-serif; font-size: 24px;">
-                                                            <b><p>Hola, '.$data_post->name.'</p></b>
+                                                            <b><p>Hola, ' . $data_post->name . '</p></b>
                                                         </td>
                                                     </tr>
                                                     <tr>
@@ -542,18 +601,18 @@ class WebProyectosRedesAnticaidasController extends Controller
                     </body>
                     </html>
                     ';
-                    $mensaje_enviado = $enviaMail->envia_Correos_inscripcion($data_post->email,$titulo2, $mensaje, $mail);
-                break;
+                    $mensaje_enviado = $enviaMail->envia_Correos_inscripcion($data_post->email, $titulo2, $mensaje, $mail);
+                    break;
 
                 case 'selectEstado':
                     $objCliRedes = new ClientesRedes();
                     $datos_clientes = $objCliRedes->where("id_proyecto", "=", $data_post->id_proyecto)->get();
-                        
-                    
+
+
                     return view('web_redes/proyectos/proyectos_items', array(
                         "datos_clientes" => $datos_clientes
                     ));
-                break;
+                    break;
 
                 case 'cambiaURLproyecto':
                     $objProyectosRedes = new ProyectosRedes();
@@ -564,18 +623,16 @@ class WebProyectosRedesAnticaidasController extends Controller
                         ->where("pr.id_proyecto", "=", $data_post->id_proyecto)
                         ->orderBy('es.estado', 'ASC')
                         ->first();
-                    
+
                     return view('web_redes/proyectos/url_item_proyectos', array(
                         "datos_estados" => $datos_estados
                     ));
-                break;
+                    break;
 
                 default:
                     # code...
-                break;
-
+                    break;
             }
         }
-
     }
 }

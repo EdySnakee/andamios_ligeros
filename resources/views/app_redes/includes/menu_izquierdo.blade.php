@@ -183,7 +183,7 @@
     {{-- Ventas gdl --}}
     @if (
     !empty(\Auth::User()->tipo_usuario) and
-    \Auth::User()->id == 26 || \Auth::User()->id == 25 || \Auth::User()->id == 16 || \Auth::User()->id == 32)
+    \Auth::User()->id == 26 || \Auth::User()->id == 25 || \Auth::User()->id == 16)
     <li id="inventarioSuc" class="nav-item">
         <a class="nav-link" href="{{ url('sb-admin/inventarioSuc') }}">
             <i class="fas fa-boxes"></i>

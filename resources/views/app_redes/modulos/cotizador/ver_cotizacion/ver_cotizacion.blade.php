@@ -197,7 +197,7 @@
                                                         <p> Precios vigentes para el mes en curso</p>
                                                         <p> Costo de envío por módulo: $300.00*</p>
                                                         <p> * Verifica cobertura</p>
-                                                        <p> * Aplican restricciones</p>
+                                                        <p> * Aplicaoooon restricciones</p>
                                                     @endif
                                                 </div>
                                             </td>

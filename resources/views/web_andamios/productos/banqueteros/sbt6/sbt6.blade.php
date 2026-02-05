@@ -23,7 +23,7 @@
 
     <link rel="canonical" href="{{route('web_sbt6')}}">
     <meta property="og:url" content="{{route('web_sbt6')}}" />
-    <style>2
+    <style>
     .cont-flex {
         display: flex;
         align-items: center;

@@ -37,7 +37,7 @@ class CajaChicaController extends Controller
 
     public function getusuariosFiltrados(){
 
-        $usuarios = User::whereIn('id', [14, 16, 29,25,32])->get();
+        $usuarios = User::whereIn('id', [14, 16, 29,25,32, 28])->get();
 
         return $usuarios;
     }

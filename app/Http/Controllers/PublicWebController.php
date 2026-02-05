@@ -266,7 +266,7 @@ class PublicWebController extends Controller
             $cantidad = 1; //CANTIDAD INICIAL
             $cant_min =  (!empty($item_promo->cant_min)) ? $item_promo->cant_min : 0; //CANTIDAD INICIAL
             $nombre_product = $item_promo->nombre_product; //NOMBRE PRODUCTO
-            $meta_titulo = "ÔøΩ0ÔøΩ1ÔøΩ9ÔøΩ9" . $item_promo->meta_titulo . "ÔøΩ9ÔøΩ9ÔøΩ0ÔøΩ1";
+            $meta_titulo = "Ñ1§70Ñ1§71Ñ1§79Ñ1§79" . $item_promo->meta_titulo . "Ñ1§79Ñ1§79Ñ1§70Ñ1§71";
             return view('web_andamios/promo/promo', compact('item_promo', 'costo_desc', 'cant_min', 'descripcion', 'fondo_promo', 'costo_item', 'costo_envio', 'cantidad', 'nombre_product', 'img_barra_pago', "img_banner", "img_social", "meta_titulo"));
         } else {
             return Redirect::to('/promociones');
@@ -291,7 +291,7 @@ class PublicWebController extends Controller
             $cantidad = 1; //CANTIDAD INICIAL
             $cant_min =  (!empty($item_promo->cant_min)) ? $item_promo->cant_min : 0; //CANTIDAD INICIAL
             $nombre_product = $item_promo->nombre_product; //NOMBRE PRODUCTO
-            $meta_titulo = "ÔøΩ0ÔøΩ1ÔøΩ9ÔøΩ9" . $item_promo->meta_titulo . "ÔøΩ9ÔøΩ9ÔøΩ0ÔøΩ1";
+            $meta_titulo = "Ñ1§70Ñ1§71Ñ1§79Ñ1§79" . $item_promo->meta_titulo . "Ñ1§79Ñ1§79Ñ1§70Ñ1§71";
 
             return view('web_andamios/promo_test/promo', compact('item_promo', 'costo_desc', 'cant_min', 'descripcion', 'fondo_promo', 'costo_item', 'costo_envio', 'cantidad', 'nombre_product', 'img_barra_pago', "img_banner", "img_social", "meta_titulo"));
         } else {
@@ -322,13 +322,13 @@ class PublicWebController extends Controller
                     <strong>CONTACTO DESDE : </strong>' . $data_post->url_contacto . '<br>
                     <strong>Nombre : </strong>' . $data_post->name . '<br>
                     <strong>Email : </strong>' . $data_post->email . '<br>
-                    <strong>TelÔøΩÔøΩfono : </strong>' . $data_post->telefono . '<br>
+                    <strong>Tel®¶fono : </strong>' . $data_post->telefono . '<br>
                     <strong>Celular: </strong>' . $data_post->celular . '<br>
                     <strong>Mensaje : </strong>' . $data_post->message . '<br>
                     </body>
                     </html>
                     ';
-                    $mail->FromName = "andamiosligeros.com";
+                    $mail->FromName = "Andamios Ligeros";
                     $titulo = "Contacto desde andamiosligeros.com";
                     $correo_agente = "ventas@andamiosligeros.com";
                     echo $mensaje_enviado = $enviaMail->envia_Correos($correo_agente, $titulo, $mensaje_cliente, $mail);
@@ -361,14 +361,14 @@ class PublicWebController extends Controller
                                                     </tr>
                                                     <tr>
                                                         <td style="padding: 20px 0 30px 0; color: #153643; font-family: Arial, sans-serif; font-size: 16px; line-height: 20px;">
-                                                            <p style="text-align: justify;">ÔøΩ0ÔøΩ3Gracias por contactarnos! en este momento estamos revisando la informaciÔøΩÔøΩn que nos proporcionÔøΩÔøΩ para poder ofrecerle una cotizaciÔøΩÔøΩn personalizada con las especificaciones que requiere.</p>
+                                                            <p style="text-align: justify;">Ñ1§70Ñ1§73Gracias por contactarnos! en este momento estamos revisando la informaciÑ1§7Ñ1§7n que nos proporcionÑ1§7Ñ1§7 para poder ofrecerle una cotizaciÑ1§7Ñ1§7n personalizada con las especificaciones que requiere.</p>
                                                             
-                                                            <p style="text-align: justify;">ÔøΩ0ÔøΩ3Felicidades! Te regalamos un descuento de $500.00MXN en tu primera compra.</p>
-                                                            <p style="text-align: justify;"> <a href="https://api.whatsapp.com/send?phone=+525519484708&amp;text=Hola,%20Soy%20' . $data_post->name . '%20y%20quiero%20aprovechar%20mi%20cupÔøΩÔøΩn%20de%20500.00%20pesos" target="_blank">Click aquÔøΩÔøΩ para obtener el beneficio ÔøΩ9ÔøΩ6</a> </p>
-                                                            <p style="text-align: justify;"><small><b>* No aplica con otras promociones. * Vigencia 5 dÔøΩÔøΩas</b></small></p>
+                                                            <p style="text-align: justify;">Ñ1§70Ñ1§73Felicidades! Te regalamos un descuento de $500.00MXN en tu primera compra.</p>
+                                                            <p style="text-align: justify;"> <a href="https://api.whatsapp.com/send?phone=+525519484708&amp;text=Hola,%20Soy%20' . $data_post->name . '%20y%20quiero%20aprovechar%20mi%20cupÑ1§7Ñ1§7n%20de%20500.00%20pesos" target="_blank">Click aquÑ1§7Ñ1§7 para obtener el beneficio Ñ1§79Ñ1§76</a> </p>
+                                                            <p style="text-align: justify;"><small><b>* No aplica con otras promociones. * Vigencia 5 dÑ1§7Ñ1§7as</b></small></p>
                                                             
-                                                            <p style="text-align: justify;">Es importante que este enterado que cuenta con la confidencialidad de sus datos proporcionados, los cuales serÔøΩÔøΩn utilizados ÔøΩÔøΩnica y exclusivamente para poder darle informaciÔøΩÔøΩn sobre nuestros productos y posibles futuras promociones.</p>
-                                                            <p style="text-align: justify;">Si quisiera brindarnos alguna informaciÔøΩÔøΩn posterior o su cotizaciÔøΩÔøΩn no puede esperar, tambiÔøΩÔøΩn puede comunicarse sin compromiso con alguno de nuestros asesores marcando al 999 646 1314.</p>
+                                                            <p style="text-align: justify;">Es importante que este enterado que cuenta con la confidencialidad de sus datos proporcionados, los cuales serÑ1§7Ñ1§7n utilizados Ñ1§7Ñ1§7nica y exclusivamente para poder darle informaciÑ1§7Ñ1§7n sobre nuestros productos y posibles futuras promociones.</p>
+                                                            <p style="text-align: justify;">Si quisiera brindarnos alguna informaciÑ1§7Ñ1§7n posterior o su cotizaciÑ1§7Ñ1§7n no puede esperar, tambiÑ1§7Ñ1§7n puede comunicarse sin compromiso con alguno de nuestros asesores marcando al 999 646 1314.</p>
                                                                 
                                                             <p>Saludos cordiales</p>
                                                         </td>
@@ -406,7 +406,7 @@ class PublicWebController extends Controller
                                                 <table border="0" cellpadding="0" cellspacing="0" width="100%">
                                                     <tr>
                                                         <td style="color: #ffffff; font-family: Arial, sans-serif; font-size: 12px;" width="50%">
-                                                            &reg; Copyright ÔøΩ0ÔøΩ8 2022 andamiosligeros.com<web/img/>
+                                                            &reg; Copyright Ñ1§70Ñ1§78 2022 andamiosligeros.com<web/img/>
                                                             
                                                         </td>
                                                         <td align="right" style="color: #ffffff; font-family: Arial, sans-serif; font-size: 12px;" width="50%">
@@ -434,10 +434,10 @@ class PublicWebController extends Controller
                     <head>
                     <meta charset="utf-8">
                     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-                    <title>CotizaciÔøΩÔøΩn Cliente</title>
+                    <title>Cotizaci®Æn Cliente</title>
                     </head>
                     <body>
-                    <strong>COTIZACIÔøΩ0ÔøΩ7N DESDE : </strong>' . $data_post->url_contacto . '<br>
+                    <strong>COTIZACIÅ0à7N DESDE : </strong>' . $data_post->url_contacto . '<br>
                     <strong>Nombre : </strong>' . $data_post->name . '<br>
                     <strong>Producto seleccionado: </strong>' . $data_post->andamio_interes . '<br>
                     <strong>Email : </strong>' . $data_post->email . '<br>
@@ -446,8 +446,8 @@ class PublicWebController extends Controller
                     </body>
                     </html>
                     ';
-                    $mail->FromName = "andamiosligeros.com";
-                    $titulo = "CotizaciÔøΩÔøΩn desde andamiosligeros.com";
+                    $mail->FromName = "Andamios Ligeros";
+                    $titulo = "Cotizaci®Æn desde andamiosligeros.com";
                     $correo_agente = "ventas@andamiosligeros.com";
                     echo $mensaje_enviado = $enviaMail->envia_Correos($correo_agente, $titulo, $mensaje_cliente, $mail);
 
@@ -479,14 +479,14 @@ class PublicWebController extends Controller
                                                     </tr>
                                                     <tr>
                                                         <td style="padding: 20px 0 30px 0; color: #153643; font-family: Arial, sans-serif; font-size: 16px; line-height: 20px;">
-                                                            <p style="text-align: justify;">ÔøΩ0ÔøΩ3Gracias por contactarnos! en este momento estamos revisando la informaciÔøΩÔøΩn que nos proporcionÔøΩÔøΩ para poder ofrecerle una cotizaciÔøΩÔøΩn personalizada con las especificaciones que requiere.</p>
+                                                            <p style="text-align: justify;">Ñ1§70Ñ1§73Gracias por contactarnos! en este momento estamos revisando la informaciÑ1§7Ñ1§7n que nos proporcionÑ1§7Ñ1§7 para poder ofrecerle una cotizaciÑ1§7Ñ1§7n personalizada con las especificaciones que requiere.</p>
 
-                                                            <p style="text-align: justify;">ÔøΩ0ÔøΩ3Felicidades! Te regalamos un descuento de $500.00MXN en tu primera compra.</p>
-                                                            <p style="text-align: justify;"> <a href="https://api.whatsapp.com/send?phone=+525519484708&amp;text=Hola,%20Soy%20' . $data_post->name . '%20y%20quiero%20aprovechar%20mi%20cupÔøΩÔøΩn%20de%20500.00%20pesos" target="_blank">Click aquÔøΩÔøΩ para obtener el beneficio ÔøΩ9ÔøΩ6</a> </p>
-                                                            <p style="text-align: justify;"><small><b>* No aplica con otras promociones. * Vigencia 5 dÔøΩÔøΩas</b></small></p>
+                                                            <p style="text-align: justify;">Ñ1§70Ñ1§73Felicidades! Te regalamos un descuento de $500.00MXN en tu primera compra.</p>
+                                                            <p style="text-align: justify;"> <a href="https://api.whatsapp.com/send?phone=+525519484708&amp;text=Hola,%20Soy%20' . $data_post->name . '%20y%20quiero%20aprovechar%20mi%20cupÑ1§7Ñ1§7n%20de%20500.00%20pesos" target="_blank">Click aquÑ1§7Ñ1§7 para obtener el beneficio Ñ1§79Ñ1§76</a> </p>
+                                                            <p style="text-align: justify;"><small><b>* No aplica con otras promociones. * Vigencia 5 dÑ1§7Ñ1§7as</b></small></p>
 
-                                                            <p style="text-align: justify;">Es importante que este enterado que cuenta con la confidencialidad de sus datos proporcionados, los cuales serÔøΩÔøΩn utilizados ÔøΩÔøΩnica y exclusivamente para poder darle informaciÔøΩÔøΩn sobre nuestros productos y posibles futuras promociones.</p>
-                                                            <p style="text-align: justify;">Si quisiera brindarnos alguna informaciÔøΩÔøΩn posterior o su cotizaciÔøΩÔøΩn no puede esperar, tambiÔøΩÔøΩn puede comunicarse sin compromiso con alguno de nuestros asesores marcando al 999 646 1314.</p>
+                                                            <p style="text-align: justify;">Es importante que este enterado que cuenta con la confidencialidad de sus datos proporcionados, los cuales serÑ1§7Ñ1§7n utilizados Ñ1§7Ñ1§7nica y exclusivamente para poder darle informaciÑ1§7Ñ1§7n sobre nuestros productos y posibles futuras promociones.</p>
+                                                            <p style="text-align: justify;">Si quisiera brindarnos alguna informaciÑ1§7Ñ1§7n posterior o su cotizaciÑ1§7Ñ1§7n no puede esperar, tambiÑ1§7Ñ1§7n puede comunicarse sin compromiso con alguno de nuestros asesores marcando al 999 646 1314.</p>
                                                                 
                                                             <p>Saludos cordiales</p>
                                                         </td>
@@ -524,7 +524,7 @@ class PublicWebController extends Controller
                                                 <table border="0" cellpadding="0" cellspacing="0" width="100%">
                                                     <tr>
                                                         <td style="color: #ffffff; font-family: Arial, sans-serif; font-size: 12px;" width="50%">
-                                                            &reg; Copyright ÔøΩ0ÔøΩ8 2022 andamiosligeros.com<web/img/>
+                                                            &reg; Copyright Ñ1§70Ñ1§78 2022 andamiosligeros.com<web/img/>
                                                             
                                                         </td>
                                                         <td align="right" style="color: #ffffff; font-family: Arial, sans-serif; font-size: 12px;" width="50%">
@@ -552,22 +552,22 @@ class PublicWebController extends Controller
                     <head>
                     <meta charset="utf-8">
                     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-                    <title>Cliente descarga ficha TÔøΩÔøΩcnica</title>
+                    <title>Cliente descarga ficha T®¶cnica</title>
                     </head>
                     <body>
-                    <strong>COTIZACIÔøΩ0ÔøΩ7N DESDE : </strong>' . $data_post->url_contacto . '<br>
+                    <strong>COTIZACIÅ0à7N DESDE : </strong>' . $data_post->url_contacto . '<br>
                     <strong>Nombre : </strong>' . $data_post->name . '<br>
                     <strong>Email : </strong>' . $data_post->email . '<br>
                     <strong>Celular: </strong>' . $data_post->celular . '<br>
                     </body>
                     </html>
                     ';
-                    $mail->FromName = "andamiosligeros.com";
-                    $titulo = "CotizaciÔøΩÔøΩn desde andamiosligeros.com";
+                    $mail->FromName = "Andamios Ligeros";
+                    $titulo = "Cotizaci®Æn desde andamiosligeros.com";
                     $correo_agente = "ventas@andamiosligeros.com";
                     echo $mensaje_enviado = $enviaMail->envia_Correos($correo_agente, $titulo, $mensaje_cliente, $mail);
 
-                    $titulo2 = "Hola" . $data_post->name . ", aquÔøΩÔøΩ puedes descargar la ficha tÔøΩÔøΩcnica";
+                    $titulo2 = "Hola" . $data_post->name . ", aquÑ1§7Ñ1§7 puedes descargar la ficha tÑ1§7Ñ1§7cnica";
                     $mensaje = '
                     <html xmlns="http://www.w3.org/1999/xhtml">
                     <head>
@@ -595,12 +595,12 @@ class PublicWebController extends Controller
                                                     </tr>
                                                     <tr>
                                                         <td style="padding: 20px 0 30px 0; color: #153643; font-family: Arial, sans-serif; font-size: 16px; line-height: 20px;">
-                                                            <p style="text-align: justify;">Estimado cliente en el siguiente enlace podrÔøΩÔøΩ descargar la ficha tÔøΩÔøΩcnica solicitada</p>
-                                                            <p><a style="text-align: justify; background: #0648d6; color: white; padding: 5px 10px;" target="_blank" href="https://andamiosligeros.com/fichas_tecnicas/' . $data_post->ficha_andamio . '">Descargar Ficha TÔøΩÔøΩcnica</a></p>
+                                                            <p style="text-align: justify;">Estimado cliente en el siguiente enlace podrÑ1§7Ñ1§7 descargar la ficha tÑ1§7Ñ1§7cnica solicitada</p>
+                                                            <p><a style="text-align: justify; background: #0648d6; color: white; padding: 5px 10px;" target="_blank" href="https://andamiosligeros.com/fichas_tecnicas/' . $data_post->ficha_andamio . '">Descargar Ficha TÑ1§7Ñ1§7cnica</a></p>
                                                             
-                                                            <p style="text-align: justify;">ÔøΩ0ÔøΩ3Felicidades! Te regalamos un descuento de $500.00MXN en tu primera compra.</p>
-                                                            <p style="text-align: justify;"> <a href="https://api.whatsapp.com/send?phone=+525519484708&amp;text=Hola,%20Soy%20' . $data_post->name . '%20y%20quiero%20aprovechar%20mi%20cupÔøΩÔøΩn%20de%20500.00%20pesos" target="_blank">Click aquÔøΩÔøΩ para obtener el beneficio ÔøΩ9ÔøΩ6</a> </p>
-                                                            <p style="text-align: justify;"><small><b>* No aplica con otras promociones. * Vigencia 5 dÔøΩÔøΩas</b></small></p>
+                                                            <p style="text-align: justify;">Ñ1§70Ñ1§73Felicidades! Te regalamos un descuento de $500.00MXN en tu primera compra.</p>
+                                                            <p style="text-align: justify;"> <a href="https://api.whatsapp.com/send?phone=+525519484708&amp;text=Hola,%20Soy%20' . $data_post->name . '%20y%20quiero%20aprovechar%20mi%20cupÑ1§7Ñ1§7n%20de%20500.00%20pesos" target="_blank">Click aquÑ1§7Ñ1§7 para obtener el beneficio Ñ1§79Ñ1§76</a> </p>
+                                                            <p style="text-align: justify;"><small><b>* No aplica con otras promociones. * Vigencia 5 dÑ1§7Ñ1§7as</b></small></p>
 
                                                             <p>Saludos cordiales</p>
                                                         </td>
@@ -638,7 +638,7 @@ class PublicWebController extends Controller
                                                 <table border="0" cellpadding="0" cellspacing="0" width="100%">
                                                     <tr>
                                                         <td style="color: #ffffff; font-family: Arial, sans-serif; font-size: 12px;" width="50%">
-                                                            &reg; Copyright ÔøΩ0ÔøΩ8 2022 andamiosligeros.com<web/img/>
+                                                            &reg; Copyright Ñ1§70Ñ1§78 2022 andamiosligeros.com<web/img/>
                                                             
                                                         </td>
                                                         <td align="right" style="color: #ffffff; font-family: Arial, sans-serif; font-size: 12px;" width="50%">

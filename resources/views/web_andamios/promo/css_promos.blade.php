@@ -14,6 +14,10 @@
         overflow-x: hidden;
     }
 
+    .promo-popup-overlay.is-visible {
+        display: none !important;
+    }
+
     .seccion-promo {
         margin-top: 20px;
     }
@@ -27,9 +31,9 @@
     }
 
     .txt-nomb-prod {
-        font-size: 32px !important;
+        font-size: 28px !important;
         font-weight: 600;
-        margin: 20px 0;
+        margin-bottom: 20px;
     }
 
     .text-vencido h2 {
@@ -678,6 +682,7 @@
         box-shadow: 0px 8px 17px -10px #d7d7d7;
         letter-spacing: 0.7px;
         line-height: 1.4;
+        font-size: 14px;
     }
 
     .col12 {
@@ -840,7 +845,7 @@
     }
 
     .cont-contacto p {
-        font-size: 18px;
+        font-size: 16px;
     }
 
     @-webkit-keyframes btnhero {
@@ -882,7 +887,7 @@
 
     @media (min-width: 1024px) {
         .cont-contacto {
-            max-width: 450px !important;
+            max-width: 420px !important;
         }
     }
 </style>

@@ -126,6 +126,11 @@ Route::get(
     ]
 );
 
+Route::get('/pago-cotizacion-retorno', [
+    'uses' => 'WebhooksController@pagoCotizacionRetorno',
+    'as' => 'pago.cotizacion.retorno',
+]);
+
 /*fin ver ventas web*/
 Route::get(
     '/pdf/redes-anticaidas/{ruta_encrypt}',
@@ -447,6 +452,14 @@ Route::post('/clear', 'CartWebController@clearCart')->name('clear_carrito');
 Route::get('/remove', 'CartWebController@removeCart')->name('remove_carrito');
 Route::post('/checkout', 'CartWebController@checkout')->name('checkout');
 
+// 1. RUTA DE RETORNO (BACK URL)
+// Esta es la ruta a la que Mercado Pago redirecciona al cliente después de pagar.
+Route::get('/pago-tienda-online', 'WebhooksController@pagoTiendaOnline')->name('pago_tienda_online');
+
+// 2. RUTA DEL WEBHOOK RECEPTOR (EL NUEVO ENDPOINT)
+// Esta es la ruta que recibe el POST reenviado desde Scoregol.
+Route::post('/webhooks/actualiza-orden', 'WebhooksController@actualizaOrdenWebhook');
+
 // Comprar en landing
 Route::get('/comprarAhora', 'CartWebController@comprarAhora')->name('comprar_ahora');
 
@@ -463,16 +476,6 @@ Route::post(
     [
         'uses' => 'CartWebController@ajax_tienda_web',
         'as' => 'path_ajax_tienda_web',
-    ]
-);
-
-
-
-Route::get(
-    'pay_mercado/payweb',
-    [
-        'uses' => 'WebhooksController@pagoTiendaOnline',
-        'as' => 'webhooks_payweb',
     ]
 );
 
@@ -512,9 +515,22 @@ Route::get('/politicas-pagos', function () {
 Route::get('/politicas-cambios', function () {
     return view('web_andamios.politicas.cambios.cambios');
 });
+
+Route::get('/galeria', function () {
+    return view('web_andamios.galeria.galeria');
+});
+
+Route::get('/galeria', function () {
+    $imagenes = \App\ImagenGaleria::orderBy('display_order', 'asc')->get();
+
+    return view('web_andamios.galeria.galeria', compact('imagenes'));
+});
+
 Route::any('{any}', function () {
     return view('web_andamios.errors.404');
 })->where('any', '.*');
+
+
 
 /****FIN RUTAS WEB****/
 /*

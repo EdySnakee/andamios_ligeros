@@ -3,7 +3,7 @@
     <div class="card shadow mb-4">
       <div class="card-header py-3">
         <h3 class="m-0 font-weight-bold text-primary" style="display: inline;"><i class="fa fa-percent" aria-hidden="true"></i> Promociones</h3>
-        <a data-toggle="tooltip" data-placement="top" title="Tooltip on top" href="{{route('app_accion_promos_web')}}" class="btn btn-success pull-right btn-add"><i class="fas fa-plus-circle"></i> Agregar promoción</a>
+        <a data-toggle="tooltip" data-placement="top" title="Tooltip on top" href="{{route('app_accion_promos_web')}}" class="btn btn-success pull-right btn-add"><i class="fas fa-plus-circle"></i> Agregar promocion</a>
       </div>
       <div class="card-body">
         <div class="table-responsive">
@@ -19,8 +19,9 @@
                 <th>ENVIO</th>
                 <th>PRECIO</th>
                 <th>TIPO</th>
+                <th>DESTACADO</th> 
                 <th>ESTATUS</th>
-                <th>ACCIÓN</th>
+                <th>ACCION</th>
               </tr>
             </thead>
             <tbody>

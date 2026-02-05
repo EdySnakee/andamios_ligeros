@@ -212,11 +212,11 @@
             <div class="col-int-prom">
                 @if ($item_promo->status == 2)
                 <div class="eti-vencida">
-                    <h2>PROMO VENCIDA 😞</h2>
+                    <h2>PROMO VENCIDA 馃槥</h2>
                 </div>
                 <div class="text-vencido">
                     <div class="cont-txt-pinfo">
-                        <h2>¡LO SENTIMOS! <br> POR EL MOMENTO ESTA PROMOCION SE ENCUENTRA VENCIDA. <br> CONTACTANOS
+                        <h2>隆LO SENTIMOS! <br> POR EL MOMENTO ESTA PROMOCION SE ENCUENTRA VENCIDA. <br> CONTACTANOS
                             PARA BRINDARTE LA MEJOR OPCION </h2>
                         <ul class="list-botonera">
                             <li>
@@ -240,7 +240,7 @@
                 @elseif ($item_promo->status == 3)
                 <div class="text-vencido">
                     <div class="cont-txt-pinfo">
-                        <h2>¡YA CASI! <br> REGRESA PRONTO, ESTA PROMOCION ESTARA ACTIVA EN EL BUEN FIN DEL 17 AL 19
+                        <h2>隆YA CASI! <br> REGRESA PRONTO, ESTA PROMOCION ESTARA ACTIVA EN EL BUEN FIN DEL 17 AL 19
                             DE NOVIEMBRE. <br> CONTACTANOS PARA BRINDARTE LA MEJOR OPCION </h2>
                         <ul class="list-botonera">
                             <li>
@@ -449,7 +449,7 @@
                     <div class="cont-botones">
                         <ul>
                             <li>
-                                <a id="btn-accion-mp" class=""  data-accion="close" href="#">🌟 SOLICITAR PROMO 🤑🤙</a>
+                                <a id="btn-accion-mp" class=""  data-accion="close" href="#">馃専 SOLICITAR PROMO 馃馃</a>
                             </li>
                         </ul>
                     </div>
@@ -677,11 +677,11 @@
             <div class="col-int-prom">
                 @if ($item_promo->status == 2)
                 <div class="eti-vencida">
-                    <h2>PROMO VENCIDA 😞</h2>
+                    <h2>PROMO VENCIDA 馃槥</h2>
                 </div>
                 <div class="text-vencido">
                     <div class="cont-txt-pinfo">
-                        <h2>¡LO SENTIMOS! <br> POR EL MOMENTO ESTA PROMOCION SE ENCUENTRA VENCIDA. <br> CONTACTANOS
+                        <h2>隆LO SENTIMOS! <br> POR EL MOMENTO ESTA PROMOCION SE ENCUENTRA VENCIDA. <br> CONTACTANOS
                             PARA BRINDARTE LA MEJOR OPCION </h2>
                         <ul class="list-botonera">
                             <li>
@@ -705,7 +705,7 @@
                 @elseif ($item_promo->status == 3)
                 <div class="text-vencido">
                     <div class="cont-txt-pinfo">
-                        <h2>¡YA CASI! <br> REGRESA PRONTO, ESTA PROMOCION ESTARA ACTIVA EN EL BUEN FIN DEL 17 AL 19
+                        <h2>隆YA CASI! <br> REGRESA PRONTO, ESTA PROMOCION ESTARA ACTIVA EN EL BUEN FIN DEL 17 AL 19
                             DE NOVIEMBRE. <br> CONTACTANOS PARA BRINDARTE LA MEJOR OPCION </h2>
                         <ul class="list-botonera">
                             <li>
@@ -914,7 +914,7 @@
                     <div class="cont-botones">
                         <ul>
                             <li>
-                                <a id="btn-accion-mp" class=""  data-accion="close" href="#">🌟 SOLICITAR PROMO 🤑🤙</a>
+                                <a id="btn-accion-mp" class=""  data-accion="close" href="#">馃専 SOLICITAR PROMO 馃馃</a>
                             </li>
                         </ul>
                     </div>
@@ -930,7 +930,13 @@
 
 @stop
 @section('js')
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js"
+    integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"> </script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init();
+</script>
 @include('web_andamios.promo.js_promos')
 @include('web_andamios.includes.scripts_funciones')
-<script></script>
 @stop

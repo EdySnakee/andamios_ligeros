@@ -47,6 +47,7 @@
       @include('web_redes.includes.header-sistemas')
     @endif
   
+
   <main>
     @yield('content')
   </main>
