@@ -144,7 +144,7 @@
                         STP-5 </a>
                     <a href="{{ url('/tienda/andamio-tradicional-plegable-galvanizado-multiusos-stp-6') }}">Modelo
                         STP-6 </a>
-                    <a href="{{ url('/tienda/andamio-plegable-galvanizado-multiusos-sbt-6---sin-accesorios') }}">Modelo
+                    <a href="{{ url('/andamios-plegables-multiusos-galvanizados') }}">Modelo
                         SBT-6 <i class="fa fa-certificate" aria-hidden="true"></i></a>
                     <a href="{{ url('/tienda/andamio-ligero-plegable-multiusos-sbt-7-sin-plataform') }}">Modelo
                         SBT-7 </i></a>

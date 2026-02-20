@@ -12,8 +12,8 @@
 <meta property="og:site_name" content="{{ $meta_titulo }}" />
 <meta property="og:description" content="{{ $descripcion }}" />
 
-@include('web_andamios.promo.css_promos')
 @include('web_andamios.includes.css_extra_loco')
+@include('web_andamios.promo.css_promos')
 @include('web_andamios.includes.scripts_seleccion_medidas')
 <link rel="stylesheet" href="{{ url('web/owl/owlcarousel/assets/owl.carousel.min.css') }}">
 <link rel="stylesheet" href="{{ url('loco/css/bootstrap.css') }}">
@@ -403,6 +403,8 @@
                                             </tbody>
                                         </table>
                                     </div>
+                                    <div class="info_mp">
+                                    </div>
                                 </div>
                                 {{--
                                         <div class="info-resumen col-md">
@@ -431,10 +433,6 @@
                                             <br>
                                         </div>
                                         --}}
-                            </div>
-                            <div class="cont-f-pasarela">
-                                <div class="info_mp">
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -868,6 +866,8 @@
                                             </tbody>
                                         </table>
                                     </div>
+                                    <div class="info_mp">
+                                    </div>
                                 </div>
                                 {{--
                                         <div class="info-resumen col-md">
@@ -896,10 +896,6 @@
                                             <br>
                                         </div>
                                         --}}
-                            </div>
-                            <div class="cont-f-pasarela">
-                                <div class="info_mp">
-                                </div>
                             </div>
                         </div>
                     </div>

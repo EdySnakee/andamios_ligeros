@@ -1,4 +1,8 @@
 <style>
+     .carousel-clientes {
+        padding: 40px 0;
+     }
+
     .logo-marca img {
         padding: 1.2vw
     }
@@ -10,7 +14,7 @@
 }
 </style>
 
-<section class=" bg-white" id="clientes">
+<section class="carousel-clientes" id="clientes">
     <div class="container-fluid">
         <div class="tit-clientes text-center">
             <h1>NUESTROS CLIENTES</h1>

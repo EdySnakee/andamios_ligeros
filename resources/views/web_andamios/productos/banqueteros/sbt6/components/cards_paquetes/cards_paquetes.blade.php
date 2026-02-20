@@ -3,14 +3,14 @@
         <div class="row products-row">
 
             <!-- Card 1 -->
-            <div class="col-12 col-sm-6 col-lg-4 mb-4">
+            <div class="col-12 col-sm-6 col-lg-4 mb-4" id="paquete-pr1">
                 <div class="producto-card reveal">
                     <h5 class="plan-title">SBT-6 y plataforma</h5>
                     <div class="img-wrap">
                         <img src="/web/img/andamios/SBT-6/Andamio-Ligero-SBT6-Con-Plataforma.png" alt="Andamio SBT-6">
                     </div>
                     <p class="plan-price">$4400 <span class="plan-unit">MXN</span></p>
-                    <a target="new" href="https://andamiosligeros.com/tienda/andamio-ligero-sbt-6-con-plataforma"
+                    <a target="new" href="{{ url('/promociones/promocion-plataforma-gratis-en-la-compra-de-tu-andamio') }}"
                         class="btn-comprar">Comprar Ahora</a>
                     <ul class="features flex-grow">
                         <li>Plataforma Metálica Reforzada</li>
@@ -24,7 +24,7 @@
             </div>
 
             <!-- Card 2 (destacada) -->
-            <div class="col-12 col-sm-6 col-lg-4 mb-4">
+            <div class="col-12 col-sm-6 col-lg-4 mb-4" id="paquete-pr2">
                 <div class="producto-card destacado reveal">
                     <div class="badge-top">Más vendido</div>
                     <h5 class="plan-title">Andamio SBT-6</h5>
@@ -33,7 +33,7 @@
                     </div>
                     <p class="plan-price plan-price-destacado">$3100 <span class="plan-unit">MXN</span></p>
                     <a target="_blank"
-                        href="https://andamiosligeros.com/promociones/promocion-andamio-ligero-plegable-sbt6"
+                        href="{{ url('/promociones/promocion-plataforma-gratis-en-la-compra-de-tu-andamio') }}"
                         class="btn-comprar destacado-btn">Comprar Ahora</a>
                     <ul class="features flex-grow">
                         <li>Estructura resistente</li>
@@ -45,7 +45,7 @@
             </div>
 
             <!-- Card 3 -->
-            <div class="col-12 col-sm-6 col-lg-4 mb-4">
+            <div class="col-12 col-sm-6 col-lg-4 mb-4" id="paquete-pr3">
                 <div class="producto-card reveal">
                     <h5 class="plan-title">SBT-6 completo</h5>
                     <div class="img-wrap">
@@ -66,7 +66,7 @@
             </div>
 
             <!-- Card 4 -->
-            <div class="col-12 col-sm-6 col-lg-4 mb-4">
+            <div class="col-12 col-sm-6 col-lg-4 mb-4" id="paquete-pr4">
                 <div class="producto-card reveal">
                     <h5 class="plan-title">SBT-6 con Barandal y Plataforma</h5>
                     <div class="img-wrap">
@@ -90,7 +90,7 @@
             </div>
 
             <!-- Card 5 -->
-            <div class="col-12 col-sm-6 col-lg-4 mb-4">
+            <div class="col-12 col-sm-6 col-lg-4 mb-4" id="paquete-pr5">
                 <div class="producto-card reveal">
                     <h5 class="plan-title">SBT-6 con Escalera y Plataforma</h5>
                     <div class="img-wrap">
@@ -113,7 +113,7 @@
             </div>
 
             <!-- Card 6 -->
-            <div class="col-12 col-sm-6 col-lg-4 mb-4">
+            <div class="col-12 col-sm-6 col-lg-4 mb-4" id="paquete-pr6">
                 <div class="producto-card reveal">
                     <h5 class="plan-title">SBT-6 completo</h5>
                     <div class="img-wrap">

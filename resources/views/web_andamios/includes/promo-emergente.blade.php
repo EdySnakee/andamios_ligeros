@@ -1,13 +1,10 @@
 <style>
     :root {
         --al-blue: #0052cc;
-        /* azul Andamios */
         --al-yellow: #ffc400;
-        /* amarillo botón PROMOCIONES */
         --al-dark: #111827;
     }
 
-    /* Overlay */
     .promo-popup-overlay {
         position: fixed;
         inset: 0;
@@ -15,7 +12,8 @@
         display: none;
         align-items: center;
         justify-content: center;
-        padding: 16px;
+        padding: 10px;
+        /* Reducido para dar más espacio al popup en móviles */
         z-index: 9999;
     }
 
@@ -23,181 +21,181 @@
         display: flex;
     }
 
-    /* Caja principal del popup */
+    /* CONTENEDOR PRINCIPAL */
     .promo-popup {
         position: relative;
-        width: min(92vw, 900px);
-        max-height: 90vh;
-        border-radius: 22px;
-        overflow: hidden;
         background: #ffffff;
+        border-radius: 22px;
         box-shadow: 0 18px 45px rgba(15, 23, 42, 0.35);
         animation: promoPopupIn .25s ease-out;
+        height: 65vh;
+        max-height: 800px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        max-width: 715px;
     }
 
-    /* Contenido interno: centrado y con buen padding */
+    .promo-popup-close {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 2px solid var(--al-blue);
+        background: #ffffff;
+        color: var(--al-blue);
+        font-size: 20px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 20;
+        /* Por encima de todo */
+        transition: transform .2s;
+    }
+
+    .promo-popup-close:hover {
+        transform: scale(1.1);
+    }
+
+    /* ÁREA DE CONTENIDO (FLEXIBLE) */
     .promo-popup-content {
-        padding: 24px 34px 32px;
-        /* ← padding general */
+        /* Ocupa el 100% del alto del padre (.promo-popup) */
+        flex: 1;
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 12px;
-        text-align: center;
+        padding: 30px;
+        box-sizing: border-box;
+        height: 100%;
+        /* Asegura que llene el padre */
     }
 
-    /* IMG grande, centrada, hasta 70% de la pantalla y con espacio */
-    .promo-popup-img {
-        width: 100%;
-        max-height: 70vh;
-        object-fit: contain;
-        display: block;
-        background: #f3f4f6;
-        padding: 18px;
-        /* ← separada de los bordes */
-        border-radius: 16px;
-    }
-
-    /* Tag PROMOCIONES */
-    .promo-popup-tag {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 5px 14px;
-        border-radius: 999px;
-        font-size: 12px;
-        font-weight: 800;
-        letter-spacing: .12em;
-        text-transform: uppercase;
-        background: var(--al-yellow);
-        color: #111827;
-        margin-bottom: 4px;
-    }
-
+    /* 1. TÍTULO (No se encoge) */
     .promo-popup-content h2 {
-        margin: 0;
-        font-size: clamp(20px, 2.4vw, 28px);
+        margin: 0 0 10px 0;
         font-weight: 900;
         color: var(--al-dark);
-        max-width: 90%;
+        text-align: center;
+        flex-shrink: 0;
     }
 
-    .promo-popup-content p {
-        margin: 0;
-        font-size: 15px;
-        line-height: 1.55;
-        color: #4b5563;
-        max-width: 460px;
+    /* 2. ESPACIO DE LA IMAGEN (Flexible) */
+    .promo-popup-img-link {
+        flex: 1;
+        width: 100%;
+        position: relative;
+        min-height: 0;
+        margin-bottom: 10px;
     }
 
-    /* Botón CTA estilo Andamios: grande y centrado */
+    /* 3. LA IMAGEN REAL (Absoluta) */
+    .promo-popup-img {
+        position: absolute;
+        inset: 0;
+        width: min(100%, 700px);
+        height: 100%;
+        object-fit: contain;
+        display: block;
+        margin: auto;
+    }
+
+    /* 4. BOTÓN (No se encoge) */
     .promo-popup-cta {
+        flex-shrink: 0;
+        /* PROHIBIDO ENCOGERSE */
         display: inline-flex;
         justify-content: center;
         align-items: center;
-
-        width: 100%;
-        max-width: 320px;
-        padding: 14px 22px;
-        margin-top: 10px;
-
-        font-size: 16px;
+        padding: 12px 24px;
+        font-size: clamp(14px, 2.5vh, 16px);
         font-weight: 800;
-        text-decoration: none;
         text-transform: uppercase;
-        letter-spacing: .04em;
-
         border-radius: 999px;
         background: var(--al-yellow);
         color: #000;
         border: 2px solid var(--al-blue);
-
-        box-shadow: 0 12px 28px rgba(0, 82, 204, 0.28);
-        transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+        text-decoration: none;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        transition: transform .15s;
     }
 
     .promo-popup-cta:hover {
-        background: #ffe27a;
         transform: translateY(-2px);
-        box-shadow: 0 16px 36px rgba(0, 82, 204, 0.42);
     }
 
-    /* Botón de cerrado mejorado */
-    .promo-popup-close {
-        position: absolute;
-        top: 12px;
-        right: 12px;
-        width: 34px;
-        height: 34px;
-        border-radius: 999px;
-        border: 2px solid var(--al-blue);
-        background: #ffffff;
-        color: var(--al-blue);
-        font-size: 18px;
-        font-weight: 700;
-        line-height: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
-        transition: background .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
-    }
-
-    .promo-popup-close:hover {
-        background: var(--al-blue);
-        color: #ffffff;
-        transform: translateY(-1px);
-        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.26);
-    }
-
-    /* Animación entrada */
     @keyframes promoPopupIn {
         from {
             opacity: 0;
-            transform: translateY(10px) scale(.96);
+            transform: scale(0.95);
         }
 
         to {
             opacity: 1;
-            transform: translateY(0) scale(1);
+            transform: scale(1);
         }
     }
 
-    /* Responsive móvil */
-    @media (max-width: 640px) {
+    /* Ajuste para pantallas muy apaisadas (Landscape móvil) */
+    @media (max-height: 500px) {
         .promo-popup {
-            width: 94vw;
-            max-height: 92vh;
-            border-radius: 18px;
+            flex-direction: row;
+            /* Cambia a horizontal si es muy bajita la pantalla */
+            height: 90vh;
+            width: 90vw;
+            max-width: 700px;
         }
 
         .promo-popup-content {
-            padding: 18px 16px 26px;
+            flex-direction: row;
+            gap: 15px;
+            padding: 15px;
         }
 
-        .promo-popup-close {
-            top: 8px;
-            right: 8px;
-            width: 30px;
-            height: 30px;
-            font-size: 16px;
+        .promo-popup-img-link {
+            flex: 1;
+            height: 100%;
+            margin-bottom: 0;
         }
 
-        .promo-popup-img {
-            padding: 14px;
+        .promo-popup-info-side {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            width: 40%;
+            gap: 10px;
         }
-    }
 
-    .promo-popup-img-link {
-        display: block;
-        width: 100%;
-        cursor: pointer;
-    }
+        /* Reestructuración interna para modo landscape */
+        .promo-popup-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr;
+            align-items: center;
+            gap: 20px;
+        }
 
-    .promo-popup-img-link img {
-        width: 100%;
-        display: block;
+        .promo-popup-img-link {
+            order: 1;
+            /* Imagen a la izquierda */
+            height: 100%;
+        }
+
+        .text-group {
+            order: 2;
+            /* Texto a la derecha */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .promo-popup-content h2 {
+            font-size: 18px;
+        }
     }
 </style>
 

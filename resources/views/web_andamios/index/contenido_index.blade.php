@@ -25,6 +25,16 @@
 	<a href="#thanks" class="scroll-down-a"><span></span></a>
 </section>
 
+{{-- SEPARADOR --}}
+@include('web_andamios.productos.banqueteros.sbt6.components.separador_producto.separador')
+<div style="margin-bottom: 50px;"></div>
+
+{{-- GALERIA --}}
+@include('web_andamios.productos.banqueteros.sbt6.components.galeria_producto.galeria')
+
+{{-- DROP --}}
+@include('web_andamios.productos.banqueteros.sbt6.components.drop_producto.drop')
+
 <div class="banner beneficios">
 	<div class="contenido">
 		<div class="grid-flex grid-items-4">
@@ -63,6 +73,34 @@
 		</div>
 	</div>
 </div>
+
+{{-- IMG INTERACTIVA --}}
+@include('web_andamios.productos.banqueteros.sbt6.components.imagen_interactiva.sbt6-explainer')
+
+<!-- Contenedor moderno para tu transmisión -->
+<div style="
+    max-width: 900px;
+    margin: 35px auto;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    background: #111;
+    border: 1px solid rgba(255,255,255,0.08);
+">
+  <div style="position:relative;padding-bottom:56.25%;height:0;">
+    <iframe 
+        src="https://www.youtube.com/embed/aPFhPgrYbec?autoplay=1" 
+        frameborder="0" 
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+        allowfullscreen
+        style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;">
+    </iframe>
+  </div>
+</div>
+
+
+{{-- SEPARADOR --}}
+@include('web_andamios.productos.banqueteros.sbt6.components.separador_producto.separador')
 
 <section class="seccion-normal bienvenida">
 	<div class="contenido">
@@ -111,6 +149,27 @@
 			<h1>DESCUBRE NUESTROS MODELOS</h1>
 		</div>
 		<div class="owl-carousel" id="carrousel-andamios">
+		  	<div class="item-carrousel">
+				<div class="grid-flex wrapper">
+			  		<div class="col-7">
+			  			<div class="texto-c">
+			  				<h3 class="text-left text-yellow">ANDAMIOS LIGEROS</h3>
+			  				<h2 class="border-title-secc">
+			  					PLEGABLE SBT-6
+			  				</h2>
+					  		<p class="text-justify p-font-s">Nuestros andamios ligeros SBT-6 son fáciles de transportar, gracias a su diseño plegable y su peso reducido. Además, su diseño robusto y seguro garantiza la máxima estabilidad al trabajar en altura, proporcionando la seguridad que necesitas para realizar tu trabajo de manera efectiva.</p>
+					  		<p class="text-justify p-font-s">Descubre más acerca de nuestro producto estrella:</p>
+					  		<div class="botonera-c">
+					  			<a href="{{ url('/andamios-plegables-multiusos-galvanizados') }}" class="btn-slide btn-vermas">Ver más</a>
+					  			<a id="cotizar" href="#" class="btn-slide btn-cotizar-s" data-product="Andamio Plegable SBT-6">Cotizar</a>
+					  		</div>
+			  			</div>
+			  		</div>
+			  		<div class="col-5 imagen-c">
+			  			<img class="owl-img-and" src="{{url('web/img/andamios/andamios-plegables-multiusos-galvanizados.webp')}}" alt="Andamio Plegable SBT-6">
+			  		</div>
+				</div>
+		  	</div>
 		  	<div class="item-carrousel">
 				<div class="grid-flex wrapper">
 			  		<div class="col-7">
@@ -285,6 +344,21 @@
 		</div>
 	</div>
 </section>
+
+
+
+
+{{-- SEPARADOR CON PADRE--}}
+<div style="margin-top: -40px; margin-bottom: 40px;">
+	@include('web_andamios.productos.banqueteros.sbt6.components.separador_producto.separador')
+</div>
+
+{{-- PAQUETES --}}
+@include('web_andamios.productos.banqueteros.sbt6.components.cards_paquetes.cards_paquetes')
+
+{{-- COMPONENTES --}}
+@include('web_andamios.productos.banqueteros.sbt6.components.componentes_producto.componentes')
+
 @include('web_andamios.index.banner-financial')
 <section class="seccion-normal bg-white" id="clientes">
 	<div class="contenido">
@@ -321,3 +395,6 @@
         </div>
 	</div>
 </section>
+<a class="arriba-homepage" href="#">
+	↑
+</a>

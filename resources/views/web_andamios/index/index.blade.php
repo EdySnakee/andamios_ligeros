@@ -14,6 +14,29 @@
 	
 	<link rel="canonical" href="{{url('/')}}">
 	<meta property="og:url" content="{{url('/')}}" />
+    <link rel="stylesheet" href="{{ url('loco/css/bootstrap.css') }}">
+
+    <style>
+        .col-4, .col-5, .col-7, .col-8 {
+            max-width: 100%;
+        }
+
+        .row {
+            margin: 0;
+        }
+
+        .px-4 {
+            padding: 0 !important;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: bold !important;
+        }
+
+        #paquete-pr4, #paquete-pr5, #paquete-pr6 {
+            display: none !important;
+        }
+    </style>
 @stop
 
 @section('content')
@@ -24,6 +47,7 @@
 @stop
 @section('js')
     <script src="{{url('web/owl/owlcarousel/owl.carousel.min.js')}}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js"></script>
     @include('web_andamios.includes.scripts_funciones')
     <script>
     $(document).ready(function(){

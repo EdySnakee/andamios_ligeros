@@ -52,7 +52,7 @@
             Andamio <b style="color:#1E3A8A;">SBT-6</b>
         </h2>
 
-        <a class="hero-btn" href="{{ url('/promociones/promo-mayo-2025-3100') }}">
+        <a class="hero-btn" href="{{ url('/promociones/promocion-plataforma-gratis-en-la-compra-de-tu-andamio') }}">
             COMPRAR AHORA
         </a>
     </div>

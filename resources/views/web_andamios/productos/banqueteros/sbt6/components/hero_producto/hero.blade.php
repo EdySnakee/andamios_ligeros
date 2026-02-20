@@ -135,7 +135,7 @@
         <img class="hero-titulo" src="{{ url('web/img/titulo-andamio-plegable-nor.png') }}" alt="">
         <div style="margin: 40px 0px;"  >
 
-            <a class="hero-btn" href="{{ url('/promociones/promocion-andamio-ligero-plegable-sbt6') }}">
+            <a class="hero-btn" href="{{ url('/promociones/promocion-plataforma-gratis-en-la-compra-de-tu-andamio') }}">
                 COMPRAR AHORA</a>
         </div>
 

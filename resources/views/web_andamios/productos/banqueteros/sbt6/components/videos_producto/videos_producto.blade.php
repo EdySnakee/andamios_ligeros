@@ -1,7 +1,7 @@
 <section class="producto-video">
     <div class="container">
         <div class="text-center" style="margin: 40px 0px;">
-            <a class="hero-btn" href="{{ url('/promociones/promocion-andamio-ligero-plegable-sbt6') }}">
+            <a class="hero-btn" href="{{ url('/promociones/promocion-plataforma-gratis-en-la-compra-de-tu-andamio') }}">
                 COMPRAR AHORA</a>
         </div>
 

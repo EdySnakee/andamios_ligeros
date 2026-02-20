@@ -1,7 +1,7 @@
 @include('web_andamios.components.galeria_producto.galeria_css')
 @include('web_andamios.components.galeria_producto.galeria_js')
 
-<section id="informacion-producto">
+<section id="informacion-producto" style="overflow-x: hidden;">
     <div class="container">
         <div class="row align-items-center">
             <div class="col-lg-6 col-md-7 mb-4">
@@ -63,8 +63,8 @@
                     reducido. Además, su diseño robusto y seguro garantiza la máxima estabilidad al trabajar en altura,
                     proporcionando la seguridad que necesitas para realizar tu trabajo de manera efectiva.
                 </p>
-                <div class="mt-4 pt-4 text-center">
-                    <a class="hero-btn" href="{{ url('/promociones/promocion-andamio-ligero-plegable-sbt6') }}">
+                <div class="mt-4 pt-4 text-center" style="padding-bottom: 40px;">
+                    <a class="hero-btn" href="{{ url('/promociones/promocion-plataforma-gratis-en-la-compra-de-tu-andamio') }}">
                         COMPRAR AHORA
                     </a>
                 </div>

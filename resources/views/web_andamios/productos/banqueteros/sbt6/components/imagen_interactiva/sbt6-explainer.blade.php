@@ -1,28 +1,25 @@
 <style>
-    /* ===== Hotspots CSS sin Tailwind ===== */
+    /* ===== Estilos Generales ===== */
     .sbt6-wrap {
         max-width: 960px;
         margin: 4px auto;
         padding: 0 12px;
-        position: relative
+        position: relative;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
     }
 
     .sbt6-stage {
         position: relative;
         width: 100%;
-        /* background: #f6f7f8; */
-        /* border-radius: 14px; */
-        /* box-shadow: 0 8px 24px rgba(0, 0, 0, .08); */
-        overflow: hidden
+        overflow: hidden; /* Mantiene todo dentro del marco */
     }
 
     .sbt6-stage::before {
         content: "";
         display: block;
-        padding-top: 133.33%;
+        padding-top: 133.33%; /* Aspect Ratio */
     }
 
-    /* relación aprox 3:4; ajusta si tu imagen es otra */
     .sbt6-img {
         position: absolute;
         inset: 0;
@@ -30,9 +27,10 @@
         height: 100%;
         object-fit: contain;
         pointer-events: none;
-        user-select: none
+        user-select: none;
     }
 
+    /* ===== Hotspots ===== */
     .sbt6-hotspot {
         position: absolute;
         transform: translate(-50%, -50%);
@@ -40,169 +38,127 @@
         background: #fff;
         border-radius: 9px;
         padding: 4px 14px;
-        font: 600 18px/1.1 system-ui, -apple-system, Segoe UI, Roboto, Arial;
+        font-weight: 600;
+        font-size: 16px;
         color: #111;
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        box-shadow: 0 6px 16px rgba(0, 0, 0, .08);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, .1);
         cursor: pointer;
-        transition: background .2s, transform .15s
+        transition: background .2s, transform .15s, z-index 0s;
+        white-space: nowrap;
     }
 
-    .sbt6-hotspot:focus {
-        outline: 2px solid #5aa6ff;
-        outline-offset: 2px
+    .sbt6-hotspot:hover {
+        z-index: 20; /* Traer al frente al hacer hover */
+        background: #f9fafb;
     }
 
     .sbt6-dot {
         width: 8px;
         height: 8px;
         border-radius: 50%;
-        animation: sbt6Pulse 1.2s ease-in-out infinite
+        flex-shrink: 0;
+        animation: sbt6Pulse 1.2s ease-in-out infinite;
     }
+
+    /* Colores del punto */
+    .sbt6-hotspot[data-color="amber"] .sbt6-dot { background: #f59e0b; }
+    .sbt6-hotspot[data-color="blue"] .sbt6-dot { background: #3b82f6; }
+    .sbt6-hotspot[data-color="red"] .sbt6-dot { background: #ef4444; }
+    .sbt6-hotspot[data-color="rose"] .sbt6-dot { background: #fb7185; }
+    .sbt6-hotspot[data-color="gray"] .sbt6-dot { background: #6b7280; }
 
     @keyframes sbt6Pulse {
-        0% {
-            opacity: .35;
-            transform: scale(.9)
-        }
-
-        50% {
-            opacity: 1;
-            transform: scale(1.15)
-        }
-
-        100% {
-            opacity: .35;
-            transform: scale(.9)
-        }
+        0% { opacity: .35; transform: scale(.9); }
+        50% { opacity: 1; transform: scale(1.15); }
+        100% { opacity: .35; transform: scale(.9); }
     }
 
-    .sbt6-hotspot[data-color="amber"] .sbt6-dot {
-        background: #f59e0b
-    }
-
-    .sbt6-hotspot[data-color="blue"] .sbt6-dot {
-        background: #3b82f6
-    }
-
-    .sbt6-hotspot[data-color="red"] .sbt6-dot {
-        background: #ef4444
-    }
-
-    .sbt6-hotspot[data-color="rose"] .sbt6-dot {
-        background: #fb7185
-    }
-
-    .sbt6-hotspot[data-color="gray"] .sbt6-dot {
-        background: #6b7280
-    }
-
-    .sbt6-card {
+    /* ===== Tooltip de Escritorio (CSS Puro) ===== */
+    .sbt6-tooltip-desktop {
+        display: none; /* Oculto por defecto */
         position: absolute;
+        bottom: 100%; /* Aparece arriba del botón */
         left: 50%;
-        top: calc(100% + 8px);
-        transform: translateX(-50%);
-        width: 256px;
-        max-width: 70vw;
-        background: rgba(255, 255, 255, .96);
-        border: 1px solid rgba(0, 0, 0, .12);
-        box-shadow: 0 14px 34px rgba(0, 0, 0, .16);
-        border-radius: 12px;
-        padding: 10px 12px;
-        z-index: 5;
-        display: none
+        transform: translateX(-50%) translateY(-8px);
+        width: 240px;
+        background: rgba(255, 255, 255, 0.98);
+        border: 1px solid rgba(0,0,0,0.1);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        border-radius: 8px;
+        padding: 12px;
+        text-align: left;
+        pointer-events: none; /* Evita que el mouse interactúe con el tooltip y parpadee */
+        white-space: normal; /* Permite saltos de línea en el texto */
     }
-
-    .sbt6-card.show {
-        display: block;
-        animation: sbt6In .18s ease-out
+    
+    .sbt6-tooltip-desktop h4 {
+        margin: 0 0 4px 0;
+        font-size: 14px;
+        font-weight: 700;
+        color: #111;
+        line-height: 1.2;
     }
-
-    @keyframes sbt6In {
-        from {
-            opacity: 0;
-            transform: translateX(-50%) translateY(-6px) scale(.98)
-        }
-
-        to {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0) scale(1)
-        }
-    }
-
-    .sbt6-card h4 {
-        margin: 0 0 6px 0;
-        font: 700 14px/1.2 system-ui, -apple-system, Segoe UI, Roboto, Arial
-    }
-
-    .sbt6-card p {
+    
+    .sbt6-tooltip-desktop p {
         margin: 0;
-        color: #333;
-        font: 400 13px/1.35 system-ui, -apple-system, Segoe UI, Roboto, Arial
-    }
-
-    .sbt6-card .sbt6-close {
-        margin-top: 8px;
-        background: none;
-        border: none;
+        font-size: 13px;
         color: #444;
-        font: 600 12px/1 system-ui;
-        cursor: pointer;
-        text-decoration: underline
+        line-height: 1.4;
     }
 
-    .sbt6-overlay {
-        position: absolute;
-        inset: 0;
-        display: none
+    /* Mostrar Tooltip en Hover (Solo Desktop) */
+    @media (min-width: 769px) {
+        .sbt6-hotspot:hover .sbt6-tooltip-desktop {
+            display: block;
+            animation: sbt6FadeIn 0.2s ease-out;
+        }
     }
 
-    .sbt6-overlay.show {
-        display: block
+    @keyframes sbt6FadeIn {
+        from { opacity: 0; transform: translateX(-50%) translateY(0); }
+        to { opacity: 1; transform: translateX(-50%) translateY(-8px); }
     }
 
-    /* Bottom sheet móvil */
-    @media (max-width: 768px) {
-        .sbt6-sheet {
-            position: fixed;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(255, 255, 255, .98);
-            border-top: 1px solid rgba(0, 0, 0, .12);
-            border-radius: 14px 14px 0 0;
-            box-shadow: 0 -8px 30px rgba(0, 0, 0, .18);
-            padding: 14px 16px;
-            transform: translateY(100%);
-            transition: transform .22s ease-out;
-            z-index: 40
-        }
+    /* ===== Bottom sheet móvil ===== */
+    .sbt6-sheet {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: #fff;
+        border-top: 1px solid rgba(0, 0, 0, .1);
+        border-radius: 16px 16px 0 0;
+        box-shadow: 0 -4px 20px rgba(0, 0, 0, .15);
+        padding: 20px 20px 30px 20px;
+        transform: translateY(110%);
+        transition: transform .25s cubic-bezier(0.32, 0.72, 0, 1);
+        z-index: 9999;
+    }
 
-        .sbt6-sheet.show {
-            transform: translateY(0)
-        }
+    .sbt6-sheet.show {
+        transform: translateY(0);
+    }
 
-        .sbt6-sheet h4 {
-            margin: 0 0 6px 0;
-            font: 700 16px/1.2 system-ui
-        }
+    .sbt6-sheet h4 {
+        margin: 0 0 8px 0;
+        font-size: 18px;
+        font-weight: 700;
+        color: #111;
+    }
 
-        .sbt6-sheet p {
-            margin: 0;
-            color: #333;
-            font: 400 14px/1.35 system-ui
-        }
+    .sbt6-sheet p {
+        margin: 0;
+        font-size: 15px;
+        color: #555;
+        line-height: 1.5;
+    }
 
-        .sbt6-sheet .sbt6-close {
-            margin-top: 10px;
-            background: #f3f4f6;
-            border: 1px solid rgba(0, 0, 0, .08);
-            border-radius: 8px;
-            padding: 8px 12px;
-            font: 600 13px/1 system-ui
-        }
+    /* Ocultar elementos móviles en desktop */
+    @media (min-width: 769px) {
+        .sbt6-sheet { display: none !important; }
     }
 </style>
 
@@ -210,162 +166,165 @@
     <div class="sbt6-stage" id="sbt6-stage">
         <img class="sbt6-img" src="/web/img/andamios/SBT-6/andamio-interactiv.png" alt="Componentes del Andamio Plegable SBT-6">
 
-        <!-- ====== Hotspots (edítalos, no hay JSON ni frameworks) ====== -->
-        <!-- left/top en PORCENTAJE para que sean responsivos -->
-        <button class="sbt6-hotspot" style="left:75%;top:18%;" data-id="plataforma" data-title="Plataforma"
-            data-desc="Plataforma de 1.60 × 0.20 m, galvanizada y antiderrapante. Carga recomendada 250–300 kg distribuida."
-            data-color="amber"><span class="sbt6-dot"></span>Plataforma</button>
+        <button class="sbt6-hotspot" style="left:75%;top:18%;" data-color="amber">
+            <span class="sbt6-dot"></span>Plataforma
+            <span class="sbt6-tooltip-desktop">
+                <h4>Plataforma</h4>
+                <p>Plataforma de 1.60 × 0.20 m, galvanizada y antiderrapante. Carga recomendada 250–300 kg distribuida.</p>
+            </span>
+            <span class="sbt6-data-mobile" style="display:none" 
+                  data-title="Plataforma" 
+                  data-desc="Plataforma de 1.60 × 0.20 m, galvanizada y antiderrapante. Carga recomendada 250–300 kg distribuida."></span>
+        </button>
 
-        <button class="sbt6-hotspot" style="left:86%;top:34%;" data-id="mariposa" data-title="Seguro Tipo Mariposa"
-            data-desc="Cierre rápido que fija la plataforma al marco y evita vibración." data-color="blue"><span
-                class="sbt6-dot"></span>Seguro</button>
+        <button class="sbt6-hotspot" style="left:86%;top:34%;" data-color="blue">
+            <span class="sbt6-dot"></span>Seguro
+            <span class="sbt6-tooltip-desktop">
+                <h4>Seguro Tipo Mariposa</h4>
+                <p>Cierre rápido que fija la plataforma al marco y evita vibración.</p>
+            </span>
+            <span class="sbt6-data-mobile" style="display:none" data-title="Seguro Tipo Mariposa" data-desc="Cierre rápido que fija la plataforma al marco y evita vibración."></span>
+        </button>
 
-        <button class="sbt6-hotspot" style="left:81.5%;top:43.5%;" data-id="diagonal" data-title="Diagonal de Seguridad"
-            data-desc="Cruceta diagonal que rigidiza la estructura y mejora la estabilidad lateral."
-            data-color="red"><span class="sbt6-dot"></span>Diagonal</button>
+        <button class="sbt6-hotspot" style="left:81.5%;top:43.5%;" data-color="red">
+            <span class="sbt6-dot"></span>Diagonal
+            <span class="sbt6-tooltip-desktop">
+                <h4>Diagonal de Seguridad</h4>
+                <p>Cruceta diagonal que rigidiza la estructura y mejora la estabilidad lateral.</p>
+            </span>
+            <span class="sbt6-data-mobile" style="display:none" data-title="Diagonal de Seguridad" data-desc="Cruceta diagonal que rigidiza la estructura y mejora la estabilidad lateral."></span>
+        </button>
 
-        <button class="sbt6-hotspot" style="left:16%;top:34%;" data-id="niple" data-title="Niple de Conexión (4 pzas)"
-            data-desc="Permite apilar módulos; usar con anclajes conforme a buenas prácticas." data-color="rose"><span
-                class="sbt6-dot"></span>Niple</button>
+        <button class="sbt6-hotspot" style="left:16%;top:34%;" data-color="rose">
+            <span class="sbt6-dot"></span>Niple
+            <span class="sbt6-tooltip-desktop">
+                <h4>Niple de Conexión (4 pzas)</h4>
+                <p>Permite apilar módulos; usar con anclajes conforme a buenas prácticas.</p>
+            </span>
+            <span class="sbt6-data-mobile" style="display:none" data-title="Niple de Conexión (4 pzas)" data-desc="Permite apilar módulos; usar con anclajes conforme a buenas prácticas."></span>
+        </button>
 
-        <button class="sbt6-hotspot" style="left:18%;top:51.3%;" data-id="bisagra" data-title="Bisagra"
-            data-desc="Mecanismo para plegar el cuerpo y facilitar transporte y guardado." data-color="gray"><span
-                class="sbt6-dot"></span>Bisagra</button>
+        <button class="sbt6-hotspot" style="left:18%;top:51.3%;" data-color="gray">
+            <span class="sbt6-dot"></span>Bisagra
+            <span class="sbt6-tooltip-desktop">
+                <h4>Bisagra</h4>
+                <p>Mecanismo para plegar el cuerpo y facilitar transporte y guardado.</p>
+            </span>
+            <span class="sbt6-data-mobile" style="display:none" data-title="Bisagra" data-desc="Mecanismo para plegar el cuerpo y facilitar transporte y guardado."></span>
+        </button>
 
-        <button class="sbt6-hotspot" style="left:80%;top:63.3%;" data-id="peldaño" data-title="Peldaño"
-            data-desc="Escalones integrados para acceso al nivel de trabajo." data-color="gray"><span
-                class="sbt6-dot"></span>Peldaño</button>
+        <button class="sbt6-hotspot" style="left:80%;top:63.3%;" data-color="gray">
+            <span class="sbt6-dot"></span>Peldaño
+            <span class="sbt6-tooltip-desktop">
+                <h4>Peldaño</h4>
+                <p>Escalones integrados para acceso al nivel de trabajo.</p>
+            </span>
+            <span class="sbt6-data-mobile" style="display:none" data-title="Peldaño" data-desc="Escalones integrados para acceso al nivel de trabajo."></span>
+        </button>
 
-        <button class="sbt6-hotspot" style="left:29%;top:77.5%;" data-id="patas" data-title="Patas"
-            data-desc="Tubos verticales que soportan la estructura; usar con ruedas o bases." data-color="blue"><span
-                class="sbt6-dot"></span>Patas</button>
+        <button class="sbt6-hotspot" style="left:29%;top:77.5%;" data-color="blue">
+            <span class="sbt6-dot"></span>Patas
+            <span class="sbt6-tooltip-desktop">
+                <h4>Patas</h4>
+                <p>Tubos verticales que soportan la estructura; usar con ruedas o bases.</p>
+            </span>
+            <span class="sbt6-data-mobile" style="display:none" data-title="Patas" data-desc="Tubos verticales que soportan la estructura; usar con ruedas o bases."></span>
+        </button>
 
-        <button class="sbt6-hotspot" style="left:58%;top:81.4%;" data-id="ruedas" data-title="Ruedas"
-            data-desc="Juego de 4 ruedas con freno; añaden ~15–18 cm de altura y movilidad." data-color="amber"><span
-                class="sbt6-dot"></span>Ruedas</button>
+        <button class="sbt6-hotspot" style="left:58%;top:81.4%;" data-color="amber">
+            <span class="sbt6-dot"></span>Ruedas
+            <span class="sbt6-tooltip-desktop">
+                <h4>Ruedas</h4>
+                <p>Juego de 4 ruedas con freno; añaden ~15–18 cm de altura y movilidad.</p>
+            </span>
+            <span class="sbt6-data-mobile" style="display:none" data-title="Ruedas" data-desc="Juego de 4 ruedas con freno; añaden ~15–18 cm de altura y movilidad."></span>
+        </button>
 
-        <!-- Overlay para cerrar con click fuera en desktop -->
-        <div class="sbt6-overlay" id="sbt6-overlay"></div>
     </div>
 </div>
 
-<!-- Bottom sheet (móvil) -->
 <div class="sbt6-sheet" id="sbt6-sheet" aria-hidden="true">
     <h4 id="sbt6-sheet-title"></h4>
     <p id="sbt6-sheet-desc"></p>
-    {{-- <button class="sbt6-close" type="button" id="sbt6-sheet-close">Cerrar</button> --}}
 </div>
 
 <script>
-    /* ===== Vanilla JS ES5 (compatible con navegadores viejos) ===== */
     (function() {
-        var isMobile = window.matchMedia ? window.matchMedia('(max-width: 768px)').matches : (window.innerWidth <=
-            768);
-        var activeBtn = null;
-
-        var overlay = document.getElementById('sbt6-overlay');
+        // Solo necesitamos JS para la lógica móvil
         var sheet = document.getElementById('sbt6-sheet');
         var sTitle = document.getElementById('sbt6-sheet-title');
         var sDesc = document.getElementById('sbt6-sheet-desc');
-        var sClose = document.getElementById('sbt6-sheet-close');
+        var activeBtn = null;
+        var isMobile = window.innerWidth <= 768;
 
-        function closeAll() {
-            // tarjetas desktop
-            var cards = document.getElementsByClassName('sbt6-card');
-            for (var i = 0; i < cards.length; i++) {
-                cards[i].parentNode.removeChild(cards[i]);
-            }
-            if (overlay) {
-                overlay.className = 'sbt6-overlay';
-            }
-            // bottom sheet
+        function closeSheet() {
             if (sheet) {
-                sheet.className = 'sbt6-sheet';
+                sheet.classList.remove('show');
                 sheet.setAttribute('aria-hidden', 'true');
             }
             activeBtn = null;
         }
 
-        function buildCard(btn) {
-            var card = document.createElement('div');
-            card.className = 'sbt6-card show';
-            card.setAttribute('role', 'dialog');
-            card.setAttribute('aria-labelledby', 'panel-' + btn.getAttribute('data-id'));
-
-            var h = document.createElement('h4');
-            h.id = 'panel-' + btn.getAttribute('data-id');
-            h.appendChild(document.createTextNode(btn.getAttribute('data-title')));
-
-            var p = document.createElement('p');
-            p.appendChild(document.createTextNode(btn.getAttribute('data-desc')));
-
-            var b = document.createElement('button');
-            b.className = 'sbt6-close';
-            b.type = 'button';
-            b.appendChild(document.createTextNode('Cerrar'));
-            b.onclick = function(e) {
-                e.stopPropagation();
-                closeAll();
-            };
-
-            card.appendChild(h);
-            card.appendChild(p);
-            card.appendChild(b);
-            return card;
-        }
-
         function onHotspotClick(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            var btn = e.currentTarget;
+            // Recalcular por si giraron la pantalla
+            isMobile = window.innerWidth <= 768;
 
-            // toggle si vuelve a clickear el mismo
+            // Si es escritorio, no hacemos nada con JS (el CSS maneja el hover)
+            if (!isMobile) return;
+
+            e.preventDefault();
+            e.stopPropagation(); // Evita que el click llegue al document y cierre inmediatamente
+            
+            var btn = e.currentTarget;
+            var dataSpan = btn.querySelector('.sbt6-data-mobile');
+
+            // Si ya está activo este botón, cerramos (toggle)
             if (activeBtn === btn) {
-                closeAll();
+                closeSheet();
                 return;
             }
-            closeAll();
-            activeBtn = btn;
 
-            if (isMobile) {
-                // Bottom sheet
-                sTitle.innerHTML = btn.getAttribute('data-title');
-                sDesc.innerHTML = btn.getAttribute('data-desc');
-                sheet.className = 'sbt6-sheet show';
-                sheet.setAttribute('aria-hidden', 'false');
-            } else {
-                // Card flotante
-                var card = buildCard(btn);
-                btn.parentNode.insertBefore(card, btn.nextSibling);
-                overlay.className = 'sbt6-overlay show';
+            activeBtn = btn;
+            
+            // Llenar datos desde los atributos data del span oculto
+            if(dataSpan){
+                sTitle.innerHTML = dataSpan.getAttribute('data-title');
+                sDesc.innerHTML = dataSpan.getAttribute('data-desc');
             }
+
+            sheet.classList.add('show');
+            sheet.setAttribute('aria-hidden', 'false');
         }
 
-        // Adjuntar listeners
+        // Listeners para los botones
         var hotspots = document.getElementsByClassName('sbt6-hotspot');
         for (var i = 0; i < hotspots.length; i++) {
             hotspots[i].addEventListener('click', onHotspotClick, false);
         }
-        if (overlay) {
-            overlay.addEventListener('click', closeAll, false);
-        }
-        if (sClose) {
-            sClose.addEventListener('click', function() {
-                closeAll();
-            }, false);
-        }
-        document.addEventListener('keyup', function(e) {
-            if (e.keyCode === 27) {
-                closeAll();
-            }
-        }, false);
 
-        // Recalcular “isMobile” en resize (simple)
+        // 1. CERRAR AL HACER SCROLL (Solo móvil)
+        window.addEventListener('scroll', function() {
+            if (activeBtn) {
+                closeSheet();
+            }
+        }, { passive: true });
+
+        // 2. CERRAR AL HACER CLIC FUERA
+        document.addEventListener('click', function(e) {
+            // Si el clic no fue dentro del bottom sheet y hay uno abierto
+            if (sheet.classList.contains('show') && !sheet.contains(e.target)) {
+                closeSheet();
+            }
+        });
+
+        // Resize handler simple
         window.addEventListener('resize', function() {
-            isMobile = window.matchMedia ? window.matchMedia('(max-width: 768px)').matches : (window
-                .innerWidth <= 768);
-            // si cambia de tamaño, cerramos estados abiertos
-            closeAll();
-        }, false);
+            var newIsMobile = window.innerWidth <= 768;
+            if (newIsMobile !== isMobile) {
+                closeSheet();
+                isMobile = newIsMobile;
+            }
+        });
+
     })();
 </script>

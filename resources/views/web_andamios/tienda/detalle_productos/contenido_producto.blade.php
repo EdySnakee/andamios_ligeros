@@ -98,6 +98,13 @@
                         @endforeach
                     @endif
                 </div>
+                @if( $info_producto->id_product == 44)
+                <div>
+                    <video autoplay loop controls class="w-100 pt-3">
+                        <source src="{{ url('/web/videos-productos/Andamio_Para_Tarima.mp4') }}" type="video/mp4">
+                    </video>
+                </div>
+                @endif
             </div>
         </div>
 
@@ -163,7 +170,7 @@
                         </strong>
                     </li>
                     <li class="mb-0">TAGS: <strong
-                            class="text-color-dark">{{ $info_producto->meta_keywords }}</strong></li>
+                            class="text-color-dark" style="word-wrap:break-word;">{{ $info_producto->meta_keywords }}</strong></li>
                 </ul>
                 <br>
                 @if (

@@ -8,7 +8,7 @@
 
                     <div class="detalle-info-contacto">
                         <h3 class="tit-contact mt-30">
-                            teléfono de ventas
+                            Teléfono de ventas
                         </h3>
                         <a class="item-contact" href="tel:9996461314"><i class="fa fa-whatsapp"></i> 999 646 1314</a>
 
@@ -19,7 +19,7 @@
                             ventas@andamiosligeros.com</a>
 
                         <h3 class="tit-contact mt-30">
-                            sucursales
+                            Sucursales
                         </h3>
                         <p class="item-contact"
                             style="cursor: pointer;  font-size: 17px; transition: color 0.3s, transform 0.3s;"

@@ -14,6 +14,10 @@
         overflow-x: hidden;
     }
 
+    .info_mp {
+        position: relative;
+    }
+
     .promo-popup-overlay.is-visible {
         display: none !important;
     }

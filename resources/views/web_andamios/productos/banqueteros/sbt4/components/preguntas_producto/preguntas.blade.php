@@ -2,6 +2,10 @@
 
 
 <style>
+    .faq {
+        padding-top: 60px;
+    }
+
     .faq .accordion .panel-title {
         display: block;
         width: 100%;
@@ -39,7 +43,7 @@
     }
 </style>
 
-<section id="faq" class="faq mt-3 bg-white">
+<section id="faq" class="faq mt-3">
     <div class="container">
         <div class="section-title extra text-center">
             <h2 class="title"><b>PREGUNTAS FRECUENTES</b></h2>
