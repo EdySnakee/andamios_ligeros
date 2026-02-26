@@ -28,11 +28,20 @@
                     console.log('result :>> ', result);
                     //aui actualizamos la vista
                     if (result.success) {
+
                         $('#totalVentas').text('$' + result.totalVentas);
+                        $('#numCotizaciones').text(result.numCotizaciones);
+                        $('#totalCotizaciones').text('$' + result.totalCotizaciones);
                         $('#numeroVentas').text(result.numeroVentas);
                         $('#promedioVentas').text('$' + result.promedioVentas);
+
+                        // NUEVOS 
+                        $('#totalIVA').text('$' + result.totalIVA);
+                        $('#totalEnvios').text('$' + result.totalEnvios);
+                        $('#totalNeto').text('$' + result.totalNeto);
+
                         let vendedoresHtml = '';
-                        console.log( result.vendedoresPrin);
+                        console.log(result.vendedoresPrin);
                         result.vendedoresPrin.forEach(vendedor => {
                             vendedoresHtml += `
                                         <tr>
@@ -68,7 +77,7 @@
                 success: function(usuarios) {
                     const container = $('#usuarios_container');
                     container.empty();
-                    
+
                     usuarios.forEach(usuario => {
                         container.append(`
                             <div class="custom-control custom-checkbox">
@@ -141,7 +150,8 @@
                     });
 
                     // Ordenar los meses cronológicamente si es necesario
-                    labels.sort((a, b) => new Date(a) - new Date(b)); // Asume que los meses son fechas o strings en formato 'YYYY-MM'
+                    labels.sort((a, b) => new Date(a) - new Date(
+                    b)); // Asume que los meses son fechas o strings en formato 'YYYY-MM'
 
                     // Crear datasets alineados con los meses (labels)
                     response.ventas.forEach((serie, index) => {
@@ -150,14 +160,16 @@
                         serie.datos.forEach(venta => {
                             const labelIndex = labels.indexOf(venta.mes);
                             if (labelIndex !== -1) {
-                                data[labelIndex] = venta.total; // Asignar el valor al mes correspondiente
+                                data[labelIndex] = venta
+                                .total; // Asignar el valor al mes correspondiente
                             }
                         });
 
                         datasets.push({
                             label: serie.nombre_usuario,
                             data: data,
-                            backgroundColor: response.tipo_grafica === 'bar' ? colores[index % colores.length] : 'transparent',
+                            backgroundColor: response.tipo_grafica === 'bar' ? colores[index %
+                                colores.length] : 'transparent',
                             borderColor: colores[index % colores.length],
                             borderWidth: 2,
                             pointRadius: 3,
@@ -202,7 +214,7 @@
         $(document).ready(function() {
             cargarUsuarios();
             actualizarGrafico();
-            
+
             $('#aplicar_filtro_fechas').click(function() {
                 actualizarGrafico();
             });
@@ -217,15 +229,15 @@
     </script>
 @stop
 <style>
-.estadisticas-titulos {
-    background-color: #0848af;
-    color: white;
-}
+    .estadisticas-titulos {
+        background-color: #0848af;
+        color: white;
+    }
 
-.graficas-ventas-container {
-    max-height: 600px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
+    .graficas-ventas-container {
+        max-height: 600px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
 </style>

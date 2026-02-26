@@ -19,20 +19,46 @@ class EstadisticasController extends Controller
     public function showEstVentas()
     {
         $ventas = new Ventas();
+        $cotizaciones = new Cotizaciones();
 
-        // Calcular estadísticas generales
-        $totalVentas = $ventas->sum('total');
-        $numeroVentas = $ventas->count();
-        $promedioVentas = $ventas->avg('total');
+        // Estadísticas generales
+        $totalVentas       = $ventas->sum('total');
+        $numeroVentas      = $ventas->count();
+        $promedioVentas    = $ventas->avg('total');
+        $numCotizaciones   = $cotizaciones->count();
+        $totalCotizaciones = $cotizaciones->sum('total');
 
-        $totalVentas = number_format($totalVentas, 2);
-        $promedioVentas = number_format($promedioVentas, 2);
+        $totalIVA     = $ventas->sum('iva');
+        $totalEnvios  = $ventas->sum('envio');
 
-        // Obtener estadisticas vendedores 
+        $totalNeto = $totalVentas - $totalIVA - $totalEnvios;
+
+        // Formatear
+        $totalVentas       = number_format($totalVentas, 2);
+        $totalCotizaciones = number_format($totalCotizaciones, 2);
+        $promedioVentas    = number_format($promedioVentas, 2);
+        $totalIVA          = number_format($totalIVA, 2);
+        $totalEnvios       = number_format($totalEnvios, 2);
+        $totalNeto         = number_format($totalNeto, 2);
+
+
+        // Estadísticas vendedores
         $vendedoresPrin = $this->getVendedoresPrin();
 
-        // Enviar datos a la vista
-        return view('app_redes/modulos/estadisticas/ventas/view/est_ventas', compact('totalVentas', 'numeroVentas', 'promedioVentas', 'totalVentas', 'vendedoresPrin'));
+        return view(
+            'app_redes/modulos/estadisticas/ventas/view/est_ventas',
+            compact(
+                'totalVentas',
+                'numeroVentas',
+                'totalNeto',
+                'totalCotizaciones',
+                'numCotizaciones',
+                'promedioVentas',
+                'vendedoresPrin',
+                'totalIVA',
+                'totalEnvios'
+            )
+        );
     }
 
     public function showEstCotizaciones()
@@ -41,36 +67,6 @@ class EstadisticasController extends Controller
         return view('app_redes/modulos/estadisticas/cotizaciones/view/est_cotizaciones');
     }
 
-    // ESTADISTICAS VENDEDORES
-    // public function getVendedoresPrin($fechaInicio = null, $fechaFin = null)
-    // {
-    //     $ventas = new Ventas();
-
-    //     // Si se proporcionan fechas, aplicar el filtro
-    //     if ($fechaInicio && $fechaFin) {
-    //         $ventas = $ventas->whereBetween('fecha_venta', [$fechaInicio, $fechaFin]);
-    //     }
-
-    //     $vendedores = $ventas
-    //         ->select(
-    //             'id_usuario_genera',
-    //             DB::raw('COUNT(*) as numero_ventas'),
-    //             DB::raw('SUM(total) as total_generado')
-    //         )
-    //         ->groupBy('id_usuario_genera')
-    //         ->orderBy('total_generado', 'desc')
-    //         ->get();
-
-    //     // Asociar los nombres de los vendedores manualmente
-    //     $vendedores = $vendedores->map(function ($vendedor) {
-    //         $usuario = DB::table('users')->where('id', $vendedor->id_usuario_genera)->first();
-    //         $vendedor->nombre = $usuario ? $usuario->name : 'Desconocido';
-    //         $vendedor->total_generado = number_format($vendedor->total_generado, 2);
-    //         return $vendedor;
-    //     });
-
-    //     return $vendedores;
-    // }
 
     public function getVendedoresPrin($fechaInicio = null, $fechaFin = null)
     {
@@ -174,30 +170,49 @@ class EstadisticasController extends Controller
             if (!empty($request->accion)) {
                 switch ($request->accion) {
                     case 'estVentas':
-                        // Validar fechas
                         $fechaInicio = $data_post->fecha_inicio ?? null;
-                        $fechaFin = $data_post->fecha_fin ?? null;
+                        $fechaFin    = $data_post->fecha_fin ?? null;
 
                         if (!$fechaInicio || !$fechaFin) {
                             return response()->json(['error' => 'Fechas requeridas'], 400);
                         }
 
-                        $ventas = new Ventas();
+                        // Query base (una sola vez)
+                        $qVentas = Ventas::query()->whereBetween('fecha_venta', [$fechaInicio, $fechaFin]);
+                        $qCotizaciones = Cotizaciones::query()->whereBetween('fecha', [$fechaInicio, $fechaFin]);
 
-                        // Consultar estadísticas filtradas
-                        $totalVentas = $ventas->whereBetween('fecha_venta', [$fechaInicio, $fechaFin])->sum('total');
-                        $numeroVentas = $ventas->whereBetween('fecha_venta', [$fechaInicio, $fechaFin])->count();
-                        $promedioVentas = $ventas->whereBetween('fecha_venta', [$fechaInicio, $fechaFin])->avg('total');
+                        // Agregados
+                        $totalVentas    = (float) $qVentas->sum('total');
+                        $numeroVentas   = (int)   $qVentas->count();
+                        $promedioVentas = (float) $qVentas->avg('total');
 
-                        // Obtener los vendedores principales filtrados por fechas
+                        // Nuevos agregados
+                        $totalIVA    = (float) $qVentas->sum('iva');
+                        $totalEnvios = (float) $qVentas->sum('envio');
+                        $numCotizaciones = (int) $qCotizaciones->count();
+                        $totalCotizaciones = (float) $qCotizaciones->sum('total');
+
+                        // Neto = total - iva - envio
+                        $totalNeto = $totalVentas - $totalIVA - $totalEnvios;
+
+                        // Vendedores filtrados
                         $vendedoresPrin = $this->getVendedoresPrin($fechaInicio, $fechaFin);
 
-                        // Preparar y devolver respuesta JSON
                         return response()->json([
                             'success' => true,
-                            'totalVentas' => number_format($totalVentas, 2),
-                            'numeroVentas' => $numeroVentas,
+
+                            'totalVentas'    => number_format($totalVentas, 2),
+                            'totalCotizaciones' => number_format($totalCotizaciones, 2),
+
+                            'numCotizaciones' => $numCotizaciones,
+                            'numeroVentas'   => $numeroVentas,
+                            
                             'promedioVentas' => number_format($promedioVentas, 2),
+
+                            'totalIVA'       => number_format($totalIVA, 2),
+                            'totalEnvios'    => number_format($totalEnvios, 2),
+                            'totalNeto'      => number_format($totalNeto, 2),
+
                             'vendedoresPrin' => $vendedoresPrin,
                         ]);
                     default:
@@ -277,7 +292,6 @@ class EstadisticasController extends Controller
     }
 
     // FIN - VENTAS <-
-
     public function ajax_est_cotizaciones(Request $request)
     {
         if ($request->ajax()) {
