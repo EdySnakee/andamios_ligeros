@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Auth;
 
 use App\User;
+use App\LoginLog;
 use Validator;
 use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\ThrottlesLogins;
 use Illuminate\Foundation\Auth\AuthenticatesAndRegistersUsers;
 
@@ -68,5 +70,69 @@ class AuthController extends Controller
             'email' => $data['email'],
             'password' => bcrypt($data['password']),
         ]);
+    }
+
+    /**
+     * Obtener la IP del cliente
+     *
+     * @param  Request  $request
+     * @return string
+     */
+    protected function getClientIp(Request $request)
+    {
+        if (!empty($request->server('HTTP_CLIENT_IP'))) {
+            $ip = $request->server('HTTP_CLIENT_IP');
+        } elseif (!empty($request->server('HTTP_X_FORWARDED_FOR'))) {
+            $ip = $request->server('HTTP_X_FORWARDED_FOR');
+        } else {
+            $ip = $request->server('REMOTE_ADDR');
+        }
+        return $ip;
+    }
+
+    /**
+     * Registrar el login del usuario
+     *
+     * @param  Request  $request
+     * @param  User  $user
+     * @return \Illuminate\Http\Response
+     */
+    public function authenticated(Request $request, User $user)
+    {
+        // Registrar el login en login_logs
+        LoginLog::create([
+            'user_id' => $user->id,
+            'action' => 'login',
+            'ip_address' => $this->getClientIp($request),
+            'user_agent' => $request->server('HTTP_USER_AGENT'),
+        ]);
+
+        return redirect()->intended($this->redirectPath());
+    }
+
+    /**
+     * Registrar el logout y cerrar sesión
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function logout(\Illuminate\Http\Request $request)
+    {
+        $user = \Auth::user();
+
+        if ($user) {
+            LoginLog::create([
+                'user_id'    => $user->id,
+                'action'     => 'logout',
+                'ip_address' => $this->getClientIp($request),
+                'user_agent' => $request->server('HTTP_USER_AGENT'),
+            ]);
+        }
+
+        \Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect('/');
     }
 }

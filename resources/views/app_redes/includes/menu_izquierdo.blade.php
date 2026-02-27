@@ -221,6 +221,7 @@
                 <h6 class="collapse-header">Módulo de usuarios:</h6>
                 <a id="todos_usuarios_menu" class="collapse-item" href="{{ url('sb-admin/usuarios') }}">Todos
                     los usuarios</a>
+                <a id="registros_usuarios_menu" class="collapse-item" href="{{ url('sb-admin/registros-usuarios') }}">Registros de usuarios</a
             </div>
         </div>
     </li>

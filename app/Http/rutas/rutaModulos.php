@@ -249,6 +249,12 @@ Route::get('sb-admin/usuarios', [
     ]
 );
 
+Route::get('sb-admin/registros-usuarios', [
+        'uses' => 'UsuariosController@verRegistrosUsuarios',
+        'as' => 'app_ver_registros_usuarios',
+    ]
+);
+
 Route::post('sb-admin/ajax_usuarios', [
         'uses' => 'UsuariosController@ajax_usuarios',
         'as' => 'ajax_usuarios_path',
