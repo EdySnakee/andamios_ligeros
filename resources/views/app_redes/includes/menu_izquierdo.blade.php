@@ -11,21 +11,25 @@
     </a>
 
     <hr class="sidebar-divider my-0">
+
+    {{-- Dashboard: Visible para todos EXCEPTO t1 --}}
+    @if (empty(\Auth::User()->tipo_usuario) || \Auth::User()->tipo_usuario != 't1')
     <li id="dashboard" class="nav-item">
         <a class="nav-link" href="{{ url('sb-admin/dashboard') }}">
             <i class="fas fa-fw fa-tachometer-alt"></i>
             <span>Dashboard</span></a>
     </li>
-    @if (!empty(\Auth::User()->tipo_usuario) &&
-    (\Auth::User()->tipo_usuario == 'admin' || \Auth::User()->tipo_usuario == 'g1'|| \Auth::User()->tipo_usuario ==
-    'f1'))
+    @endif
+
+    {{-- INTERFASE WEB - Solo Admin --}}
+    @if (!empty(\Auth::User()->tipo_usuario) && \Auth::User()->tipo_usuario == 'admin')
     <!-- Divider -->
     <hr class="sidebar-divider">
     <!-- Heading -->
     <div class="sidebar-heading">
         Interfase Web
     </div>
-    @if (!empty(\Auth::User()->tipo_usuario) && \Auth::User()->tipo_usuario == 'admin')
+
     <li id="articulos_m" class="nav-item">
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseBlog" aria-expanded="true"
             aria-controls="collapseBlog">
@@ -42,6 +46,7 @@
             </div>
         </div>
     </li>
+
     <li id="tienda_m" class="nav-item">
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTienda" aria-expanded="true"
             aria-controls="collapseTienda">
@@ -58,6 +63,7 @@
             </div>
         </div>
     </li>
+
     <li id="promo_m" class="nav-item">
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePromo" aria-expanded="true"
             aria-controls="collapsePromo">
@@ -72,6 +78,7 @@
             </div>
         </div>
     </li>
+
     <li id="estadisticas" class="nav-item">
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseEstadistica"
             aria-expanded="true" aria-controls="collapseEstadistica">
@@ -88,7 +95,7 @@
             </div>
         </div>
     </li>
-    @endif
+
     <li id="inventario" class="nav-item">
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseInventario"
             aria-expanded="true" aria-controls="collapseInventario">
@@ -107,6 +114,33 @@
             </div>
         </div>
     </li>
+
+    <li id="productos_m" class="nav-item">
+        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseProductos"
+            aria-expanded="true" aria-controls="collapseProductos">
+            <i class="fas fa-cube"></i>
+            <span>Productos</span>
+        </a>
+        <div id="collapseProductos" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
+            <div class="bg-white py-2 collapse-inner rounded">
+                <h6 class="collapse-header">Catálogo de productos:</h6>
+                <a id="ver_productos" class="collapse-item" href="{{ url('sb-admin/productos') }}">Listado de
+                    productos</a>
+                <a id="add_producto" class="collapse-item" href="{{ url('sb-admin/agregar-producto') }}">Agregar
+                    producto</a>
+            </div>
+        </div>
+    </li>
+    @endif
+
+    {{-- TALLER - Visible para Admin y Taller (t1) --}}
+    @if (!empty(\Auth::User()->tipo_usuario) && (\Auth::User()->tipo_usuario == 'admin' || \Auth::User()->tipo_usuario == 't1'))
+    <!-- Divider -->
+    <hr class="sidebar-divider">
+    <!-- Heading -->
+    <div class="sidebar-heading">
+        Producción
+    </div>
     <li id="taller" class="nav-item">
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTaller" aria-expanded="true"
             aria-controls="collapseTaller">
@@ -121,38 +155,22 @@
             </div>
         </div>
     </li>
-    <li id="productos_m" class="nav-item">
-        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseProductos"
-            aria-expanded="true" aria-controls="collapseProductos">
-            <i class="fas fa-cube"></i>
-            <span>Productos</span>
-        </a>
-        <div id="collapseProductos" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
-            <div class="bg-white py-2 collapse-inner rounded">
-                <h6 class="collapse-header">Catálogo de productos:</h6>
-                <a id="ver_productos" class="collapse-item" href="{{ url('sb-admin/productos') }}">Listado de
-                    productos</a>
-                @if (!empty(\Auth::User()->tipo_usuario) && \Auth::User()->tipo_usuario == 'admin')
-                <a id="add_producto" class="collapse-item" href="{{ url('sb-admin/agregar-producto') }}">Agregar
-                    producto</a>
-                @endif
-            </div>
-        </div>
-    </li>
-
     @endif
 
-
+    {{-- ADMIN CRM - Visible para todos EXCEPTO t1 --}}
+    @if (empty(\Auth::User()->tipo_usuario) || \Auth::User()->tipo_usuario != 't1')
     <hr class="sidebar-divider">
     <!-- Heading -->
     <div class="sidebar-heading">
         Admin CRM
     </div>
+
     <li id="cajaChica" class="nav-item">
         <a class="nav-link" href="{{ url('sb-admin/caja') }}">
             <i class="fas fa-cash-register"></i>
             <span>Caja chica</span></a>
     </li>
+
     <li id="cotizador_m" class="nav-item">
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseCotizador"
             aria-expanded="true" aria-controls="collapseCotizador">
@@ -166,12 +184,9 @@
                     cotizaciones</a>
                 <a id="genera_cotizacion" class="collapse-item"
                     href="{{ url('sb-admin/genera-cotizacion') }}">COTIZAR</a>
-                {{-- <a id="renta" class="collapse-item" href="{{ url('sb-admin/genera-cotizacion-renta') }}">Generar
-                    cotización RENTA</a> --}}
             </div>
         </div>
     </li>
-
 
     <li id="ventas_m" class="nav-item">
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseVentas" aria-expanded="true"
@@ -187,12 +202,8 @@
         </div>
     </li>
 
-
-
     {{-- Ventas gdl --}}
-    @if (
-    !empty(\Auth::User()->tipo_usuario) and
-    \Auth::User()->id == 26 || \Auth::User()->id == 25 || \Auth::User()->id == 16)
+    @if (!empty(\Auth::User()->tipo_usuario) && (\Auth::User()->id == 26 || \Auth::User()->id == 25 || \Auth::User()->id == 16))
     <li id="inventarioSuc" class="nav-item">
         <a class="nav-link" href="{{ url('sb-admin/inventarioSuc') }}">
             <i class="fas fa-boxes"></i>
@@ -200,9 +211,7 @@
     </li>
     @endif
 
-
-
-    @if (!empty(\Auth::User()->tipo_usuario) and \Auth::User()->tipo_usuario == 'admin')
+    @if (!empty(\Auth::User()->tipo_usuario) && \Auth::User()->tipo_usuario == 'admin')
     <li id="clientes_prospectos" class="nav-item">
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseClientes"
             aria-expanded="true" aria-controls="collapseClientes">
@@ -217,6 +226,7 @@
             </div>
         </div>
     </li>
+
     <li id="item_usuarios" class="nav-item">
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUsuarios"
             aria-expanded="true" aria-controls="collapseUsuarios">
@@ -229,9 +239,11 @@
                 <a id="todos_usuarios_menu" class="collapse-item" href="{{ url('sb-admin/usuarios') }}">Todos
                     los usuarios</a>
                 <a id="registros_usuarios_menu" class="collapse-item"
-                    href="{{ url('sb-admin/registros-usuarios') }}">Registros de usuarios</a </div>
+                    href="{{ url('sb-admin/registros-usuarios') }}">Registros de usuarios</a>
             </div>
+        </div>
     </li>
+
     <li id="tools" class="nav-item">
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseHerramientas"
             aria-expanded="true" aria-controls="collapseHerramientas">
@@ -249,6 +261,7 @@
     </li>
     @endif
 
+    @endif {{-- Cierra el If general de T1 --}}
 
     <!-- Sidebar Toggler (Sidebar) -->
     <div class="text-center d-none d-md-inline">
