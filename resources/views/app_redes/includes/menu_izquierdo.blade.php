@@ -17,7 +17,8 @@
             <span>Dashboard</span></a>
     </li>
     @if (!empty(\Auth::User()->tipo_usuario) &&
-    (\Auth::User()->tipo_usuario == 'admin' || \Auth::User()->tipo_usuario == 'g1'|| \Auth::User()->tipo_usuario == 'f1'))
+    (\Auth::User()->tipo_usuario == 'admin' || \Auth::User()->tipo_usuario == 'g1'|| \Auth::User()->tipo_usuario ==
+    'f1'))
     <!-- Divider -->
     <hr class="sidebar-divider">
     <!-- Heading -->
@@ -26,13 +27,12 @@
     </div>
     @if (!empty(\Auth::User()->tipo_usuario) && \Auth::User()->tipo_usuario == 'admin')
     <li id="articulos_m" class="nav-item">
-        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseBlog"
-            aria-expanded="true" aria-controls="collapseBlog">
+        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseBlog" aria-expanded="true"
+            aria-controls="collapseBlog">
             <i class="far fa-newspaper"></i>
             <span>Blog</span>
         </a>
-        <div id="collapseBlog" class="collapse" aria-labelledby="headingUtilities"
-            data-parent="#accordionSidebar">
+        <div id="collapseBlog" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
             <div class="bg-white py-2 collapse-inner rounded">
                 <h6 class="collapse-header">Módulo de Blog:</h6>
                 <a id="todos_articulos_menu" class="collapse-item" href="{{ url('sb-admin/articulos') }}">Todos
@@ -43,13 +43,12 @@
         </div>
     </li>
     <li id="tienda_m" class="nav-item">
-        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTienda"
-            aria-expanded="true" aria-controls="collapseTienda">
+        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTienda" aria-expanded="true"
+            aria-controls="collapseTienda">
             <i class="fas fa-store"></i>
             <span>Tienda en Linea</span>
         </a>
-        <div id="collapseTienda" class="collapse" aria-labelledby="headingUtilities"
-            data-parent="#accordionSidebar">
+        <div id="collapseTienda" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
             <div class="bg-white py-2 collapse-inner rounded">
                 <h6 class="collapse-header">Módulo Tienda en Linea:</h6>
                 <a id="all_tienda_menu" class="collapse-item" href="{{ url('sb-admin/productos-tienda') }}"><i
@@ -60,13 +59,12 @@
         </div>
     </li>
     <li id="promo_m" class="nav-item">
-        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePromo"
-            aria-expanded="true" aria-controls="collapsePromo">
+        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePromo" aria-expanded="true"
+            aria-controls="collapsePromo">
             <i class="fa fa-percent" aria-hidden="true"></i>
             <span>Promociones</span>
         </a>
-        <div id="collapsePromo" class="collapse" aria-labelledby="headingUtilities"
-            data-parent="#accordionSidebar">
+        <div id="collapsePromo" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
             <div class="bg-white py-2 collapse-inner rounded">
                 <h6 class="collapse-header">Módulo Promociones</h6>
                 <a id="all_promo_menu" class="collapse-item" href="{{ url('sb-admin/all-promos') }}"><i
@@ -84,9 +82,9 @@
             data-parent="#accordionSidebar">
             <div class="bg-white py-2 collapse-inner rounded">
                 <h6 class="collapse-header">Módulo de estadisticas:</h6>
+                <a id="ver_cotizaciones" class="collapse-item" href="{{ url('sb-admin/est-ventas') }}">Ventas</a>
                 <a id="ver_cotizaciones" class="collapse-item"
-                    href="{{ url('sb-admin/est-ventas') }}">Ventas</a>
-                <a id="ver_cotizaciones" class="collapse-item" href="{{url('sb-admin/est-cotizaciones')}}">Cotizaciones</a>
+                    href="{{url('sb-admin/est-cotizaciones')}}">Cotizaciones</a>
             </div>
         </div>
     </li>
@@ -103,9 +101,23 @@
                 <h6 class="collapse-header">Módulo Inventario</h6>
                 <a id="inventario_menu" class="collapse-item" href="{{ url('sb-admin/inventario') }}"><i
                         class="fas fa-boxes"></i> Inventario</a>
-                <a id="ordenes_embarque_menu" class="collapse-item"
-                    href="{{ url('sb-admin/ordenes-embarque') }}"><i class="fas fa-list"></i> Ordenes de
+                <a id="ordenes_embarque_menu" class="collapse-item" href="{{ url('sb-admin/ordenes-embarque') }}"><i
+                        class="fas fa-list"></i> Ordenes de
                     embarque</a>
+            </div>
+        </div>
+    </li>
+    <li id="taller" class="nav-item">
+        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTaller" aria-expanded="true"
+            aria-controls="collapseTaller">
+            <i class="fas fa-tools"></i>
+            <span>Taller</span>
+        </a>
+        <div id="collapseTaller" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
+            <div class="bg-white py-2 collapse-inner rounded">
+                <h6 class="collapse-header">Ordenes de taller:</h6>
+                <a id="ver_ordenes_taller" class="collapse-item" href="{{ url('sb-admin/ordenes-taller') }}">Listado de
+                    ordenes</a>
             </div>
         </div>
     </li>
@@ -115,8 +127,7 @@
             <i class="fas fa-cube"></i>
             <span>Productos</span>
         </a>
-        <div id="collapseProductos" class="collapse" aria-labelledby="headingUtilities"
-            data-parent="#accordionSidebar">
+        <div id="collapseProductos" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
             <div class="bg-white py-2 collapse-inner rounded">
                 <h6 class="collapse-header">Catálogo de productos:</h6>
                 <a id="ver_productos" class="collapse-item" href="{{ url('sb-admin/productos') }}">Listado de
@@ -148,8 +159,7 @@
             <i class="fas fa-calculator"></i>
             <span>Cotizador</span>
         </a>
-        <div id="collapseCotizador" class="collapse" aria-labelledby="headingUtilities"
-            data-parent="#accordionSidebar">
+        <div id="collapseCotizador" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
             <div class="bg-white py-2 collapse-inner rounded">
                 <h6 class="collapse-header">Módulo de cotizaciones:</h6>
                 <a id="ver_cotizaciones" class="collapse-item" href="{{ url('sb-admin/cotizaciones') }}">Listado de
@@ -157,20 +167,19 @@
                 <a id="genera_cotizacion" class="collapse-item"
                     href="{{ url('sb-admin/genera-cotizacion') }}">COTIZAR</a>
                 {{-- <a id="renta" class="collapse-item" href="{{ url('sb-admin/genera-cotizacion-renta') }}">Generar
-                cotización RENTA</a> --}}
+                    cotización RENTA</a> --}}
             </div>
         </div>
     </li>
 
 
     <li id="ventas_m" class="nav-item">
-        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseVentas"
-            aria-expanded="true" aria-controls="collapseVentas">
+        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseVentas" aria-expanded="true"
+            aria-controls="collapseVentas">
             <i class="fas fa-dollar-sign"></i>
             <span>Ventas</span>
         </a>
-        <div id="collapseVentas" class="collapse" aria-labelledby="headingUtilities"
-            data-parent="#accordionSidebar">
+        <div id="collapseVentas" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
             <div class="bg-white py-2 collapse-inner rounded">
                 <h6 class="collapse-header">Módulo de ventas:</h6>
                 <a id="ver_ventas" class="collapse-item" href="{{ url('sb-admin/ventas') }}">Listado de ventas</a>
@@ -200,8 +209,7 @@
             <i class="fas fa-users"></i>
             <span>Clientes</span>
         </a>
-        <div id="collapseClientes" class="collapse" aria-labelledby="headingUtilities"
-            data-parent="#accordionSidebar">
+        <div id="collapseClientes" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
             <div class="bg-white py-2 collapse-inner rounded">
                 <h6 class="collapse-header">Módulo de clientes:</h6>
                 <a id="todos_articulos_menu" class="collapse-item" href="{{ url('sb-admin/clientes') }}">Todos
@@ -215,15 +223,14 @@
             <i class="fas fa-users-cog"></i>
             <span>Usuarios</span>
         </a>
-        <div id="collapseUsuarios" class="collapse" aria-labelledby="headingUtilities"
-            data-parent="#accordionSidebar">
+        <div id="collapseUsuarios" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
             <div class="bg-white py-2 collapse-inner rounded">
                 <h6 class="collapse-header">Módulo de usuarios:</h6>
                 <a id="todos_usuarios_menu" class="collapse-item" href="{{ url('sb-admin/usuarios') }}">Todos
                     los usuarios</a>
-                <a id="registros_usuarios_menu" class="collapse-item" href="{{ url('sb-admin/registros-usuarios') }}">Registros de usuarios</a
+                <a id="registros_usuarios_menu" class="collapse-item"
+                    href="{{ url('sb-admin/registros-usuarios') }}">Registros de usuarios</a </div>
             </div>
-        </div>
     </li>
     <li id="tools" class="nav-item">
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseHerramientas"
@@ -235,8 +242,8 @@
             data-parent="#accordionSidebar">
             <div class="bg-white py-2 collapse-inner rounded">
                 <h6 class="collapse-header">Herramientas:</h6>
-                <a id="todos_articulos_menu" class="collapse-item"
-                    href="{{ url('sb-admin/codificar') }}">Codificar base64</a>
+                <a id="todos_articulos_menu" class="collapse-item" href="{{ url('sb-admin/codificar') }}">Codificar
+                    base64</a>
             </div>
         </div>
     </li>
