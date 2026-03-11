@@ -133,6 +133,31 @@
     </li>
     @endif
 
+    {{-- VENTAS - Visible solo para usuario v1 --}}
+    @if (!empty(\Auth::User()->tipo_usuario) && \Auth::User()->tipo_usuario == 'v1')
+
+    <hr class="sidebar-divider">
+
+    <div class="sidebar-heading">
+        Ventas
+    </div>
+
+    <li id="cotizaciones_v1" class="nav-item">
+        <a class="nav-link" href="{{ url('sb-admin/cotizaciones') }}">
+            <i class="fas fa-file-invoice-dollar"></i>
+            <span>Cotizaciones</span>
+        </a>
+    </li>
+
+    <li id="ventas_v1" class="nav-item">
+        <a class="nav-link" href="{{ url('sb-admin/ventas') }}">
+            <i class="fas fa-dollar-sign"></i>
+            <span>Ventas</span>
+        </a>
+    </li>
+
+    @endif
+
     {{-- TALLER - Visible para Admin y Taller (t1) --}}
     @if (!empty(\Auth::User()->tipo_usuario) && (\Auth::User()->tipo_usuario == 'admin' || \Auth::User()->tipo_usuario == 't1'))
     <!-- Divider -->
@@ -158,7 +183,7 @@
     @endif
 
     {{-- ADMIN CRM - Visible para todos EXCEPTO t1 --}}
-    @if (empty(\Auth::User()->tipo_usuario) || \Auth::User()->tipo_usuario != 't1')
+    @if (!empty(\Auth::User()->tipo_usuario) && \Auth::User()->tipo_usuario == 'admin')
     <hr class="sidebar-divider">
     <!-- Heading -->
     <div class="sidebar-heading">
