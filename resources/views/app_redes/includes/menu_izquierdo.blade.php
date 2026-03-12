@@ -137,16 +137,25 @@
     @if (!empty(\Auth::User()->tipo_usuario) && \Auth::User()->tipo_usuario == 'v1')
 
     <hr class="sidebar-divider">
-
     <div class="sidebar-heading">
         Ventas
     </div>
 
-    <li id="cotizaciones_v1" class="nav-item">
-        <a class="nav-link" href="{{ url('sb-admin/cotizaciones') }}">
-            <i class="fas fa-file-invoice-dollar"></i>
-            <span>Cotizaciones</span>
+    <li id="cotizador_m" class="nav-item">
+        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseCotizador"
+            aria-expanded="true" aria-controls="collapseCotizador">
+            <i class="fas fa-calculator"></i>
+            <span>Cotizador</span>
         </a>
+        <div id="collapseCotizador" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
+            <div class="bg-white py-2 collapse-inner rounded">
+                <h6 class="collapse-header">Módulo de cotizaciones:</h6>
+                <a id="ver_cotizaciones" class="collapse-item" href="{{ url('sb-admin/cotizaciones') }}">Listado de
+                    cotizaciones</a>
+                <a id="genera_cotizacion" class="collapse-item"
+                    href="{{ url('sb-admin/genera-cotizacion') }}">COTIZAR</a>
+            </div>
+        </div>
     </li>
 
     <li id="ventas_v1" class="nav-item">

@@ -283,7 +283,7 @@ class CotizadorController extends Controller
         $usuario_id = \Auth::User()->id;
         $tipo_usuario = \Auth::User()->tipo_usuario;
 
-         if ($tipo_usuario == 'f1' || $tipo_usuario == 'n2') {
+         if ($tipo_usuario == 'f1' || $tipo_usuario == 'v1') {
             // filtramos para FRANQUISIA ->
             $listado_cotizaciones = $objCotizaciones
                 ->select("*")

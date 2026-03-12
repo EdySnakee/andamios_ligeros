@@ -309,6 +309,12 @@ Route::get('/andamios-ligeros-galvanizados-longitudinales-4-peldanos-SLT2', 'Pub
 /*ACCESORIOS*/
 Route::get('/accesorios-para-andamios-ligeros-galvanizados', 'PublicWebController@verAccesorios')->name('web_accesorios');
 
+/*VALLAS*/
+Route::get('/vallas-metalicas-galvanizadas', 'PublicWebController@verVallas')->name('web_vallas');
+
+/*ESCENARIOS*/
+Route::get('/escenarios-para-eventos', 'PublicWebController@verEscenarios')->name('web_escenarios');
+
 /*PROMOCION NOVIEMBRE*/
 //Route::get('/promocion-andamio-plegable-noviembre-2022', 'PublicWebController@verPromo')->name('web_promo');
 Route::get('/promocion-buen-fin-andamio-plegable-noviembre-2022', function () {

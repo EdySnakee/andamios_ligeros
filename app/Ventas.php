@@ -25,6 +25,11 @@ class Ventas extends Model
 		'iva',
 		'total',
 		'envio',
+		'envio_paqueteria',
+		'paqueteria',
+		'fecha_envio_paqueteria',
+		'origen',
+		'destino',
 		'status',
 		'qr_status',
 		'ruta_encrypt'

@@ -16,6 +16,7 @@ class DetalleProducto extends Model
         'descripcion_producto',
         'caracteristicas_producto',
 		'extra_info_producto',
-		'imagen'
+		'imagen',
+        'banner'
     ];
 }

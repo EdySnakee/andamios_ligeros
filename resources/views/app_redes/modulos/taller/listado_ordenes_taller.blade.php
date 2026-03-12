@@ -80,6 +80,7 @@
             <div class="col-md-3 col-sm-6 mb-2 mb-md-0">
                 <label>Fecha fin</label>
                 <input type="date" name="fecha_fin" class="form-control form-control-sm" value="{{ $fecha_fin }}">
+                <input type="hidden" name="orden" id="input_orden" value="{{ $orden ?? 'DESC' }}">
             </div>
             <div class="col-md-3 mb-2 mb-md-0">
                 <label>&nbsp;</label>
@@ -130,7 +131,15 @@
                             <th>Cotización</th>
                             <th>Cliente</th>
                             <th>Vendedor</th>
-                            <th>Fecha Venta</th>
+                            <th>
+                                Fecha Venta
+                                <a href="javascript:void(0)" onclick="toggleOrden()" style="color: #fff; text-decoration: none; margin-left: 5px;" title="Ordenar fecha">
+                                    <i class="fas fa-sort-{{ (isset($orden) && $orden == 'ASC') ? 'up' : 'down' }}"></i>
+                                </a>
+                            </th>
+                            <th class="text-center">Estatus</th>
+                            <th>Guía</th>
+                            <th class="text-center" style="width: 15%">Progreso</th>
                             <th class="text-center">Orden</th>
                         </tr>
                     </thead>
@@ -138,7 +147,14 @@
                         @foreach($ordenes as $orden)
                         <tr class="fila-orden"
                             data-buscar="{{ strtolower($orden->nombrecl) }} {{ strtolower($orden->cod_venta) }} {{ strtolower($orden->cod_cotizacion) }}">
-                            <td class="text-center text-muted small">{{ $orden->id_cotizacion }}</td>
+                            <td class="text-center text-muted small">
+                                @if(isset($orden->impreso) && $orden->impreso == 1)
+                                    <i class="fas fa-print text-primary mr-1" title="Orden Impresa"></i>
+                                @else
+                                    <i class="fas fa-print text-gray-300 mr-1" title="Pendiente de Imprimir"></i>
+                                @endif
+                                {{ $orden->id_cotizacion }}
+                            </td>
                             <td>
                                 <span class="">{{ $orden->cod_venta ?? '—' }}</span>
                             </td>
@@ -147,6 +163,32 @@
                             <td>{{ $orden->nombre_vendedor ?? '—' }}</td>
                             <td>{{ $orden->fecha_venta_formato ?? $orden->fecha_venta }}</td>
                             <td class="text-center">
+                                @if(!isset($orden->estatus_taller) || $orden->estatus_taller == 0)
+                                    <span class="badge badge-secondary">Pendiente</span>
+                                @elseif($orden->estatus_taller == 1)
+                                    <span class="badge badge-warning">Iniciado</span>
+                                @elseif($orden->estatus_taller == 2)
+                                    <span class="badge badge-success">Terminado</span>
+                                @elseif($orden->estatus_taller == 3)
+                                    <span class="badge badge-primary">Enviado</span>
+                                @endif
+                            </td>
+                            <td>
+                                @if(!empty($orden->numero_guia))
+                                    <a href="{{ $orden->enlace_guia ?? '#' }}" target="_blank" title="Seguir envío">
+                                        <i class="fas fa-truck mr-1"></i> {{ $orden->numero_guia }}
+                                    </a>
+                                @else
+                                    <span class="text-muted small">Sin guía</span>
+                                @endif
+                            </td>
+                            <td class="text-center align-middle">
+                                <div class="progress" style="height: 12px; border-radius: 6px;">
+                                    <div class="progress-bar {{ $orden->porcentaje == 100 ? 'bg-success' : 'bg-warning' }}" role="progressbar" style="width: {{ $orden->porcentaje }}%;" aria-valuenow="{{ $orden->porcentaje }}" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                                <small class="text-muted font-weight-bold">{{ $orden->porcentaje }}%</small>
+                            </td>
+                            <td class="text-center align-middle">
                                 <a target="_blank" href="{{ url('sb-admin/orden-taller/'.$orden->id_cotizacion) }}"
                                     class="btn-ver-orden">
                                     <i class="fas fa-clipboard-list"></i> Ver Orden
@@ -181,5 +223,30 @@
         var c = document.getElementById('contador-visible');
         if (c) c.textContent = 'Mostrando ' + visibles + ' orden(es)';
     });
+
+    $(document).ready(function() {
+        if ($.fn.DataTable.isDataTable('#tabla-ordenes-taller')) {
+            $('#tabla-ordenes-taller').DataTable().destroy();
+        }
+        $('#tabla-ordenes-taller').DataTable({
+            "ordering": false,
+            "paging": false,
+            "info": false,
+            "searching": false
+        });
+    });
+
+    function toggleOrden() {
+        var form = document.querySelector('.filter-bar');
+        var inputOrden = document.getElementById('input_orden');
+        
+        if(inputOrden.value === 'DESC') {
+            inputOrden.value = 'ASC';
+        } else {
+            inputOrden.value = 'DESC';
+        }
+        
+        form.submit();
+    }
 </script>
 @stop
