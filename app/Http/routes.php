@@ -405,6 +405,25 @@ Route::get('/thank-you-descarga', function () {
     return view('web_andamios/thank-youy/thank-youy-descarga');
 });
 
+// Formulario de distribuidor
+
+Route::get('/formulario-distribuidor', function () {
+    return view('web_andamios/formulario_og/formulario_og');
+});
+
+
+/* MEMORIAS DE CALCULO */
+Route::get('/memoria-de-calculo-stp2', function () {
+    return view('web_andamios/memorias_de_calculo/sbt2');
+});
+Route::get('/memoria-de-calculo-sbt4', function () {
+    return view('web_andamios/memorias_de_calculo/sbt4');
+});
+Route::get('/memoria-de-calculo-sbt6', function () {
+    return view('web_andamios/memorias_de_calculo/sbt6');
+});
+
+
 Route::get(
     'blog/',
     [
