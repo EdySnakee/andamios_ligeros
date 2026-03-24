@@ -130,9 +130,9 @@ class VentasController extends Controller
                         $add_venta->fecha_envio_paqueteria = date('Y-m-d');
                     }
                     // Si la venta está en "Iniciado" (2) y el monto es > 0, pasar a "Enviado" (5) automáticamente
+                    // Pero NO actualizar la orden de taller (solicitud del usuario)
                     if ($add_venta->status == 2 && $data_post->envio_paqueteria > 0) {
                         $add_venta->status = 5;
-                        \App\OrdenTaller::where('id_cotizacion', $add_venta->id_cotizacion)->update(['estatus' => 3]);
                     }
                     $add_venta->save();
                     break;

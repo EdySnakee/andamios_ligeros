@@ -405,3 +405,11 @@ Route::post('sb-admin/orden-taller/marcar-impreso', [
     'uses' => 'TallerController@marcarImpreso',
     'as' => 'app_marcar_impreso_taller',
 ]);
+Route::post('sb-admin/orden-taller/agregar-nota', [
+    'uses' => 'TallerController@agregarNota',
+    'as' => 'app_agregar_nota_taller',
+]);
+Route::post('sb-admin/orden-taller/confirmar-envio', [
+    'uses' => 'TallerController@confirmarEnvio',
+    'as' => 'app_confirmar_envio_taller',
+]);

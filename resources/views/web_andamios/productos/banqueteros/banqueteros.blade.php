@@ -17,6 +17,7 @@
     <meta property="og:site_name" content="Andamios ligeros Banqueteros| Andamios Galvanizados | Andamios" />
     <meta property="og:description" content="En Andamios Ligeros, nos enfocamos para que nuestros andamios sean cada vez más, ligeros, seguros y resistentes" />
 
+    <link rel="stylesheet" href="{{url('web/css/prod-page.css')}}">
     <link rel="canonical" href="{{route('web_banqueteros')}}">
     <meta property="og:url" content="{{route('web_banqueteros')}}" />
 @stop

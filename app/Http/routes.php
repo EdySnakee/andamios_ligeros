@@ -219,6 +219,12 @@ Route::group(['middleware' => ['web']], function () {
         return Redirect::to('login');
         //return view('auth/register');
     });
+
+    Route::get('/ordenes-taller', [
+        'uses' => 'TallerController@listadoOrdenesPublico',
+        'as' => 'app_ordenes_taller_publico',
+    ]);
+
     require_once('rutas/rutaModulos.php');
 
     Route::get('/', function () {
@@ -404,6 +410,7 @@ Route::get('/thank-you', function () {
 Route::get('/thank-you-descarga', function () {
     return view('web_andamios/thank-youy/thank-youy-descarga');
 });
+
 
 // Formulario de distribuidor
 

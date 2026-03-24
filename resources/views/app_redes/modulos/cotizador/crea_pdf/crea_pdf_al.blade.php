@@ -1,457 +1,455 @@
 <?php
 use App\Productos;
+use App\DetalleProducto;
+$info_det_producto = DetalleProducto::where('id_producto', $idsproducts_unicos[0])->first();
+
+// Configuración de Colores
+$color_azul = "#1a4189";
+$color_amarillo = "#f2bc1c";
+
+// === CARGA DE IMÁGENES (MÉTODO URL / ANTIGUO) ===
+// Usamos url() para generar la ruta http://... que sí te funciona en producción.
+$logo_path    = url('cotizaciones/img/version-pdf/andamios.jpg');
+$banner_path  = url('cotizaciones/img/version-pdf/Banner-Andamios-Ligeros.jpg'); 
+$cinta_header = url('cotizaciones/img/version-pdf/Header-Cinta-de-Seguridad.jpg');
+$cinta_footer = url('cotizaciones/img/version-pdf/COTIZACION-Cinta-Seguridad-Hecho-En-Mexico.jpg');
+$logo_bbva    = url('cotizaciones/img/version-pdf/logo-bbva.jpg');
+$logo_mp      = url('cotizaciones/img/version-pdf/mercadopago-logo.jpg');
+
+// QR Dinámico
+$qr_andamios  = url('storage/qrs_cotizaciones/' . $cotizacionesRedes->id_cotizacion . '.png');
+
+// Banner Dinámico 
+$banner_producto = url('storage/productos/banners/' . $info_det_producto->banner);
 ?>
-@extends('layouts.pdf_layout')
-@section('css')
-    <title>Cotizacion {{ !empty($cotizacionesRedes->cod_cotizacion) ? $cotizacionesRedes->cod_cotizacion : '' }}</title>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Cotización {{ $cotizacionesRedes->cod_cotizacion }}</title>
     <style>
-        @font-face {
-            font-family: "CenturyGothic";
-            font-style: normal;
-            font-weight: normal;
-            src: url("storage/fonts/CenturyGothic.ttf");
-        }
+        /* Estilos Generales */
+        body { font-family: sans-serif; margin: 0; padding: 0; font-size: 11px; color: #333; }
+        
+        /* Tablas Estructurales */
+        table { width: 100%; border-collapse: collapse; border-spacing: 0; }
+        td { vertical-align: top; padding: 2px; }
+        
+        /* Utilidades de Ancho */
+        .w-100 { width: 100%; }
+        .w-60 { width: 60%; }
+        .w-50 { width: 50%; }
+        .w-40 { width: 40%; }
+        .w-25 { width: 25%; }
+        
+        /* Alineación */
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .text-left { text-align: left; }
+        .text-justify { text-align: justify; }
 
-        @font-face {
-            font-family: "BoldFont";
-            font-style: normal;
-            font-weight: normal;
-            src: url("storage/fonts/CenturyGothicBold.ttf");
+        /* Títulos */
+        .blue-title { 
+            color: {{ $color_azul }}; 
+            border-bottom: 2px solid {{ $color_amarillo }}; 
+            font-size: 18px; 
+            margin-bottom: 5px; 
+            display: block; 
+            font-weight: bold; 
+            text-transform: uppercase;
         }
+        
+        .header-info p { margin: 2px 0; font-size: 10px; }
 
-        @page {
-            margin: 0;
-        }
-
-        body {
-            font-family: "CenturyGothic";
-            margin: 0cm 0cm 0cm;
-            background: url("https://andamiosligeros.com/storage/img/bg-coti-al.jpg");
-            background-size: 100%;
-            background-repeat: no-repeat;
-            background-position: center;
-            /*background-color: #2a0927;*/
-        }
-
-        table {
-            border-spacing: 0;
-            border-collapse: collapse;
-        }
-
-        p {
-            margin: 0 0 5px !important;
-        }
-
-        .textCenturyGothic {
-            font-family: "CenturyGothic";
-        }
-
-        .fila-sin-bordes {
-            border: 0px;
-        }
-
-        .tit-princ {
-            font-size: 25px;
-        }
-
-        .tit-second {
-            font-size: 20px;
-        }
-
-        .font-bold {
-            font-family: "BoldFont";
-        }
-
-        .cont-secciones-cotizaciones {
-            padding: 50px;
-        }
-
-        .page-break {
-            page-break-after: always;
-        }
-
-        .separacion-5px {
-            line-height: 5px;
-        }
-
-        .separacion-8px {
-            line-height: 8px;
-        }
-
-        .separacion-8px p {
-            line-height: 8px;
-        }
-
-        .separacion-5px p {
-            line-height: 5px;
-        }
-
-        .separacion-0px {
-            line-height: 0px;
-        }
-
-        .txt-small {
+        /* Tabla de Productos */
+        .table-coti { margin-top: 5px; }
+        .table-coti thead th { 
+            background-color: #f8f9fa; /* Fondo gris claro encabezado */
+            color: {{ $color_azul }}; 
+            font-weight: bold; 
+            padding: 6px; 
+            text-align: center; 
             font-size: 10px;
+            text-transform: uppercase;
+        }
+        /* Línea azul debajo del header de la tabla de productos (estilo web) */
+        .table-coti thead tr {
+             border-bottom: 2px solid #aecfea; 
         }
 
-        .txt-medium p {
-            font-size: 12px;
+        .table-coti tbody td { 
+            border-bottom: 1px solid #eee; 
+            padding: 8px; 
+            text-align: center; 
+            font-size: 10px;
+            vertical-align: middle;
         }
 
-        .txt-medium {
-            font-size: 12px;
+        /* Tabla de Totales (Estilo Web: Fondo Amarillo Completo) */
+        .tabla-total-container {
+            background-color: #ffbb01; 
+            border-radius: 0 0 10px 10px; 
+            padding: 10px;
+            color: #000;
+        }
+        .tabla-total table td { 
+            padding: 4px 0; 
+            font-size: 11px;
+            border: none !important; /* Quitar bordes internos */
+        }
+        .total-row td {
+            font-weight: bold;
+            font-size: 14px;
+            padding-top: 8px;
         }
 
-        table {
-            width: 100%
+        /* Sección Inferior (Condiciones + Pagos) */
+        .bottom-section {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: auto;
         }
 
-        p.text-img {
-            line-height: 15px;
+        .condiciones-text { font-size: 9px; line-height: 1.2; color: #555; margin-top: 5px; }
+        
+        .section-header { 
+            border-bottom: 2px solid {{ $color_amarillo }}; 
+            display: inline-block; 
+            font-weight: bold; 
+            margin-bottom: 5px; 
+            font-size: 12px; 
+            color: {{ $color_azul }};
         }
 
-        .text-center {
-            text-align: center;
+        /* Cintas: Altura fija para evitar estiramiento */
+        .cinta-img {
+            width: 100%;
+            height: 5px; /* Altura delgada */
+            display: block;
         }
 
-        .text-left {
-            text-align: left;
-        }
-
-        .text-justify {
-            text-align: justify;
-        }
-
-        .footer-content {
-            position: fixed;
-            bottom: 3.5cm;
-            left: 1cm;
-            right: 0cm;
-            height: 2cm;
-            text-align: center;
-        }
-
-        .footer-content-ficha {
-            position: fixed;
-            bottom: 2cm;
-            left: 1cm;
-            right: 0cm;
-            height: 2cm;
-            text-align: center;
-        }
-
-        .condiciones-cotizacion {
-            font-size: 12px;
-        }
+        .page-break { page-break-after: always; }
+        
+        /* Enlaces */
+        .link-anexo { color: #007bff; text-decoration: none; font-size: 9px; }
     </style>
-@stop
-@section('content')
-    <div class="container">
+</head>
+<body>
 
-        <div class="col-md-12 cont-secciones-cotizaciones">
-            <table>
-                <tr>
-                    <td style="width: 60%" class="col-md-6">
-                        <p class="tit-princ font-bold separacion-5px">COTIZACIÓN
-                            {{ !empty($cotizacionesRedes->cod_cotizacion) ? $cotizacionesRedes->cod_cotizacion : '' }} </p>
-                        <p class="txt-medium">
-                            {{ !empty($cotizacionesRedes->fecha_formato) ? $cotizacionesRedes->fecha_formato : '' }} </p>
-                        <table class="row">
-                            <tr>
-                                <td class="col-md-3 txt-medium">
-                                    <p class="separacion-0px font-bold ">EN ATENCIÓN:</p>
-                                </td>
-                                <td class="col-md-9 txt-medium separacion-8px">
-                                    {{ !empty($infoCliente->nombrecl) ? $infoCliente->nombrecl : '' }} <br>
-                                    {{ !empty($infoCliente->rfccl) ? $infoCliente->rfccl : '' }} <br>
-                                    {{ !empty($infoCliente->direccioncl) ? $infoCliente->direccioncl : '' }} <br>
-                                    {{ !empty($infoCliente->lugarcl) ? $infoCliente->lugarcl : '' }}
-                                    {{ !empty($infoCliente->cpcl) ? $infoCliente->cpcl : '' }} <br>
-                                    {{ !empty($infoCliente->telefonocl) ? $infoCliente->telefonocl : '' }} <br>
-                                </td>
-                            </tr>
-                        </table>
-                    </td>
-                    <td style="width: 40%" class="col-md-6 text-center">
-                        <img width="200px" src="{{ url('cotizaciones/img/andamios.png') }}" alt="">
-                    </td>
-                </tr>
-            </table>
-            <div class="row tabla-precios" style="padding-top:50px">
-                <div class="col-md-12" style="z-index: 100;">
-                    <table class="table-responsive table text-center" style="width: 100%; border-collapse: collapse;">
-                        <thead class="text-center">
-                            <tr>
-                                <td class="txt-medium" scope="col">CANTIDAD</td>
-                                <td class="txt-medium" scope="col">PRODUCTO</td>
-                                <td class="txt-medium" scope="col">DESCRIPCIÓN</td>
-                                <td class="txt-medium" scope="col">
-                                    @if (!empty($cotizacionesRedes->tipo_cotizacion) and $cotizacionesRedes->tipo_cotizacion == 'Renta')
-                                        PRECIO UNITARIO <br>
-                                        Por/cuerpo/día
-                                    @else
-                                        PRECIO UNITARIO
-                                    @endif
-
-                                </td>
-                                @if (!empty($cotizacionesRedes->tipo_cotizacion) and $cotizacionesRedes->tipo_cotizacion == 'Renta')
-                                    <td class="txt-medium" scope="col">
-                                        SUBTOTAL
-                                    </td>
-                                @endif
-                                <td class="txt-medium" scope="col">TOTAL</td>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @if (!$DetalleCotizaciones->isEmpty())
-                                @foreach ($DetalleCotizaciones as $result_det_coti)
-                                    <tr class="fila-con-bordes">
-                                        <td class="txt-medium">{{ $result_det_coti->cantidad }}</td>
-                                        <td class="txt-medium">{{ $result_det_coti->nombre_producto }}
-                                            @if ($result_det_coti->tipo_cobro == 'm2')
-                                                {{ $result_det_coti->alto }} x {{ $result_det_coti->largo }}
-                                            @endif
-                                        </td>
-                                        <td class="txt-medium">{{ $result_det_coti->titulo_descripcion }}</td>
-                                        <td class="txt-medium">
-                                            @if (!empty($cotizacionesRedes->tipo_cotizacion) and $cotizacionesRedes->tipo_cotizacion == 'Renta')
-                                                <?php
-                                                if (!empty($result_det_coti->precio_comercial)) {
-                                                    $costo_dia = $result_det_coti->precio_comercial * 0.01;
-                                                    echo "$" . number_format($costo_dia, 2, '.', ',');
-                                                } else {
-                                                    echo "$" . number_format($result_det_coti->precio_unit, 2, '.', ',');
-                                                }
-                                                
-                                                ?>
-                                            @else
-                                                <?php echo "$" . number_format($result_det_coti->precio_unit, 2, '.', ','); ?>
-                                            @endif
-
-                                        </td>
-                                        @if (!empty($cotizacionesRedes->tipo_cotizacion) and $cotizacionesRedes->tipo_cotizacion == 'Renta')
-                                            <td class="txt-medium" scope="col">
-                                                <?php echo "$" . number_format($result_det_coti->precio_unit, 2, '.', ','); ?>
-                                            </td>
-                                        @endif
-                                        <td class="txt-medium" scope="col"><?php echo "$" . number_format($result_det_coti->total_ind, 2, '.', ','); ?></td>
-                                    </tr>
-                                @endforeach
-                            @else
-                                <tr>
-                                    <td colspan="5" class="text-center">
-                                        <h2>Lo sentimos pero no existen cotizaciones</h2>
-                                    </td>
-                                </tr>
-                            @endif
-
-                            <tr class="fila-sin-bordes">
-                                <td colspan="5"></td>
-                            </tr>
-                            <tr class="fila-sin-bordes">
-                                <td colspan="5"></td>
-                            </tr>
-                            <tr class="fila-sin-bordes">
-                                <td colspan="5"></td>
-                            </tr>
-                            <tr class="fila-sin-bordes">
-                                <td colspan="5"></td>
-                            </tr>
-                            <tr class="fila-sin-bordes">
-                                <td colspan="3" class="text-left fila-informacion">
-                                    <p class="txt-medium font-bold">CONDICIONES</p>
-                                    {{-- @if (!empty($cotizacionesRedes->tipo_cotizacion) and $cotizacionesRedes->tipo_cotizacion == 'Renta')
-                                        <p class="txt-medium"><small> El precio de la Renta se calcula con base <br> al 1%
-                                                del precio del producto al día.</small></p>
-                                        <p class="txt-medium"><small> La renta mínima es de un plazo de 7 días. <br> Los
-                                                fines de semana también se consideran en el precio de renta.</small></p>
-                                    @else --}}
-                                    <div class="condiciones-cotizacion">
-                                        @if (!empty($cotizacionesRedes->configuracion))
-                                            <?php echo $cotizacionesRedes->configuracion; ?>
-                                        @else
-                                            <p> Pago en una sola exhibición</p>
-                                            <p> Saldo para su liberación y/o envío</p>
-                                            <p> Tiempo de entrega a convenir</p>
-                                            <p> Precios vigentes para el mes en curso</p>
-                                            <p> Costo de envío por módulo: $300.00*</p>
-                                            <p> * Verifica cobertura</p>
-                                            <p> * Aplican restricciones</p>
-                                        @endif
-                                    </div>
-                                    {{-- @endif --}}
-                                </td>
-                                <td class="contenedor-totales" colspan="2">
-                                    <table class="table">
-                                        @if ($cotizacionesRedes->descuento_aplicado != 0)
-                                            <tr>
-                                                <td class="txt-medium text-left con-bordes">DESCUENTO</td>
-                                                <td class="txt-medium text-center con-bordes"><?php echo "-$" . number_format($cotizacionesRedes->descuento_aplicado, 2, '.', ','); ?></td>
-                                            </tr>
-                                        @endif
-                                        @if ($cotizacionesRedes->envio != 0)
-                                            <tr>
-                                                <td class="txt-medium text-left con-bordes">ENVÍO</td>
-                                                <td class="txt-medium text-center con-bordes"><?php echo "$" . number_format($cotizacionesRedes->envio, 2, '.', ','); ?></td>
-                                            </tr>
-                                        @endif
-                                        <tr class="fila-sin-bordes">
-                                            <td class="txt-medium text-left con-bordes">SUBTOTAL</td>
-                                            <td class="txt-medium text-center con-bordes"><?php echo "$" . number_format($cotizacionesRedes->subtotal, 2, '.', ','); ?></td>
-                                        </tr>
-                                        <tr class="fila-sin-bordes">
-                                            <td class="txt-medium text-left con-bordes">IMPUESTOS</td>
-                                            <td class="txt-medium text-center con-bordes"><?php echo "$" . number_format($cotizacionesRedes->iva, 2, '.', ','); ?></td>
-                                        </tr>
-                                        <tr class="fila-sin-bordes">
-                                            <td class="txt-medium text-left con-bordes">TOTAL</td>
-                                            <td class="txt-medium text-center con-bordes"><?php echo "$" . number_format($cotizacionesRedes->total, 2, '.', ','); ?></td>
-                                        </tr>
-                                    </table>
-                                </td>
-                            </tr>
-                            @if (!empty($cotizacionesRedes->tipo_cotizacion) and $cotizacionesRedes->tipo_cotizacion == 'Renta')
-                                <tr class="fila-sin-bordes">
-                                    <td class="text-left" colspan="2">
-                                        <p class="txt-medium font-bold">REQUISITOS DE RENTA PERSONA FÍSICA</p>
-                                        <p class="txt-medium">
-                                            ORDEN DE COMPRA <br>
-                                            CÉDULA FISCAL/ RFC <br>
-                                            CREDENCIAL ELECTOR <br>
-                                            COMPROBANTE DOMICILIO (DEBE COINCIDIR CON EL INE) <br>
-                                            PAGO DE CONTADO <br>
-                                            FIRMA DE CONTRATO Y PAGARÉS <br>
-                                        </p>
-
-                                    </td>
-                                    <td class="text-left" colspan="2">
-                                        <p class="txt-medium font-bold">REQUISITOS DE RENTA PERSONA MORAL</p>
-                                        <p class="txt-medium">
-                                            ORDEN DE COMPRA <br>
-                                            CÉDULA FISCAL / RFC <br>
-                                            COPIA ACTA CONSTITUTIVA <br>
-                                            COMPROBANTE DOMICILIO FISCAL <br>
-                                            CREDENCIAL ELECTOR REPRESENTANTE LEGAL <br>
-                                            COMPROBANTE DOMICILIO DEL REPRESENTANTE LEGAL <br>
-                                            PAGO DE CONTADO <br>
-                                            FIRMA DE CONTRATO Y PAGARÉS <br>
-                                        </p>
-                                    </td>
-                                    <td></td>
-                                </tr>
-                            @endif
-
-
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-            <table class="row footer-content">
-                <tr>
-                    <td colspan="3" class="col-md-6 text-center footer-info" style="position: relative; width: 50%">
-                        <img style="padding-bottom: 50px;"
-                            src="{{ url('storage/qrs_cotizaciones/') }}/{{ $cotizacionesRedes->id_cotizacion }}.png"
-                            alt="">
-                    </td>
-                    <td class="col-md-6 text-center footer-info" style="width: 50%">
-                        <img width="150px" src="{{ url('cotizaciones/img/logo-bbva.png') }}" alt="">
-                        {{--
-			    		<p class="txt-medium separacion-5px">LUIS ÁNGEL CORAL LÓPEZ</p>
-						<p class="txt-medium separacion-5px">CUENTA: 2943604209</p>
-						<p class="txt-medium separacion-5px">CLABE: 012910029436042092</p>
-						--}}
-                        <p class="txt-medium separacion-5px">REDES ANTICAIDAS SA DE CV</p>
-                        <p class="txt-medium separacion-5px">CUENTA: 012 059 1289</p>
-                        <p class="txt-medium separacion-5px">CLABE: 012910001205912892</p>
-                    </td>
-                </tr>
-            </table>
-        </div>
-        <div class="page-break"></div>
-        @if (!empty($cotizacionesRedes->tipo_cotizacion) and $cotizacionesRedes->tipo_cotizacion == 'Renta')
-            @include('app_redes.modulos.cotizador.crea_pdf.detalle_renta')
-        @else
-            @foreach ($idsproducts_unicos as $ids_productos)
-                <?php
-                $objProductos = new Productos();
-                $infoProducto = $objProductos->select('*')->from('productos AS pro')->join('detalle_producto AS dp', 'dp.id_producto', '=', 'pro.id_producto')->where('pro.id_producto', $ids_productos)->first();
-                ?>
-
-                <div id="{{ $infoProducto->SKU }}" class="row cont-secciones-cotizaciones mt-20">
+    <table>
+        <tr>
+            <td class="w-60">
+                <div class="blue-title">COTIZACIÓN {{ $cotizacionesRedes->cod_cotizacion }}</div>
+                <div class="header-info">
                     <table>
                         <tr>
-                            <td style="width: 60%" class="col-md-6">
-                                <p class="tit-princ font-bold separacion-5px">FICHA TÉCNICA </p>
-                                <p class="tit-second font-bold separacion-10px">{{ $infoProducto->nombre_p }}</p>
+                            <td>
+                                <p><b>FECHA:</b> {{ $cotizacionesRedes->fecha_formato }}</p>
+                                <p><b>ATENCIÓN:</b> {{ !empty($infoCliente->nombrecl) ? $infoCliente->nombrecl : 'PUBLICO GENERAL' }}</p>
                             </td>
-                            <td style="width: 40%" class="col-md-6 text-center">
-                                <img width="200px" src="{{ url('cotizaciones/img/andamios.png') }}" alt="">
-                            </td>
-                        </tr>
-                    </table>
-                    <div class="row">
-                        <div class="txt-medium">
-                            <p class="font-bold">DESCRIPCIÓN</p>
-                            <?php
-                            echo $infoProducto->descripcion_producto;
-                            ?>
-                        </div>
-                    </div>
-                    @if ($infoProducto->num_plantilla == 1)
-                        <table class="row cont-plantilla">
-                            <tr>
-                                <td style="width: 50% z-index: 10;" class="separacion-8px txt-medium">
-                                    <p class="font-bold">CARACTERISTICAS</p>
-                                    <?php
-                                    echo $infoProducto->caracteristicas_producto;
-                                    ?>
-                                </td>
-                                <td style="width: 50% z-index: 10; text-align: center;" class="col-md-6">
-                                    <img width="300px"
-                                        src="{{ url('storage/productos') }}/{{ $infoProducto->id_producto }}/{{ $infoProducto->imagen }}"
-                                        alt="">
-                                </td>
-                            </tr>
-                        </table>
-                    @elseif($infoProducto->num_plantilla == 2)
-                        <div class="row cont-plantilla">
-                            <div style="z-index: 10;" class="separacion-8px  txt-medium">
-                                <p class="font-bold">CARACTERISTICAS</p>
-                                <?php
-                                echo $infoProducto->caracteristicas_producto;
-                                ?>
-                            </div>
-                        </div>
-                        <div class="row cont-plantilla">
-                            <div style="z-index: 10; text-align: center;" class="col-md-12">
-                                <img width="300px"
-                                    src="{{ url('storage/productos') }}/{{ $infoProducto->id_producto }}/{{ $infoProducto->imagen }}"
-                                    alt="">
-                            </div>
-                        </div>
-                    @endif
-                    <div class="row">
-                        <div style="z-index: 10;" class="txt-medium">
-                            <?php
-                            echo $infoProducto->extra_info_producto;
-                            ?>
-                        </div>
-                    </div>
-                    <table class="row footer-content-ficha">
-                        <tr>
-                            <td colspan="3" class="col-md-6 footer-info" style="width: 50%">
-
-                            </td>
-                            <td class="col-md-6 text-center footer-info" style="width: 50%">
-                                <img width="150px" src="{{ url('cotizaciones/img/logo-bbva.png') }}" alt="">
-                                <p class="txt-medium separacion-10px">REDES ANTICAIDAS SA DE CV</p>
-                                <p class="txt-medium separacion-10px">CUENTA: 012 059 1289</p>
-                                <p class="txt-medium separacion-10px">CLABE: 012910001205912892</p>
+                            <td>
+                                <p><b>PROYECTO:</b> {{ !empty($cotizacionesRedes->proyecto) ? $cotizacionesRedes->proyecto : 'N/A' }}</p>
+                                <p><b>CONSTRUCTORA:</b> {{ !empty($cotizacionesRedes->constructora) ? $cotizacionesRedes->constructora : 'N/A' }}</p>
                             </td>
                         </tr>
                     </table>
                 </div>
-            @endforeach
-        @endif
+            </td>
+            <td class="w-40 text-center">
+                @if($logo_path) 
+                    <img style="width: 150px;" src="{{ $logo_path }}"> 
+                @endif
+                <p style="font-weight: bold; color: #666; margin: 0; font-size: 8px;">50% más ligero, misma resistencia.</p>
+            </td>
+        </tr>
+    </table>
+
+    <div style="margin-top: 5px;">
+        @if($cinta_header) <img src="{{ $cinta_header }}" class="cinta-img"> @endif
     </div>
-@stop
+
+    <div style="margin: 10px 0; text-align: center;">
+        <div class="text-center">
+            @if (!empty($info_det_producto->banner))
+                <img src="{{ $banner_producto }}" alt="banner" class="cotizacion-banner">
+            @elseif($banner_path) 
+                <img src="{{ $banner_path }}" style="width: 100%; height: auto; object-fit: contain;"> 
+            @endif
+        </div>
+    </div>
+
+    <table class="table-coti">
+        <thead>
+            <tr>
+                <th width="10%">CANTIDAD</th>
+                <th width="45%">PRODUCTO</th>
+                <th width="15%">DESCRIPCIÓN</th>
+                <th width="15%">PRECIO UNITARIO</th>
+                <th width="15%">TOTAL</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!$DetalleCotizaciones->isEmpty())
+                @foreach ($DetalleCotizaciones as $item)
+                    <tr>
+                        <td>{{ $item->cantidad }}</td>
+                        <td class="text-left">
+                            <b>{{ $item->nombre_producto }}</b>
+                            @if ($item->tipo_cobro == 'm2')
+                                <br><small>Medidas: {{ $item->alto }} x {{ $item->largo }}</small>
+                            @endif
+                        </td>
+                        <td><span class="link-anexo">ANEXO {{ $item->SKU }}</span></td>
+                        <td>
+                            @if (!empty($cotizacionesRedes->tipo_cotizacion) and $cotizacionesRedes->tipo_cotizacion == 'Renta')
+                                <?php $costo = !empty($item->precio_comercial) ? $item->precio_comercial * 0.01 : $item->precio_unit; ?>
+                                ${{ number_format($costo, 2) }}
+                            @else
+                                ${{ number_format($item->precio_unit, 2) }}
+                            @endif
+                        </td>
+                        <td><b>${{ number_format($item->total_ind, 2) }}</b></td>
+                    </tr>
+                @endforeach
+            @else 
+                <tr><td colspan="5">No hay productos registrados.</td></tr>
+            @endif
+        </tbody>
+    </table>
+
+    <div class="bottom-section">
+        
+        @if($cinta_header) <img src="{{ $cinta_header }}" class="cinta-img" style="border-radius: 0 10px 0 0;"> @endif
+
+        <table style="width: 100%;">
+            <tr>
+                <td width="25%" style="vertical-align: middle;">
+                    @if($logo_bbva) <img src="{{ $logo_bbva }}" style="width: 80px; display: block; margin-bottom: 5px;"> @endif
+                    <div style="font-size: 9px; color: #333;">
+                        <b style="color: {{ $color_azul }}; text-transform: uppercase;">Luis Ángel Coral López</b><br>
+                        CUENTA: 2943604209<br>
+                        CLABE: 012910029436042092
+                    </div>
+                </td>
+                
+                <td width="20%" style="vertical-align: middle; text-align: center;">
+                    @if($logo_mp) <img src="{{ $logo_mp }}" style="width: 100px;"> @endif
+                </td>
+
+                <td width="15%" style="vertical-align: middle; text-align: center;">
+                    @if($qr_andamios) <img src="{{ $qr_andamios }}" style="width: 100px;"> @endif
+                </td>
+
+                <td width="40%" style="vertical-align: top; margin-top: -2px">
+                    <div class="tabla-total-container">
+                        <table class="tabla-total">
+                            @if ($cotizacionesRedes->descuento_aplicado > 0)
+                            <tr>
+                                <td class="text-left">DESCUENTO</td>
+                                <td class="text-right">- ${{ number_format($cotizacionesRedes->descuento_aplicado, 2) }}</td>
+                            </tr>
+                            @endif
+                            <tr>
+                                <td class="text-left">ENVÍO</td>
+                                <td class="text-right">${{ number_format($cotizacionesRedes->envio, 2) }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-left">SUBTOTAL</td>
+                                <td class="text-right">${{ number_format($cotizacionesRedes->subtotal, 2) }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-left">IVA</td>
+                                <td class="text-right">${{ number_format($cotizacionesRedes->iva, 2) }}</td>
+                            </tr>
+                            <tr class="total-row">
+                                <td class="text-left">TOTAL</td>
+                                <td class="text-right">${{ number_format($cotizacionesRedes->total, 2) }}</td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+            </tr>
+        </table>
+
+        <div style="margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px;">
+            <b style="color: {{ $color_azul }}; font-size: 11px;">CONDICIONES</b>
+            <div class="condiciones-text">
+                @if (!empty($cotizacionesRedes->configuracion))
+                    {!! $cotizacionesRedes->configuracion !!}
+                @else
+                    <table width="100%">
+                        <tr>
+                            <td width="50%">
+                                • Pago en una sola exhibición<br>
+                                • Aceptamos anticipos, saldos para la liberación y/o entrega
+                            </td>
+                            <td width="50%">
+                                • Precios vigentes para el mes en curso<br>
+                                • * Verifica cobertura<br>
+                                • * Aplican restricciones
+                            </td>
+                        </tr>
+                    </table>
+                @endif
+            </div>
+        </div>
+
+        <div style="margin-top: 10px;">
+            @if($cinta_footer) <img src="{{ $cinta_footer }}" style="width: 100%;"> @endif
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    @if (!empty($cotizacionesRedes->tipo_cotizacion) and $cotizacionesRedes->tipo_cotizacion == 'Renta')
+         <div style="position: relative; height: 100%;">
+            <table>
+                <tr>
+                    <td class="w-60">
+                        <div class="blue-title">CONTRATO DE ALQUILER</div>
+                        <div style="font-size: 14px; color: #666;">Andamios Ligeros</div>
+                    </td>
+                    <td class="w-40 text-center">
+                         @if($logo_path) <img style="width: 120px;" src="{{ $logo_path }}"> @endif
+                    </td>
+                </tr>
+            </table>
+            
+            <div style="margin-top:20px; font-size: 11px; text-align: justify;">
+                <p>El propietario de los andamios metálicos ofrece lo siguiente: (Ver Hoja 1). El valor total de la contrata de alquiler asciende a la suma acordada. En caso de pérdida o deterioro de los andamios, los contratistas se hacen responsables.</p>
+                <br>
+                <table width="100%">
+                    <tr>
+                        <td class="w-50">
+                            <b style="color: {{ $color_azul }};">REQUISITOS PERSONA FÍSICA</b>
+                            <ul>
+                                <li>Orden de Compra</li>
+                                <li>Constancia Fiscal / RFC</li>
+                                <li>INE Vigente</li>
+                                <li>Comprobante Domicilio</li>
+                            </ul>
+                        </td>
+                        <td class="w-50">
+                            <b style="color: {{ $color_azul }};">REQUISITOS PERSONA MORAL</b>
+                            <ul>
+                                <li>Orden de Compra</li>
+                                <li>Constancia Fiscal / RFC</li>
+                                <li>Acta Constitutiva</li>
+                                <li>INE Representante Legal</li>
+                            </ul>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="bottom-section" style="position: absolute; bottom: 0;">
+                <table>
+                    <tr>
+                        <td class="text-left" style="vertical-align: bottom;">
+                             @if($logo_bbva) <img src="{{ $logo_bbva }}" style="width: 70px;"> @endif
+                        </td>
+                        <td class="text-right" style="vertical-align: bottom;">
+                            @if($cinta_footer) <img src="{{ $cinta_footer }}" style="width: 100%;"> @endif
+                        </td>
+                    </tr>
+                </table>
+             </div>
+         </div>
+    @else
+        <?php 
+            $contador = 0;
+            $total = count($idsproducts_unicos);
+        ?>
+        @foreach ($idsproducts_unicos as $id_prod)
+            <?php
+            $contador++;
+            $producto = Productos::join('detalle_producto', 'detalle_producto.id_producto', '=', 'productos.id_producto')
+                        ->where('productos.id_producto', $id_prod)
+                        ->first();
+            
+            // === LÓGICA DE IMAGEN DE PRODUCTO CORREGIDA A URL ===
+            $ruta_img = url('storage/productos/' . $producto->id_producto . '/' . $producto->imagen);
+            ?>
+
+            <div style="position: relative;">
+                <table>
+                    <tr>
+                        <td class="w-60">
+                            <div class="blue-title">ANEXO ({{ $producto->SKU }})</div>
+                            <div style="font-size: 14px; color: #666;">{{ $producto->nombre_p }}</div>
+                        </td>
+                        <td class="w-40 text-center">
+                            @if($logo_path) <img style="width: 120px;" src="{{ $logo_path }}"> @endif
+                        </td>
+                    </tr>
+                </table>
+                @if($cinta_header) <img src="{{ $cinta_header }}" class="cinta-img" style="margin: 10px 0;"> @endif
+
+                <div style="margin-bottom: 15px;">
+                    <div class="section-header">DESCRIPCIÓN</div>
+                    <div class="text-justify" style="font-size: 11px;">
+                        {!! $producto->descripcion_producto !!}
+                    </div>
+                </div>
+
+                @if ($producto->num_plantilla == 1)
+                    <table>
+                        <tr>
+                            <td class="w-50">
+                                <div class="section-header">CARACTERÍSTICAS</div>
+                                <div style="font-size: 11px;">{!! $producto->caracteristicas_producto !!}</div>
+                            </td>
+                            <td class="w-50 text-center">
+                                @if($ruta_img) <img src="{{ $ruta_img }}" style="width: 100%;"> @endif
+                            </td>
+                        </tr>
+                    </table>
+                @else
+                    <div class="section-header">CARACTERÍSTICAS</div>
+                    <div style="font-size: 11px; margin-bottom: 10px;">{!! $producto->caracteristicas_producto !!}</div>
+                    <div class="text-center">
+                        @if($ruta_img) <img src="{{ $ruta_img }}" style="max-width: 100%; max-height: 300px; object-fit: contain;"> @endif
+                    </div>
+                @endif
+                
+                <div style="margin-top: 15px; font-size: 11px;">
+                    {!! $producto->extra_info_producto !!}
+                </div>
+
+                <div class="bottom-section">
+                    <table style="width: 100%;">
+                        <tr>
+                            <td width="15%" style="vertical-align: middle;">
+                                @if($logo_bbva) <img src="{{ $logo_bbva }}" style="width: 80px; display: block; margin-bottom: 5px;"> @endif
+                            </td>
+                            <td width="25%" style="vertical-align: middle;">
+                                <div style="font-size: 9px; color: #333;">
+                                    <b style="color: {{ $color_azul }}; text-transform: uppercase;">Luis Ángel Coral López</b><br>
+                                    CUENTA: 2943604209<br>
+                                    CLABE: 012910029436042092
+                                </div>
+                            </td>
+
+                            <td width="60%" style="vertical-align: middle;">
+                                @if($logo_mp) <img src="{{ $logo_mp }}" style="width: 100px;"> @endif
+                            </td>
+                        </tr>
+                    </table>
+
+                    <div style="margin-top: 10px;">
+                        @if($cinta_footer) <img src="{{ $cinta_footer }}" style="width: 100%;"> @endif
+                    </div>
+                </div>
+            </div>
+            
+            @if ($contador < $total)
+                <div class="page-break"></div>
+            @endif
+
+        @endforeach
+    @endif
+
+</body>
+</html>

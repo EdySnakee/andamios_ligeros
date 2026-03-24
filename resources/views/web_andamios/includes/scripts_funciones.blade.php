@@ -431,8 +431,15 @@
 
     /*INICIA FUNCIONES*/
     $(document).ready(function() {
+        var ticking = false;
         $(window).scroll(function() {
-            EasyPeasyParallax();
+            if (!ticking) {
+                window.requestAnimationFrame(function() {
+                    EasyPeasyParallax();
+                    ticking = false;
+                });
+                ticking = true;
+            }
         });
     });
 

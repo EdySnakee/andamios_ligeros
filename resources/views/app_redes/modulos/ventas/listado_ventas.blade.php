@@ -24,6 +24,8 @@
                 getTablaVentas($(this).attr('href').split('page=')[1]);
                 e.preventDefault();
             });
+            // Carga inicial para mostrar el total desde el principio
+            getTablaVentas(1);
         });
 
         $(document).on("change", "#change-page-size", function() {
@@ -64,6 +66,10 @@
         $(document).on("click", "#confirm_elimina_cliente", openConfirmElimina);
         $(document).on("click", "#open_finaliza_venta", OpenFinalizaVenta);
         $(document).on("click", "#open_add_envio", OpenAddEnvio);
+        $(document).on("click", "#open_add_envio_paqueteria", OpenAddEnvioPaqueteria);
+        $(document).on("click", "#open_add_paqueteria", OpenAddPaqueteria);
+        $(document).on("click", "#open_add_origen", OpenAddOrigen);
+        $(document).on("click", "#open_add_destino", OpenAddDestino);
 
         $(document).on("click", "#filtrar-total", function() {
             // Obtener el valor actual de los atributos
@@ -136,12 +142,30 @@
                 datatype: 'html',
                 success: function(result) {
                     $("#tabla_cotizaciones").html(result);
+                    // Actualizar el contador de ventas en el header
+                    var total = $("#hidden-ventas-total").text().trim();
+                    if (total !== '') {
+                        $("#ventas-total-count").text('(' + total + ' registros)');
+                    }
                 },
                 error: function(error) {
                     console.log(error);
                 }
             });
         }
+
+        // Exportar a Excel: construye URL con filtros actuales
+        $(document).on('click', '#btn-exportar-ventas', function() {
+            var params = new URLSearchParams({
+                filtro_status_ventas:          $('#estatus_venta').val() || '',
+                filtrar_busqueda:              $('#filtrar_busqueda').val() || '',
+                filtrar_busqueda_venta:        $('#filtrar_busqueda_venta').val() || '',
+                filtrar_busqueda_fecha_inicio: $('#filtrar_busqueda_fecha_inicio').val() || '',
+                filtrar_busqueda_fecha_final:  $('#filtrar_busqueda_fecha_final').val() || '',
+                filtrar_giro_empresa:          $('#giro_empresa').val() || '',
+            });
+            window.location.href = '{{ route('path_exportar_ventas') }}?' + params.toString();
+        });
 
         function OpenFinalizaVenta(e) {
             e.preventDefault();
@@ -422,7 +446,6 @@
                         return;
                     }
 
-                    // Preparar el data_json con el costo de envío
                     var data_json = {
                         "accion": "addEnvio",
                         "datos": {
@@ -441,12 +464,249 @@
                             swal("¡Éxito!", "El costo de envío ha sido registrado correctamente.",
                                     "success")
                                 .then(() => {
-                                    location.reload(); 
+                                    getTablaVentas();
                                 });
                         },
                         error: function(error) {
                             console.log(error);
                             swal("Error", "Hubo un problema al registrar el costo de envío.", "error");
+                        }
+                    });
+                }
+            });
+        }
+
+        // Agregar / Editar Envío Paquetería
+        function OpenAddEnvioPaqueteria(e) {
+            var id_vent = $(this).attr("data-id-vent");
+            swal({
+                title: "Costo de Envío Paquetería",
+                text: "Ingresa el costo de envío vía paquetería:",
+                content: {
+                    element: "input",
+                    attributes: {
+                        placeholder: "$$$",
+                        type: "number",
+                        min: "0",
+                        className: "form-control",
+                        id: "costoEnvioPaqInput"
+                    },
+                },
+                icon: "info",
+                buttons: ["Cancelar", "Guardar"],
+            }).then((value) => {
+                if (value) {
+                    var costo = document.getElementById("costoEnvioPaqInput").value;
+                    if (costo === "") {
+                        swal("Error", "Debes ingresar un monto válido.", "error");
+                        return;
+                    }
+                    var data_json = {
+                        "accion": "addEnvioPaqueteria",
+                        "datos": {
+                            "id_vta": id_vent,
+                            "envio_paqueteria": parseFloat(costo)
+                        }
+                    };
+                    ajaxSetup();
+                    $.ajax({
+                        data: data_json,
+                        url: '{{ route('path_ajax_ventas') }}',
+                        type: 'post',
+                        datatype: 'json',
+                        success: function(response) {
+                            swal("¡Éxito!", "El costo de envío paquetería ha sido guardado.", "success")
+                                .then(() => { getTablaVentas(); });
+                        },
+                        error: function(error) {
+                            console.log(error);
+                            swal("Error", "Hubo un problema al guardar el dato.", "error");
+                        }
+                    });
+                }
+            });
+        }
+
+        // Agregar / Editar Paquetería (selector con opción "Otros" manual)
+        function OpenAddPaqueteria(e) {
+            var id_vent = $(this).attr("data-id-vent");
+            var current = $(this).attr("data-paqueteria") || "";
+
+            // Construir el contenido HTML del modal
+            var wrapper = document.createElement("div");
+            wrapper.style.textAlign = "left";
+
+            var selectLabel = document.createElement("label");
+            selectLabel.textContent = "Selecciona la paquetería:";
+            selectLabel.style.display = "block";
+            selectLabel.style.marginBottom = "5px";
+
+            var select = document.createElement("select");
+            select.id = "paqueteriaSelect";
+            select.className = "form-control";
+            select.style.marginBottom = "8px";
+
+            var opciones = ["Paquetexpress", "Pitic", "Otros"];
+            opciones.forEach(function(op) {
+                var opt = document.createElement("option");
+                opt.value = op;
+                opt.textContent = op;
+                if (current === op) opt.selected = true;
+                select.appendChild(opt);
+            });
+            // Si el valor actual no está en las opciones predefinidas, selecciona "Otros"
+            if (current && !opciones.includes(current)) {
+                select.value = "Otros";
+            }
+
+            var inputOtros = document.createElement("input");
+            inputOtros.type = "text";
+            inputOtros.id = "paqueteriaOtrosInput";
+            inputOtros.className = "form-control";
+            inputOtros.placeholder = "Nombre de la paquetería";
+            inputOtros.style.display = (select.value === "Otros") ? "block" : "none";
+            if (current && !opciones.includes(current)) {
+                inputOtros.value = current;
+            }
+
+            select.addEventListener("change", function() {
+                inputOtros.style.display = (this.value === "Otros") ? "block" : "none";
+            });
+
+            wrapper.appendChild(selectLabel);
+            wrapper.appendChild(select);
+            wrapper.appendChild(inputOtros);
+
+            swal({
+                title: "Paquetería",
+                content: wrapper,
+                icon: "info",
+                buttons: ["Cancelar", "Guardar"],
+            }).then((value) => {
+                if (value) {
+                    var selectEl = document.getElementById("paqueteriaSelect");
+                    var inputEl = document.getElementById("paqueteriaOtrosInput");
+                    var paqueteria = selectEl.value === "Otros" ? inputEl.value.trim() : selectEl.value;
+                    if (!paqueteria) {
+                        swal("Error", "Debes indicar la paquetería.", "error");
+                        return;
+                    }
+                    var data_json = {
+                        "accion": "addPaqueteria",
+                        "datos": {
+                            "id_vta": id_vent,
+                            "paqueteria": paqueteria
+                        }
+                    };
+                    ajaxSetup();
+                    $.ajax({
+                        data: data_json,
+                        url: '{{ route('path_ajax_ventas') }}',
+                        type: 'post',
+                        datatype: 'json',
+                        success: function(response) {
+                            swal("¡Éxito!", "La paquetería ha sido guardada.", "success")
+                                .then(() => { getTablaVentas(); });
+                        },
+                        error: function(error) {
+                            console.log(error);
+                            swal("Error", "Hubo un problema al guardar el dato.", "error");
+                        }
+                    });
+                }
+            });
+        }
+
+        // Agregar / Editar Origen
+        function OpenAddOrigen(e) {
+            var id_vent = $(this).attr("data-id-vent");
+            var current = $(this).attr("data-valor") || "";
+            swal({
+                title: "Origen de la venta",
+                text: "Ingresa la entidad de origen:",
+                content: {
+                    element: "input",
+                    attributes: {
+                        placeholder: "Origen",
+                        type: "text",
+                        className: "form-control",
+                        id: "origenInput",
+                        value: current
+                    },
+                },
+                icon: "info",
+                buttons: ["Cancelar", "Guardar"],
+            }).then((value) => {
+                if (value) {
+                    var origen = document.getElementById("origenInput").value.trim();
+                    var data_json = {
+                        "accion": "addOrigen",
+                        "datos": {
+                            "id_vta": id_vent,
+                            "origen": origen
+                        }
+                    };
+                    ajaxSetup();
+                    $.ajax({
+                        data: data_json,
+                        url: '{{ route('path_ajax_ventas') }}',
+                        type: 'post',
+                        datatype: 'json',
+                        success: function(response) {
+                            swal("¡Éxito!", "El origen ha sido guardado.", "success")
+                                .then(() => { getTablaVentas(); });
+                        },
+                        error: function(error) {
+                            console.log(error);
+                            swal("Error", "Hubo un problema al guardar el dato.", "error");
+                        }
+                    });
+                }
+            });
+        }
+
+        // Agregar / Editar Destino
+        function OpenAddDestino(e) {
+            var id_vent = $(this).attr("data-id-vent");
+            var current = $(this).attr("data-valor") || "";
+            swal({
+                title: "Destino de la venta",
+                text: "Ingresa la entidad de destino:",
+                content: {
+                    element: "input",
+                    attributes: {
+                        placeholder: "Destino",
+                        type: "text",
+                        className: "form-control",
+                        id: "destinoInput",
+                        value: current
+                    },
+                },
+                icon: "info",
+                buttons: ["Cancelar", "Guardar"],
+            }).then((value) => {
+                if (value) {
+                    var destino = document.getElementById("destinoInput").value.trim();
+                    var data_json = {
+                        "accion": "addDestino",
+                        "datos": {
+                            "id_vta": id_vent,
+                            "destino": destino
+                        }
+                    };
+                    ajaxSetup();
+                    $.ajax({
+                        data: data_json,
+                        url: '{{ route('path_ajax_ventas') }}',
+                        type: 'post',
+                        datatype: 'json',
+                        success: function(response) {
+                            swal("¡Éxito!", "El destino ha sido guardado.", "success")
+                                .then(() => { getTablaVentas(); });
+                        },
+                        error: function(error) {
+                            console.log(error);
+                            swal("Error", "Hubo un problema al guardar el dato.", "error");
                         }
                     });
                 }

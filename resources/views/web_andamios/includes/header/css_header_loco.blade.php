@@ -566,7 +566,8 @@
             transition: 300ms;
         }
 
-        .supermenu-categoria a:hover {
+        .supermenu-categoria a:hover,
+        .supermenu-categoria a h3:hover {
             color: #0648d6;
             transform: translateX(17px) scale(1.1);
             font-weight: 600;

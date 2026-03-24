@@ -12,6 +12,14 @@ class OrdenTaller extends Model
     protected $fillable = [
         'id_cotizacion',
         'estatus',
-        'comentarios'
+        'comentarios',
+        'numero_guia',
+        'enlace_guia',
+        'impreso'
     ];
+
+    public function notas()
+    {
+        return $this->hasMany(\App\OrdenTallerNota::class, 'id_orden_taller')->orderBy('created_at', 'DESC');
+    }
 }

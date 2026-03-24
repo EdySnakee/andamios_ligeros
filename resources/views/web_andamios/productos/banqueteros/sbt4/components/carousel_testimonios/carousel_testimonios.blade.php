@@ -92,7 +92,7 @@
 
                         <div class="col-12 col-md-6 col-lg-3 mb-3 d-none d-lg-block">
                             <div class="testimonial-card text-center animable">
-                                <img src="/web/img/andamios/SBT-6/Andamio-Ligero-SBT6.png" class="testimonial-img"
+                                <img src="/web/img/andamios/SBT-6/Andamio-Ligero-SBT6.webp" class="testimonial-img"
                                     alt="Cliente 8">
                                 <div class="stars">⭐⭐⭐⭐⭐</div>
                                 <p>“Son de esos productos que se recomiendan solos. Los clientes vuelven por más módulos y accesorios”</p>

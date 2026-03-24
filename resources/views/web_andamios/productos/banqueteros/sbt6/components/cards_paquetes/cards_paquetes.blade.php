@@ -7,7 +7,7 @@
                 <div class="producto-card reveal">
                     <h5 class="plan-title">SBT-6 y plataforma</h5>
                     <div class="img-wrap">
-                        <img src="/web/img/andamios/SBT-6/Andamio-Ligero-SBT6-Con-Plataforma.png" alt="Andamio SBT-6">
+                        <img src="/web/img/andamios/SBT-6/Andamio-Ligero-SBT6-Con-Plataforma.webp" alt="Andamio SBT-6">
                     </div>
                     <p class="plan-price">$4400 <span class="plan-unit">MXN</span></p>
                     <a target="new" href="{{ url('/promociones/promocion-plataforma-gratis-en-la-compra-de-tu-andamio') }}"
@@ -29,7 +29,7 @@
                     <div class="badge-top">Más vendido</div>
                     <h5 class="plan-title">Andamio SBT-6</h5>
                     <div class="img-wrap">
-                        <img src="/web/img/andamios/SBT-6/Andamio-Ligero-SBT6.png" alt="Andamio SBT-6">
+                        <img src="/web/img/andamios/SBT-6/Andamio-Ligero-SBT6.webp" alt="Andamio SBT-6">
                     </div>
                     <p class="plan-price plan-price-destacado">$3100 <span class="plan-unit">MXN</span></p>
                     <a target="_blank"
@@ -49,7 +49,7 @@
                 <div class="producto-card reveal">
                     <h5 class="plan-title">SBT-6 completo</h5>
                     <div class="img-wrap">
-                        <img src="/web/img/andamios/SBT-6/Andamio-SBT6-Plataforma-Ruedas.png" alt="Andamio SBT-6">
+                        <img src="/web/img/andamios/SBT-6/Andamio-SBT6-Plataforma-Ruedas.webp" alt="Andamio SBT-6">
                     </div>
                     <p class="plan-price">$6500 <span class="plan-unit">MXN</span></p>
                     <a target="_blank"
@@ -70,7 +70,7 @@
                 <div class="producto-card reveal">
                     <h5 class="plan-title">SBT-6 con Barandal y Plataforma</h5>
                     <div class="img-wrap">
-                        <img src="/web/img/andamios/SBT-6/Andamio-Plegable-SBT6-Con-Barandal-Y-Plataforma.png"
+                        <img src="/web/img/andamios/SBT-6/Andamio-Plegable-SBT6-Con-Barandal-Y-Plataforma.webp"
                             alt="Andamio SBT-6">
                     </div>
                     <p class="plan-price">$6400 <span class="plan-unit">MXN</span></p>
@@ -94,7 +94,7 @@
                 <div class="producto-card reveal">
                     <h5 class="plan-title">SBT-6 con Escalera y Plataforma</h5>
                     <div class="img-wrap">
-                        <img src="/web/img/andamios/SBT-6/Andamio-SBT6-Escalera-Plataforma.png" alt="Andamio SBT-6">
+                        <img src="/web/img/andamios/SBT-6/Andamio-SBT6-Escalera-Plataforma.webp" alt="Andamio SBT-6">
                     </div>
                     <p class="plan-price">$8500 <span class="plan-unit">MXN</span></p>
                     <a target="_blank"
@@ -117,7 +117,7 @@
                 <div class="producto-card reveal">
                     <h5 class="plan-title">SBT-6 completo</h5>
                     <div class="img-wrap">
-                        <img src="/web/img/andamios/SBT-6/Andamio-Ligero-SBT6-Completo.png" alt="Andamio SBT-6">
+                        <img src="/web/img/andamios/SBT-6/Andamio-Ligero-SBT6-Completo.webp" alt="Andamio SBT-6">
                     </div>
                     <p class="plan-price">$14900 <span class="plan-unit">MXN</span></p>
                     <a target="_blank" href=" https://andamiosligeros.com/tienda/paquete-multiusos-para-andamio-ligero-plegable-sbt-6-con-accesorios"

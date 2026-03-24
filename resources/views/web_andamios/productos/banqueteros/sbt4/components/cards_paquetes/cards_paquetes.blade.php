@@ -7,7 +7,7 @@
                 <div class="producto-card reveal">
                     <h5 class="plan-title">SBT-6 y plataforma</h5>
                     <div class="img-wrap">
-                        <img src="/web/img/andamios/SBT-6/Andamio-Ligero-SBT6-Con-Plataforma.png" alt="Andamio SBT-6">
+                        <img src="/web/img/andamios/SBT-6/Andamio-Ligero-SBT6-Con-Plataforma.webp" alt="Andamio SBT-6">
                     </div>
                     <p class="plan-price">$4400 <span class="plan-unit">MXN</span></p>
                     <a target="new" href="{{ url('/promociones/promocion-plataforma-gratis-en-la-compra-de-tu-andamio') }}"

@@ -883,6 +883,19 @@ session_destroy();
                 success: function(result) {
                     $("#info_detalle_producto").html(result);
                     $("#add_concepto").removeAttr("disabled");
+
+                    verificarProductoTarima();
+
+                    if (window.cantidadCoronasPendiente && id_producto == 111) {
+                        $("#cantidad").val(window.cantidadCoronasPendiente);
+                        
+                        // Efecto visual para indicar que se rellenó
+                        $("#cantidad").css("background-color", "#ffeeba"); // Amarillo suave
+                        setTimeout(function(){ $("#cantidad").css("background-color", ""); }, 1000);
+                        
+                        // Limpiamos la variable para que no afecte futuros cambios
+                        window.cantidadCoronasPendiente = null;
+                    }
                 },
                 error: function(error) {
                     console.log(error);
@@ -1038,6 +1051,199 @@ session_destroy();
 
             quillCondicionesPlano.enable(false)
         }
-    </script>
+
+    // --- LÓGICA CALCULADORA DE TARIMAS Y CORONAS (Versión Final) ---
+
+    // 1. Detectar cambio de producto
+    $(document).on("change", "#tipo_producto", function() {
+        // Recuerda llamar a esto también en el success del ajax de 'muestraProductos'
+        verificarProductoTarima();
+    });
+
+    function verificarProductoTarima() {
+        var idProducto = $("#tipo_producto").val();
+        
+        // Validamos ID 101 (Tarima)
+        if (idProducto == 101) {
+            if ($("#link_abrir_calc").length === 0) {
+                $("#info_detalle_producto").append('<br><div class="col-md-12"><a href="#" id="link_abrir_calc" style="margin-left: 2px; font-size: 0.9em; font-weight: bold; color: #28a745;"><i class="fas fa-calculator"></i> Calcular cantidad necesaria</a></div>');
+            }
+        } else {
+            $("#link_abrir_calc").remove();
+            $("#container_calculadora_tarimas").slideUp();
+            $(".calc-input").val('');
+            $("#res_tarimas_final, #res_coronas_final").text('0');
+        }
+    }
+
+    // 2. Abrir/Cerrar Calculadora
+    $(document).on("click", "#link_abrir_calc", function(e) { e.preventDefault(); $("#container_calculadora_tarimas").slideDown(); });
+    $(document).on("click", "#btn_cerrar_calc", function() { $("#container_calculadora_tarimas").slideUp(); });
+
+    // 3. Eventos de cálculo
+    $(document).on("change", "#calc_forma", function() {
+        var forma = $(this).val();
+        $(".grupo-input").hide();
+        $(".shape-" + forma).show();
+        
+        // Si es manual, deshabilitar botón de coronas (no se puede calcular)
+        if(forma === 'manual') {
+            $("#btn_usar_coronas").prop('disabled', true);
+            $("#res_coronas_final").text('N/A');
+        } else {
+            $("#btn_usar_coronas").prop('disabled', false);
+        }
+        calcularMateriales();
+    });
+
+    $(document).on("keyup change", ".calc-input", function() {
+        calcularMateriales();
+    });
+
+    // 4. FUNCIÓN MATEMÁTICA
+    // --- FUNCIÓN DE CÁLCULO: REJILLA ESTRICTA ---
+// Todo se calcula por filas y columnas. Se descartan sobrantes menores a 0.4 tarimas.
+
+function calcularMateriales() {
+    var forma = $("#calc_forma").val();
+    var cantidadTarimas = 0;
+    var cantidadCoronas = 0;
+    var areaTotal = 0;
+
+    // Función para obtener valor numérico
+    var getVal = function(id) { return parseFloat($("#" + id).val()) || 0; };
+    
+    // --- REGLA DE ORO DEL .4 ---
+    // Aplica a filas y columnas individualmente.
+    var redondearDimension = function(metros) {
+        if (metros <= 0) return 0;
+        var tarimas = metros / 1.22;
+        var entero = Math.floor(tarimas);
+        var decimal = tarimas - entero;
+        
+        // Si el pedazo sobrante es 40% o más de una tarima, agrega una más.
+        // Si es menos, se queda con las que caben completas.
+        return (decimal >= 0.4) ? entero + 1 : entero;
+    };
+
+    // --- CÁLCULO POR SECCIÓN ---
+    var calcularSeccion = function(largo, ancho) {
+        var cols = redondearDimension(largo); // Filas reales
+        var rows = redondearDimension(ancho); // Columnas reales
+        
+        var t = cols * rows;               // Tarimas (8 * 13 = 104)
+        var c = (cols + 1) * (rows + 1);   // Coronas (9 * 14 = 126)
+        
+        return {
+            tarimas: t,
+            coronas: c,
+            area: largo * ancho
+        };
+    };
+
+    if (forma === 'rectangulo') {
+        var res = calcularSeccion(getVal('calc_largo_1'), getVal('calc_ancho_1'));
+        
+        cantidadTarimas = res.tarimas;
+        cantidadCoronas = res.coronas;
+        areaTotal = res.area;
+    } 
+    else if (forma === 'compuesta') {
+        // Sumamos dos secciones independientes
+        var res1 = calcularSeccion(getVal('calc_largo_a'), getVal('calc_ancho_a'));
+        var res2 = calcularSeccion(getVal('calc_largo_b'), getVal('calc_ancho_b'));
+        
+        cantidadTarimas = res1.tarimas + res2.tarimas;
+        cantidadCoronas = res1.coronas + res2.coronas; 
+        areaTotal = res1.area + res2.area;
+    }
+    else if (forma === 'manual') {
+        // En manual no tenemos dimensiones, así que usamos la lógica de área pura
+        // como aproximación, aplicando la misma regla de redondeo al total.
+        var areaManual = getVal('calc_area_manual');
+        areaTotal = areaManual;
+        
+        var bruto = areaManual / 1.4884;
+        var entero = Math.floor(bruto);
+        var decimal = bruto - entero;
+        
+        cantidadTarimas = (decimal >= 0.4) ? entero + 1 : entero;
+        if(cantidadTarimas === 0 && areaTotal > 0) cantidadTarimas = 1;
+        
+        cantidadCoronas = 0; // No disponible
+    }
+
+    // --- MOSTRAR RESULTADOS ---
+    $("#res_area_total").text(areaTotal.toFixed(2));
+    $("#res_tarimas_final").text(cantidadTarimas);
+    
+    // Guardar datos en botones
+    $("#btn_usar_cantidad").data("cantidad", cantidadTarimas);
+
+    if(forma !== 'manual'){
+        $("#res_coronas_final").text(cantidadCoronas);
+        $("#btn_usar_coronas").data("cantidad", cantidadCoronas);
+    } else {
+        $("#res_coronas_final").text("N/A");
+        $("#btn_usar_coronas").data("cantidad", 0);
+    }
+}
+        // 5. Botón USAR TARIMAS (Rellena el campo)
+        $(document).on("click", "#btn_usar_cantidad", function() {
+            var cant = $(this).data("cantidad");
+            if (cant > 0) {
+                $("#cantidad").val(cant).trigger("change");
+                $("#cantidad").css("background-color", "#d4edda");
+                setTimeout(function(){ $("#cantidad").css("background-color", ""); }, 1000);
+            }
+        });
+
+        // 6. Botón AGREGAR CORONAS (Añade producto a la lista)
+        $(document).on("click", "#btn_usar_coronas", function() {
+            var cantCoronas = $(this).data("cantidad");
+            // Obtenemos la cantidad de tarimas calculada leyendo el dato del otro botón
+            var cantTarimas = $("#btn_usar_cantidad").data("cantidad"); 
+
+            if (cantCoronas > 0) {
+                swal({
+                    title: "¿Deseas continuar?",
+                    text: "Esta acción guardará las " + cantTarimas + " tarimas calculadas para evitar conflictos.",
+                    icon: "warning",
+                    buttons: ["Cancelar", "Sí, continuar"],
+                    dangerMode: false,
+                })
+                .then((willContinue) => {
+                    if (willContinue) {
+                        // PASO 1: Asignar cantidad de Tarimas al input actual
+                        $("#cantidad").val(cantTarimas);
+
+                        // PASO 2: Guardar las Tarimas en la cotización
+                        // Invocamos manualmente la función agregarConcepto. 
+                        // Como esta función lee los valores actuales del DOM (que ahorita son ID 101 y Cantidad Tarimas),
+                        // funcionará correctamente antes de que hagamos el cambio de producto.
+                        var e = { preventDefault: function(){} }; // Simular evento
+                        agregarConcepto(e);
+
+                        // PASO 3: Preparar el cambio a Coronas
+                        // Guardamos la cantidad en una variable global temporal
+                        window.cantidadCoronasPendiente = cantCoronas;
+
+                        // PASO 4: Cambiar el selector de producto al ID 111 (Coronas)
+                        // Usamos un pequeño timeout para dar tiempo a que el AJAX de agregarConcepto inicie
+                        setTimeout(function() {
+                            // Cambiamos el valor del Select2 y disparamos el evento 'change'
+                            // Esto ejecutará la llamada AJAX que carga los detalles del producto 111
+                            // y gracias al cambio que hicimos en el paso 1, se rellenará la cantidad sola.
+                            $('#tipo_producto').val(111).trigger('change');
+                            
+                            // La calculadora se ocultará sola por la función verificarProductoTarima
+                        }, 500); 
+                    }
+                });
+            } else {
+                swal("Atención", "Cantidad de coronas es 0", "warning");
+            }
+        });
+</script>
 
 @stop

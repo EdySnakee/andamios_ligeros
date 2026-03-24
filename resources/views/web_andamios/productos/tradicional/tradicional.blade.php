@@ -17,6 +17,7 @@
     <meta property="og:site_name" content="Andamios Ligeros Tradicionales | Andamios ligeros | Andamios Galvanizados" />
     <meta property="og:description" content="En Andamios Ligeros, nos enfocamos para que nuestros andamios sean cada vez más, ligeros, seguros y resistentes" />
 
+    <link rel="stylesheet" href="{{url('web/css/prod-page.css')}}">
     <link rel="canonical" href="{{route('web_tradicionales')}}">
     <meta property="og:url" content="{{route('web_tradicionales')}}" />
 @stop

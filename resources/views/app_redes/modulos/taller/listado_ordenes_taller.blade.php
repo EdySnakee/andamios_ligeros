@@ -58,7 +58,17 @@
     #tabla-ordenes-taller tbody tr:hover {
         background: #f0f4ff;
     }
+
+    /* Estilos daterangepicker */
+    .daterangepicker .ranges li.active {
+        background-color: #0948AF;
+    }
+    .daterangepicker td.active, .daterangepicker td.active:hover {
+        background-color: #0948AF;
+    }
 </style>
+{{-- DateRangePicker CSS --}}
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
 @stop
 
 @section('content')
@@ -71,29 +81,29 @@
     </div>
 
     {{-- FILTROS DE FECHA --}}
-    <form method="GET" action="{{ url('sb-admin/ordenes-taller') }}" class="filter-bar">
+    <form method="GET" action="{{ url('sb-admin/ordenes-taller') }}" class="filter-bar" id="form-filtros">
         <div class="row align-items-end">
-            <div class="col-md-3 col-sm-6 mb-2 mb-md-0">
-                <label>Fecha inicio</label>
-                <input type="date" name="fecha_inicio" class="form-control form-control-sm" value="{{ $fecha_inicio }}">
-            </div>
-            <div class="col-md-3 col-sm-6 mb-2 mb-md-0">
-                <label>Fecha fin</label>
-                <input type="date" name="fecha_fin" class="form-control form-control-sm" value="{{ $fecha_fin }}">
+            <div class="col-md-5 col-sm-6 mb-2 mb-md-0">
+                <label>Periodo de fecha</label>
+                <div id="reportrange" class="form-control form-control-sm border-0 d-flex align-items-center justify-content-between" style="cursor: pointer; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">
+                    <span></span> <i class="fa fa-calendar ml-2 text-muted"></i>
+                </div>
+                <input type="hidden" name="fecha_inicio" id="fecha_inicio" value="{{ $fecha_inicio }}">
+                <input type="hidden" name="fecha_fin" id="fecha_fin" value="{{ $fecha_fin }}">
                 <input type="hidden" name="orden" id="input_orden" value="{{ $orden ?? 'DESC' }}">
             </div>
             <div class="col-md-3 mb-2 mb-md-0">
                 <label>&nbsp;</label>
                 <div>
                     <button type="submit" class="btn btn-success btn-sm">
-                        <i class="fas fa-filter mr-1"></i> Filtrar
+                        <i class="fas fa-filter mr-1"></i> Actualizar
                     </button>
                     <a href="{{ url('sb-admin/ordenes-taller') }}" class="btn btn-outline-secondary btn-sm ml-1">
                         <i class="fas fa-undo mr-1"></i> Reset
                     </a>
                 </div>
             </div>
-            <div class="col-md-3">
+            <div class="col-md-4">
                 <label>Buscar</label>
                 <input type="text" id="buscar_orden" class="form-control form-control-sm"
                     placeholder="Cliente o código de venta...">
@@ -175,9 +185,15 @@
                             </td>
                             <td>
                                 @if(!empty($orden->numero_guia))
-                                    <a href="{{ $orden->enlace_guia ?? '#' }}" target="_blank" title="Seguir envío">
-                                        <i class="fas fa-truck mr-1"></i> {{ $orden->numero_guia }}
-                                    </a>
+                                    @if(!empty($orden->enlace_guia))
+                                        <a href="{{ $orden->enlace_guia }}" target="_blank" title="Seguir envío">
+                                            <i class="fas fa-truck mr-1 text-primary"></i> {{ $orden->numero_guia }}
+                                        </a>
+                                    @else
+                                        <span title="Sin enlace de rastreo">
+                                            <i class="fas fa-truck mr-1 text-muted"></i> {{ $orden->numero_guia }}
+                                        </span>
+                                    @endif
                                 @else
                                     <span class="text-muted small">Sin guía</span>
                                 @endif
@@ -210,6 +226,8 @@
 @stop
 
 @section('js')
+<script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
 <script>
     document.getElementById('buscar_orden').addEventListener('keyup', function () {
         var filtro = this.value.toLowerCase().trim();
@@ -234,10 +252,45 @@
             "info": false,
             "searching": false
         });
+
+        // Configuración de DateRangePicker
+        var start = moment('{{ $fecha_inicio }}');
+        var end = moment('{{ $fecha_fin }}');
+
+        function cb(start, end) {
+            $('#reportrange span').html(start.format('D [de] MMMM YYYY') + ' - ' + end.format('D [de] MMMM YYYY'));
+            $('#fecha_inicio').val(start.format('YYYY-MM-DD'));
+            $('#fecha_fin').val(end.format('YYYY-MM-DD'));
+        }
+
+        $('#reportrange').daterangepicker({
+            startDate: start,
+            endDate: end,
+            ranges: {
+               'Hoy': [moment(), moment()],
+               'Últimos 7 días': [moment().subtract(6, 'days'), moment()],
+               'Últimos 15 días': [moment().subtract(14, 'days'), moment()],
+               'Últimos 30 días': [moment().subtract(29, 'days'), moment()]
+            },
+            locale: {
+                format: 'YYYY-MM-DD',
+                separator: ' - ',
+                applyLabel: 'Actualizar',
+                cancelLabel: 'Cancelar',
+                fromLabel: 'Desde',
+                toLabel: 'Hasta',
+                customRangeLabel: 'Personalizado',
+                daysOfWeek: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa'],
+                monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+                firstDay: 1
+            }
+        }, cb);
+
+        cb(start, end);
     });
 
     function toggleOrden() {
-        var form = document.querySelector('.filter-bar');
+        var form = document.getElementById('form-filtros');
         var inputOrden = document.getElementById('input_orden');
         
         if(inputOrden.value === 'DESC') {

@@ -15,6 +15,7 @@
 	<meta property="og:url" content="{{url('/accesorios-para-andamios')}}" />
     @include('web_andamios.includes.css_extra_loco')
 	<link rel="stylesheet" href="{{url('loco/css/bootstrap.css')}}">
+    <link rel="stylesheet" href="{{url('web/css/prod-page.css')}}">
 	
 
 @stop

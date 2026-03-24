@@ -3,8 +3,6 @@
 @endphp
 @include('web_andamios.includes.header.css_header_loco')
 @include('web_andamios.includes.header.js_header')
-<script src="https://kit.fontawesome.com/ce8416f34e.js" crossorigin="anonymous"></script>
-
 <header class="andamios-header" id="navbar">
     {{-- NAVBAR --}}
     <nav class="andamios-nav">
@@ -99,13 +97,13 @@
             <h2 class="supermenu-titulo">PRODUCTOS</h2>
             <div class="supermenu-categorias-contenedor">
                 <section class="supermenu-categoria">
-                    <h3>Tradicionales</h3>
+                    <a href="{{ route('web_tradicionales') }}" style="padding: 0"><h3>Tradicionales</h3></a>
                     <a href="{{ route('web_stp1') }}">Andamio STP-1</a>
                     <a href="{{ route('web_stp2') }}">Andamio STP-2</a>
                     <a href="{{ route('web_stp4') }}">Andamio STP-4 <i class="fa fa-certificate"
                             aria-hidden="true"></i></a>
                     <a href="{{ url('/tienda/andamio-plegable-galvanizado-multiusos-stp-5') }}">Andamio STP-5 </a>
-                      <h3>Banqueteros</h3>
+                     <a href="{{ route('web_banqueteros') }}"><h3>Banqueteros</h3></a>
                     <a href="{{ url('/andamios-ligeros-galvanizados-baqueteros-5-peldanos-SBT1') }}">Andamio
                         SBT-1</a>
                     <a href="{{ url('/andamios-ligeros-galvanizados-baqueteros-4-peldanos-SBT2') }}">Andamio
@@ -116,7 +114,7 @@
                             class="fa fa-certificate" aria-hidden="true"></i></a>
                 </section>
                 <section class="supermenu-categoria">
-                    <h3>Vallas</h3>
+                    <a href="{{ route('web_vallas') }}" style="padding: 0"><h3>Vallas</h3></a>
                     <a href="{{ url('tienda/valla-galvanizada-deportiva-vrs-2-carrera') }}">Valla Metálica VRS-2</a>
                     <a href="{{ url('tienda/valla-metalica-galvanizada-vrt-5-de-2.00m-de-largo-con-senalamiento') }}">Valla Metálica VRT-5</a>
                     <a href="{{ url('tienda/valla-metalica-galvanizada-vrt-6-de-2.00m-de-largo-con-senalamiento') }}">Valla Metálica VRT-6 <i class="fa fa-certificate" aria-hidden="true"></i></a>
@@ -124,7 +122,7 @@
                     <a href="{{ url('tienda/valla-metalica-de-seguridad-ligera-portatil-con-barrera-de-seguridad-de-2-metros') }}">Valla Metálica de 2m</a>
                 </section>
                 <section class="supermenu-categoria">
-                    <h3>Escenarios</h3>
+                    <a href="{{ route('web_escenarios') }}" style="padding: 0"><h3>Escenarios</h3></a>
                     <a href="{{ url('/tienda/tarima-para-escenario') }}">Tarima Para Escenario <i class="fa fa-certificate" aria-hidden="true"></i></a>
                     <a href="{{ url('tienda/andamio-para-tarima-tipo-c-de-60cm') }}">Andamio para tarima TIPO-C</a>
                     <a href="{{ url('tienda/andamio-tijera-tipo-c-para-escenario-de-1m-de-alto') }}">Andamio Tijera TIPO-C</a>
@@ -163,7 +161,7 @@
                     <a href="{{ route('web_longitudinal') }}">Longitudinal</a>
                 </section>
                 <section class="supermenu-categoria">
-                    <h3>Accesorios</h3>
+                    <a href="{{ route('web_accesorios') }}" style="padding: 0"><h3>Accesorios</h3></a>
                     @php
                         $objAccesorios = ProductosTienda::where('categoria', 'accesorio')
                             ->where('post_estatus', 1)

@@ -164,7 +164,7 @@
 
 <div class="sbt6-wrap">
     <div class="sbt6-stage" id="sbt6-stage">
-        <img class="sbt6-img" src="/web/img/andamios/SBT-6/andamio-interactiv.png" alt="Componentes del Andamio Plegable SBT-6">
+        <img class="sbt6-img" src="/web/img/andamios/SBT-6/andamio-interactiv.webp" alt="Componentes del Andamio Plegable SBT-6">
 
         <button class="sbt6-hotspot" style="left:75%;top:18%;" data-color="amber">
             <span class="sbt6-dot"></span>Plataforma

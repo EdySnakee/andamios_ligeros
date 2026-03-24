@@ -10,11 +10,16 @@
 	<meta property="og:site_name" content="Andamios Ligeros | Andamios Galvanizados | Andamios en México" />
 	<meta property="og:description" content="En Andamios Ligeros, nuestra meta es que puedas adquirir andamios seguros, resistentes y 50% más ligeros que cualquier otro. ¡Compra andamios galvanizados fácilmente con nosotros!" />
 	
-	<link rel="stylesheet" href="{{url('web/owl/owlcarousel/assets/owl.carousel.min.css')}}">
-	
-	<link rel="canonical" href="{{url('/')}}">
-	<meta property="og:url" content="{{url('/')}}" />
-    <link rel="stylesheet" href="{{ url('loco/css/bootstrap.css') }}">
+	{{-- owl.carousel.min.css y prod-page.css diferidos: no bloquean el render inicial --}}
+	<link rel="preload" href="{{url('web/owl/owlcarousel/assets/owl.carousel.min.css')}}" as="style"
+	      onload="this.onload=null;this.rel='stylesheet'">
+	<noscript><link rel="stylesheet" href="{{url('web/owl/owlcarousel/assets/owl.carousel.min.css')}}"></noscript>
+
+	<link rel="preload" href="{{url('web/css/prod-page.css')}}" as="style"
+	      onload="this.onload=null;this.rel='stylesheet'">
+	<noscript><link rel="stylesheet" href="{{url('web/css/prod-page.css')}}"></noscript>
+
+	<link rel="stylesheet" href="{{ url('loco/css/bootstrap.css') }}">
 
     <style>
         .col-4, .col-5, .col-7, .col-8 {
@@ -47,7 +52,7 @@
 @stop
 @section('js')
     <script src="{{url('web/owl/owlcarousel/owl.carousel.min.js')}}"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" defer></script>
     @include('web_andamios.includes.scripts_funciones')
     <script>
     $(document).ready(function(){

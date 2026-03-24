@@ -2,7 +2,7 @@
   <div class="container text-center col-12 col-sm-10 col-md-9 col-lg-8 col-xl-7">
     <h3 class="text-center mb-4" style="font-weight:800; color:#1E3A8A;">Nuestro andamio más completo: SBT-6</h3>
 
-    <img src="/web/img/andamios/SBT-6/Andamio-Paquete-imagen-Con-Cotas.png"
+    <img src="/web/img/andamios/SBT-6/Andamio-Paquete-imagen-Con-Cotas.webp"
       alt="Demostración del producto"
       class="producto-img img-fluid mx-auto d-block"
       loading="lazy">

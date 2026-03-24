@@ -9,50 +9,29 @@
                     <div class="gallery__main">
                         <img id="main-image" class="gallery__img" data-aos="fade-up" data-aos-easing="ease-in-sine"
                             src="{{ url('web/img/andamios/andamios-plegables-multiusos-galvanizados.webp') }}"
-                            alt="Imagen principal" />
+                            alt="Imagen principal" loading="lazy" />
                     </div>
                     <div class="gallery__thumbs d-flex justify-content-between">
                         <div class="gallery__thumb">
                             <input type="radio" id="img-1" name="gallery" class="gallery__selector" checked />
-                            <img src="{{ url('web/img/andamios/SBT-6/andamio-SBT-6-1.png') }}" alt="Miniatura 1"
-                                onclick="changeImage('{{ url('web/img/andamios/SBT-6/andamio-SBT-6-1.png') }}', this)" />
+                            <img src="{{ url('web/img/andamios/SBT-6/andamio-SBT-6-1.webp') }}" alt="Miniatura 1" loading="lazy"
+                                onclick="changeImage('{{ url('web/img/andamios/SBT-6/andamio-SBT-6-1.webp') }}', this)" />
                         </div>
                         <div class="gallery__thumb">
                             <input type="radio" id="img-2" name="gallery" class="gallery__selector" />
-                            <img src="{{ url('web/img/andamios/SBT-6/andamio-SBT-6-2.png') }}" alt="Miniatura 2"
-                                onclick="changeImage('{{ url('web/img/andamios/SBT-6/andamio-SBT-6-2.png') }}', this)" />
+                            <img src="{{ url('web/img/andamios/SBT-6/andamio-SBT-6-2.webp') }}" alt="Miniatura 2" loading="lazy"
+                                onclick="changeImage('{{ url('web/img/andamios/SBT-6/andamio-SBT-6-2.webp') }}', this)" />
                         </div>
                         <div class="gallery__thumb">
                             <input type="radio" id="img-3" name="gallery" class="gallery__selector" />
-                            <img src="{{ url('web/img/andamios/SBT-6/andamio-SBT-6-3.png') }}" alt="Miniatura 3"
-                                onclick="changeImage('{{ url('web/img/andamios/SBT-6/andamio-SBT-6-3.png') }}', this)" />
+                            <img src="{{ url('web/img/andamios/SBT-6/andamio-SBT-6-3.webp') }}" alt="Miniatura 3" loading="lazy"
+                                onclick="changeImage('{{ url('web/img/andamios/SBT-6/andamio-SBT-6-3.webp') }}', this)" />
                         </div>
                         <div class="gallery__thumb">
                             <input type="radio" id="img-4" name="gallery" class="gallery__selector" />
-                            <img src="{{ url('web/img/andamios/SBT-6/andamio-SBT-6-4.png') }}" alt="Miniatura 4"
-                                onclick="changeImage('{{ url('web/img/andamios/SBT-6/andamio-SBT-6-4.png') }}', this)" />
+                            <img src="{{ url('web/img/andamios/SBT-6/andamio-SBT-6-4.webp') }}" alt="Miniatura 4" loading="lazy"
+                                onclick="changeImage('{{ url('web/img/andamios/SBT-6/andamio-SBT-6-4.webp') }}', this)" />
                         </div>
-                        <div class="gallery__thumb">
-                            <input type="radio" id="img-1" name="gallery" class="gallery__selector" checked />
-                            <img src="{{ url('web/img/andamios/SBT-6/andamio-SBT-6-1.png') }}" alt="Miniatura 1"
-                                onclick="changeImage('{{ url('web/img/andamios/SBT-6/andamio-SBT-6-1.png') }}', this)" />
-                        </div>
-                        <div class="gallery__thumb">
-                            <input type="radio" id="img-2" name="gallery" class="gallery__selector" />
-                            <img src="{{ url('web/img/andamios/SBT-6/andamio-SBT-6-2.png') }}" alt="Miniatura 2"
-                                onclick="changeImage('{{ url('web/img/andamios/SBT-6/andamio-SBT-6-2.png') }}', this)" />
-                        </div>
-                        <div class="gallery__thumb">
-                            <input type="radio" id="img-3" name="gallery" class="gallery__selector" />
-                            <img src="{{ url('web/img/andamios/SBT-6/andamio-SBT-6-3.png') }}" alt="Miniatura 3"
-                                onclick="changeImage('{{ url('web/img/andamios/SBT-6/andamio-SBT-6-3.png') }}', this)" />
-                        </div>
-                        <div class="gallery__thumb">
-                            <input type="radio" id="img-4" name="gallery" class="gallery__selector" />
-                            <img src="{{ url('web/img/andamios/SBT-6/andamio-SBT-6-4.png') }}" alt="Miniatura 4"
-                                onclick="changeImage('{{ url('web/img/andamios/SBT-6/andamio-SBT-6-4.png') }}', this)" />
-                        </div>
-
                     </div>
                 </section>
             </div>

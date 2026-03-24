@@ -1,4 +1,4 @@
-
+﻿
 <section  class="seccion bg-home" id="inicio">
 	<div class="bg-figuras"></div>
 	<div class="bg-letras"></div>
@@ -7,17 +7,17 @@
 		<div class="col-item-b height100">
 			<div class="text-info intro">
 				<div class="img-fila1">
-					<a href="{{route('web_sbt6')}}"><img src="{{url('web/img/banner/01-andamios-ligeros-plegable-sh.png')}}" alt="Andamio liegero plegable galvanizado SBT-6"></a>
-					<a href="{{route('web_stp2')}}"><img src="{{url('web/img/banner/01-andamios-ligeros-estandar.png')}}" alt="Andamio ligero estandar STP-1"></a>
-					<a href="{{url('/andamios-ligeros-galvanizados-baqueteros-SBT4')}}"><img src="{{url('web/img/banner/02-andamios-ligeros-banqueteros.png')}}" alt="Andamios ligeros banqueteros"></a>
-					<a href="{{route('web_pasarela')}}"><img src="{{url('web/img/banner/04-andamios-ligeros-pasarelas.png')}}" alt="Andamios ligeros tipo pasarela"></a>
-					<a href="{{route('web_longitudinal')}}"><img src="{{url('web/img/banner/05-andamios-ligeros-lonitudinal.png')}}" alt="Andamios ligeros longitudinales"></a>
+					<a href="{{route('web_sbt6')}}"><img src="{{url('web/img/banner/01-andamios-ligeros-plegable-sh.webp')}}" alt="Andamio liegero plegable galvanizado SBT-6"></a>
+					<a href="{{route('web_stp2')}}"><img src="{{url('web/img/banner/01-andamios-ligeros-estandar.webp')}}" alt="Andamio ligero estandar STP-1"></a>
+					<a href="{{url('/andamios-ligeros-galvanizados-baqueteros-SBT4')}}"><img src="{{url('web/img/banner/02-andamios-ligeros-banqueteros.webp')}}" alt="Andamios ligeros banqueteros"></a>
+					<a href="{{route('web_pasarela')}}"><img src="{{url('web/img/banner/04-andamios-ligeros-pasarelas.webp')}}" alt="Andamios ligeros tipo pasarela"></a>
+					<a href="{{route('web_longitudinal')}}"><img src="{{url('web/img/banner/05-andamios-ligeros-lonitudinal.webp')}}" alt="Andamios ligeros longitudinales"></a>
 				</div>
 				<div class="img-fila2">
-					<a href="{{route('web_sbt5')}}"><img src="{{url('web/img/banner/06-andamios-ligeros-Alto3m.png')}}" alt="andamios ligeros galvanizados baqueteros 3 metros SBT5"></a>
-					<a href="{{route('web_pasilleros')}}"><img src="{{url('web/img/banner/07-andamios-ligeros-pasilleros.png')}}" alt="andamios ligeros galvanizados pasilleros"></a>
-					<a href="{{route('web_dobles')}}"><img src="{{url('web/img/banner/08-andamios-ligeros-dobles2x.png')}}" alt="andamios ligeros galvanizados dobles"></a>
-					<a href="{{route('web_plafoneros')}}"><img src="{{url('web/img/banner/09-andamios-ligeros-plafonero.png')}}" alt="andamios ligeros galvanizados plafoneros"></a>
+					<a href="{{route('web_sbt5')}}"><img src="{{url('web/img/banner/06-andamios-ligeros-Alto3m.webp')}}" alt="andamios ligeros galvanizados baqueteros 3 metros SBT5"></a>
+					<a href="{{route('web_pasilleros')}}"><img src="{{url('web/img/banner/07-andamios-ligeros-pasilleros.webp')}}" alt="andamios ligeros galvanizados pasilleros"></a>
+					<a href="{{route('web_dobles')}}"><img src="{{url('web/img/banner/08-andamios-ligeros-dobles2x.webp')}}" alt="andamios ligeros galvanizados dobles"></a>
+					<a href="{{route('web_plafoneros')}}"><img src="{{url('web/img/banner/09-andamios-ligeros-plafonero.webp')}}" alt="andamios ligeros galvanizados plafoneros"></a>
 				</div>
 			</div>
 		</div>
@@ -40,7 +40,7 @@
 		<div class="grid-flex grid-items-4">
 			<div class="item-seguridad">
 				<div class="icono">
-					<img src="{{url('web/img/iconos/icono-galvanizado.svg')}}" alt="Andamios Ligeros totalmente galvanizados">
+					<img src="{{url('web/img/iconos/icono-galvanizado.svg')}}" alt="Andamios Ligeros totalmente galvanizados" loading="lazy">
 				</div>
 				<div class="txt-beneficios">
 					<p>Totalmente <br> Galvanizados</p>
@@ -48,7 +48,7 @@
 			</div>
 			<div class="item-seguridad">
 				<div class="icono">
-					<img src="{{url('web/img/iconos/icono-porcent.svg')}}" alt="Andamios galvanizados 50% más ligeros, 50% más rápido.">
+					<img src="{{url('web/img/iconos/icono-porcent.svg')}}" alt="Andamios galvanizados 50% más ligeros, 50% más rápido." loading="lazy">
 				</div>
 				<div class="txt-beneficios">
 					<p>más ligeros, <br> más rápidos</p>
@@ -56,7 +56,7 @@
 			</div>
 			<div class="item-seguridad">
 				<div class="icono">
-					<img src="{{url('web/img/iconos/icono-seguridad.svg')}}" alt="Andamios ligeros los mas ligeros, mas rapidos, y los MAS SEGURO">
+					<img src="{{url('web/img/iconos/icono-seguridad.svg')}}" alt="Andamios ligeros los mas ligeros, mas rapidos, y los MAS SEGURO" loading="lazy">
 				</div>
 				<div class="txt-beneficios">
 					<p>Los más <br> seguros</p>
@@ -64,7 +64,7 @@
 			</div>
 			<div class="item-seguridad">
 				<div class="icono">
-					<img src="{{url('web/img/iconos/icono-resguardo.svg')}}" alt="Andamios Galvanizados, no requieren mantenimiento ni resguardo.">
+					<img src="{{url('web/img/iconos/icono-resguardo.svg')}}" alt="Andamios Galvanizados, no requieren mantenimiento ni resguardo." loading="lazy">
 				</div>
 				<div class="txt-beneficios">
 					<p>Sin mantenimiento,<br> ni resguardo</p>
@@ -76,28 +76,6 @@
 
 {{-- IMG INTERACTIVA --}}
 @include('web_andamios.productos.banqueteros.sbt6.components.imagen_interactiva.sbt6-explainer')
-
-<!-- Contenedor moderno para tu transmisión -->
-<div style="
-    max-width: 900px;
-    margin: 35px auto;
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-    background: #111;
-    border: 1px solid rgba(255,255,255,0.08);
-">
-  <div style="position:relative;padding-bottom:56.25%;height:0;">
-    <iframe 
-        src="https://www.youtube.com/embed/aPFhPgrYbec?autoplay=1" 
-        frameborder="0" 
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-        allowfullscreen
-        style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;">
-    </iframe>
-  </div>
-</div>
-
 
 {{-- SEPARADOR --}}
 @include('web_andamios.productos.banqueteros.sbt6.components.separador_producto.separador')
@@ -116,7 +94,7 @@
 		  <div class="col-4">
 		  	<div class="cont-img">
 		  		<div class="cont-sombra">
-		  			<img class="img-bienv" src="{{url('web/img/bienvenida_andamios_galvanizados_ligeros.webp')}}" alt="Andamios Galvanizados ligeros">
+		  			<img class="img-bienv" src="{{url('web/img/bienvenida_andamios_galvanizados_ligeros.webp')}}" alt="Andamios Galvanizados ligeros" loading="lazy">
 		  		</div>
 		  	</div>
 		  </div>
@@ -127,7 +105,7 @@
 <div class="seccion-sp">
 	<div class="contenido-fluid fondo-lineas">
   		<div class="cont-img-banner">
-  			<img class="img-banner" src="{{url('web/img/img-banner-andamios-ligeros.webp')}}" alt="Andamios Galvanizados ligeros">
+  			<img class="img-banner" src="{{url('web/img/img-banner-andamios-ligeros.webp')}}" alt="Andamios Galvanizados ligeros" loading="lazy">
   		</div>
 		<div class="cont-absolute">
 			<div class="cont-float">
@@ -143,210 +121,269 @@
 		</div>
 	</div>
 </div>
-<section class="seccion-normal bg-gradient text-justify" id="andamios">
-	<div class="contenido cont-secc-andam">
-		<div class="tit-seccion text-center">
-			<h1>DESCUBRE NUESTROS MODELOS</h1>
-		</div>
-		<div class="owl-carousel" id="carrousel-andamios">
-		  	<div class="item-carrousel">
-				<div class="grid-flex wrapper">
-			  		<div class="col-7">
-			  			<div class="texto-c">
-			  				<h3 class="text-left text-yellow">ANDAMIOS LIGEROS</h3>
-			  				<h2 class="border-title-secc">
-			  					PLEGABLE SBT-6
-			  				</h2>
-					  		<p class="text-justify p-font-s">Nuestros andamios ligeros SBT-6 son fáciles de transportar, gracias a su diseño plegable y su peso reducido. Además, su diseño robusto y seguro garantiza la máxima estabilidad al trabajar en altura, proporcionando la seguridad que necesitas para realizar tu trabajo de manera efectiva.</p>
-					  		<p class="text-justify p-font-s">Descubre más acerca de nuestro producto estrella:</p>
-					  		<div class="botonera-c">
-					  			<a href="{{ url('/andamios-plegables-multiusos-galvanizados') }}" class="btn-slide btn-vermas">Ver más</a>
-					  			<a id="cotizar" href="#" class="btn-slide btn-cotizar-s" data-product="Andamio Plegable SBT-6">Cotizar</a>
-					  		</div>
-			  			</div>
-			  		</div>
-			  		<div class="col-5 imagen-c">
-			  			<img class="owl-img-and" src="{{url('web/img/andamios/andamios-plegables-multiusos-galvanizados.webp')}}" alt="Andamio Plegable SBT-6">
-			  		</div>
-				</div>
-		  	</div>
-		  	<div class="item-carrousel">
-				<div class="grid-flex wrapper">
-			  		<div class="col-7">
-			  			<div class="texto-c">
-			  				<h3 class="text-left text-yellow">ANDAMIOS LIGEROS</h3>
-			  				<h2 class="border-title-secc">
-			  					TRADICIONALES
-			  				</h2>
-					  		<p class="text-justify p-font-s">Ideal para uso convencional desde el más ligero en su tipo y permite trabajar en espacios cerrados, por esto garantiza al trabajador la seguridad de moverse con libertad facilitando el acceso al andamio entre sus peldaños.</p>
-					  		<p class="text-justify p-font-s">Descubre más acerca de nuestros modelos: <br> <b>STP-1</b> y <b>STP-2</b>.</p>
-					  		<div class="botonera-c">
-					  			<a href="{{route('web_tradicionales')}}" class="btn-slide btn-vermas">Ver más</a>
-					  			<a id="cotizar" href="#" class="btn-slide btn-cotizar-s" data-product="Andamios Ligeros Tradicionales">Cotizar</a>
-					  		</div>
-			  			</div>
-			  		</div>
-			  		<div class="col-5 imagen-c">
-			  			<img class="owl-img-and" src="{{url('web/img/carrousel/Andamio-Ligero-Tradicional-Galvanizado.webp')}}" alt="Andamio Ligero Tradicional Galvanizado">
-			  		</div>
-				</div>
-		  	</div>
-		  	<div class="item-carrousel">
-				<div class="grid-flex wrapper">
-			  		<div class="col-7">
-			  			<div class="texto-c">
-			  				<h3 class="text-left text-yellow">ANDAMIOS LIGEROS</h3>
-			  				<h2 class="border-title-secc">
-			  					BANQUETEROS
-			  				</h2>
-					  		<p class="text-justify p-font-s">El banquetero es para espacios pequeños y no se debe apilar más de 5 niveles; si vamos a trabajar en espacios cerrados como pasillos de casas , cubos de escalera o en interiores de inmuebles, el banquetero sería una buena opción.</p>
-					  		<p class="text-justify p-font-s">Descubre más acerca de nuestros modelos: <br> <b>SBT-1</b>, <b>SBT-2</b> y <b>SBT-5</b>.</p>
-					  		<div class="botonera-c">
-					  			<?php /*<a href="#" class="btn-slide btn-vermas">Ver más</a>*/ ?>
-					  			<a id="cotizar" href="#" class="btn-slide btn-cotizar-s" data-product="Andamios Ligeros Banqueteros">Cotizar</a>
-					  		</div>
-			  			</div>
-			  		</div>
-			  		<div class="col-5 imagen-c">
-			  			<img class="owl-img-and" src="{{url('web/img/carrousel/Andamio-Ligero-Banquetero-Galvanizado.webp')}}" alt="Andamio Ligero Galvanizado Banquero">
-			  		</div>
-				</div>
-		  	</div>
-		  	<div class="item-carrousel">
-				<div class="grid-flex wrapper">
-			  		<div class="col-7">
-			  			<div class="texto-c">
-			  				<h3 class="text-left text-yellow">ANDAMIOS LIGEROS</h3>
-			  				<h2 class="border-title-secc">
-			  					PLAFONEROS
-			  				</h2>
-					  		<p class="text-justify p-font-s">Los barandales o andamios tipo plafoneros, son el complemento perfecto para los andamios , ya que te brinda la seguridad de trabajar sobre la plataforma en el nivel mas alto de la torre, esto gracias a los elementos horizontales que la conforman, como son los pasamanos y rodapies.</p>
-					  		<p class="text-justify p-font-s">Descubre más acerca de nuestros modelos: <br> <b>SPL-1</b> y <b>SPL-2</b>.</p>
-					  		<div class="botonera-c">
-					  			<?php /*<a href="#" class="btn-slide btn-vermas">Ver más</a>*/ ?>
-					  			<a id="cotizar" href="#" class="btn-slide btn-cotizar-s" data-product="Andamios Ligeros Plafoneros">Cotizar</a>
-					  		</div>
-			  			</div>
-			  		</div>
-			  		<div class="col-5 imagen-c">
-			  			<img class="owl-img-and" src="{{url('web/img/carrousel/andamio-ligero-galvanizado-barandal.webp')}}" alt="Andamio Ligero Galvanizado Plafonero">
-			  		</div>
-				</div>
-		  	</div>
-		  	<div class="item-carrousel">
-				<div class="grid-flex wrapper">
-			  		<div class="col-7">
-			  			<div class="texto-c">
-			  				<h3 class="text-left text-yellow">ANDAMIOS LIGEROS</h3>
-			  				<h2 class="border-title-secc">
-			  					PASARELA
-			  				</h2>
-					  		<p class="text-justify p-font-s">Andamio Ligero tipo pasarela, constituido con 2 marcos que permiten el transito de peatones a travez de el, creando un puente lo suficientemente seguro y amplio para transitar, se adapta perfectamente con el andamio tradicional, medida estándar. y tiene una capacidad de carga de 500 kg por modulo.</p>
-					  		
-					  		<div class="botonera-c">
-					  			<?php /*<a href="#" class="btn-slide btn-vermas">Ver más</a>*/ ?>
-					  			<a id="cotizar" href="#" class="btn-slide btn-cotizar-s" data-product="Andamios Ligeros PASARELA">Cotizar</a>
-					  		</div>
-			  			</div>
-			  		</div>
-			  		<div class="col-5 imagen-c">
-			  			<img class="owl-img-and" src="{{url('web/img/carrousel/andamios-galvanizados-ligeros-tipo-pasarela.webp')}}" alt="Andamio Ligero Galvanizado Tipo Pasarela">
-			  		</div>
-				</div>
-		  	</div>
-		  	<div class="item-carrousel">
-				<div class="grid-flex wrapper">
-			  		<div class="col-7">
-			  			<div class="texto-c">
-			  				<h3 class="text-left text-yellow">ANDAMIOS LIGEROS</h3>
-			  				<h2 class="border-title-secc">
-			  					DOBLES
-			  				</h2>
-					  		<p class="text-justify p-font-s">Andamio Doble Ancho , Andamio 2X. Ideal para cubrir la mayor cantidad de area y crear una plataforma de trabajo más amplia!  Con sus 5mt2 de area, permite trabajar más rápido sin necesidad de moverlo varias veces. SOPORTA 500 kg</p>
-					  		
-					  		<div class="botonera-c">
-					  			<?php /*<a href="#" class="btn-slide btn-vermas">Ver más</a>*/ ?>
-					  			<a id="cotizar" href="#" class="btn-slide btn-cotizar-s" data-product="Andamios Ligeros DOBLES">Cotizar</a>
-					  		</div>
-			  			</div>
-			  		</div>
-			  		<div class="col-5 imagen-c">
-			  			<img class="owl-img-and" src="{{url('web/img/carrousel/andamio-ligero-galvanizado-doble.webp')}}" alt="Andamio Ligero Tradicional Doble">
-			  		</div>
-				</div>
-		  	</div>
-		  	<div class="item-carrousel">
-				<div class="grid-flex wrapper">
-			  		<div class="col-7">
-			  			<div class="texto-c">
-			  				<h3 class="text-left text-yellow">ANDAMIOS LIGEROS</h3>
-			  				<h2 class="border-title-secc">
-			  					ALTOS
-			  				</h2>
-					  		<p class="text-justify p-font-s">ANDAMIO DE 3MTS, Andamios ligero galvanizado de 3 metros de altura, alcanza mayor altura con una estructura más alta, y menor cantidad de piezas. con sus 7 peldaños permite trabajar en espacios abiertos sin necesidad de apilar varios niveles. Menos empates, mayor rigidez, y mayor altura.</p>
-					  		
-					  		<div class="botonera-c">
-					  			<?php /*<a href="#" class="btn-slide btn-vermas">Ver más</a>*/ ?>
-					  			<a id="cotizar" href="#" class="btn-slide btn-cotizar-s" data-product="Andamios Ligeros Altos">Cotizar</a>
-					  		</div>
-			  			</div>
-			  		</div>
-			  		<div class="col-5 imagen-c">
-			  			<img class="owl-img-and" src="{{url('web/img/carrousel/andamio-ligero-galvanizado-alto.webp')}}" alt="Andamio Ligero Tradicional Alto">
-			  		</div>
-				</div>
-		  	</div>
-		  	<?php /*
-		  	<div class="item-carrousel">
-				<div class="grid-flex wrapper">
-			  		<div class="col-7">
-			  			<div class="texto-c">
-			  				<h3 class="text-left text-yellow">ANDAMIOS LIGEROS</h3>
-			  				<h2 class="border-title-secc">
-			  					PASILLEROS
-			  				</h2>
-					  		<p class="text-justify p-font-s">Andamio pasillero , el más angosto en su tipo, se adapta perfectamente a los espacios más ajustados y con sus peldaños permite subir en el con comodidad y seguridad, sus dimensiones lo hace el más practico para trabajos en interiores.</p>
-					  		<p class="text-justify p-font-s">Descubre más acerca de nuestros modelos: <br> <b>SBT-3</b> y <b>SBT-4</b>.</p>
-					  		<div class="botonera-c">
-					  			<a href="#" class="btn-slide btn-vermas">Ver más</a>
-					  			<a id="cotizar" href="#" class="btn-slide btn-cotizar-s" data-product="Andamios Ligeros Pasilleros">Cotizar</a>
-					  		</div>
-			  			</div>
-			  		</div>
-			  		<div class="col-5 imagen-c">
-			  			<img class="owl-img-and" src="{{url('web/img/carrousel/andamio-ligero-pasillero.webp')}}" alt="Andamio Ligero Galvanizado Pasillero">
-			  		</div>
-				</div>
-		  	</div>
-		  	*/ ?>
-		  	
-		  	<div class="item-carrousel">
-				<div class="grid-flex wrapper">
-			  		<div class="col-7">
-			  			<div class="texto-c">
-			  				<h3 class="text-left text-yellow">ANDAMIOS LIGEROS</h3>
-			  				<h2 class="border-title-secc">
-			  					LONGITUDINALES
-			  				</h2>
-					  		<p class="text-justify p-font-s">Andamio Longitudinal, con sus 4 mts de ancho entre crucetas permite librar cualquier obstáculo en su interior. Constituido por 2 caras de 1.5 m de ancho, y sus crucetas con el doble de largo lo hace el MAS ESTABLE de los andamios. Con opción de manejarlo en 5 o 4 peldaños es ideal para trabajos en espectaculares, instalación de publicitarios y luminarias.</p>
-					  		<p class="text-justify p-font-s">Descubre más acerca de nuestros modelos: <br> <b>SLT-1</b> y <b>SLT-2</b>.</p>
-					  		<div class="botonera-c">
-					  			<?php /*<a href="#" class="btn-slide btn-vermas">Ver más</a>*/ ?>
-					  			<a id="cotizar" href="#" class="btn-slide btn-cotizar-s" data-product="Andamios Ligeros Longitudinales">Cotizar</a>
-					  		</div>
-			  			</div>
-			  		</div>
-			  		<div class="col-5 imagen-c">
-			  			<img class="owl-img-and" src="{{url('web/img/carrousel/andamio-ligero-galvanizado-longitudinal.webp')}}" alt="Andamio Ligero Galvanizado Longitudinal">
-			  		</div>
-				</div>
-		  	</div>
-		</div>
-	</div>
+
+{{-- ──────────────────────────────────────────────────────────────
+     SECCIÓN CATÁLOGO — Modernizada con prod-carousel-*
+     ────────────────────────────────────────────────────────────── --}}
+<section class="prod-carousel-section" id="andamios">
+
+  {{-- Encabezado --}}
+  <div class="prod-carousel-section__header">
+    <p class="prod-carousel-section__eyebrow">Galvanizados · Certificados</p>
+    <h2 class="prod-carousel-section__title">
+      Descubre Nuestros<br><span>Modelos</span>
+    </h2>
+    <div class="prod-carousel-section__accent"></div>
+  </div>
+
+  {{-- Carrusel --}}
+  <div class="prod-carousel-section__track">
+    <div class="owl-carousel" id="carrousel-andamios">
+
+      {{-- ── Slide 1: SBT-6 Plegable ── --}}
+      <div class="prod-carousel-slide prod-carousel-slide--sbt6 item-carrousel">
+        <div class="prod-carousel-slide__media">
+          <div class="prod-carousel-slide__frame">
+            <img class="prod-carousel-slide__img"
+                 src="{{url('web/img/andamios/andamios-plegables-multiusos-galvanizados.webp')}}"
+                 alt="Andamio Plegable SBT-6" loading="lazy">
+            <span class="prod-carousel-slide__model-badge">★ SBT-6</span>
+          </div>
+        </div>
+        <div class="prod-carousel-slide__info">
+          <p class="prod-carousel-slide__label">Andamios Ligeros · Línea Exclusiva</p>
+          <h3 class="prod-carousel-slide__title">Plegable <span>SBT-6</span></h3>
+          <div class="prod-carousel-slide__divider"></div>
+          <p class="prod-carousel-slide__desc">
+            Nuestros andamios ligeros SBT-6 son fáciles de transportar gracias a su
+            diseño plegable y peso reducido. Diseño robusto y seguro para trabajar en
+            altura con máxima estabilidad.
+          </p>
+          <div class="prod-carousel-slide__specs">
+            <span class="prod-spec-chip"><i class="fa fa-check-circle"></i> Plegable</span>
+            <span class="prod-spec-chip"><i class="fa fa-check-circle"></i> 500 kg</span>
+            <span class="prod-spec-chip"><i class="fa fa-check-circle"></i> Galvanizado</span>
+          </div>
+          <div class="prod-carousel-slide__btns">
+            <a href="{{ url('/andamios-plegables-multiusos-galvanizados') }}" class="prod-btn prod-btn--outline">
+              <i class="fa fa-file-text-o"></i> Ver más
+            </a>
+            <a id="cotizar" href="#" class="prod-btn prod-btn--primary btn-cotizar-s"
+               data-product="Andamio Plegable SBT-6">
+              <i class="fa fa-comments"></i> Cotizar
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {{-- ── Slide 2: Tradicionales ── --}}
+      <div class="prod-carousel-slide item-carrousel">
+        <div class="prod-carousel-slide__media">
+          <div class="prod-carousel-slide__frame">
+            <img class="prod-carousel-slide__img"
+                 src="{{url('web/img/carrousel/Andamio-Ligero-Tradicional-Galvanizado.webp')}}"
+                 alt="Andamio Ligero Tradicional Galvanizado" loading="lazy">
+            <span class="prod-carousel-slide__model-badge">STP</span>
+          </div>
+        </div>
+        <div class="prod-carousel-slide__info">
+          <p class="prod-carousel-slide__label">Andamios Ligeros · Uso Convencional</p>
+          <h3 class="prod-carousel-slide__title"><span>Tradicionales</span></h3>
+          <div class="prod-carousel-slide__divider"></div>
+          <p class="prod-carousel-slide__desc">
+            El más ligero en su tipo. Permite trabajar en espacios cerrados garantizando
+            libertad de movimiento y fácil acceso entre peldaños. Modelos
+            <strong style="color:#ffbb01">STP-1</strong> y <strong style="color:#ffbb01">STP-2</strong>.
+          </p>
+          <div class="prod-carousel-slide__specs">
+            <span class="prod-spec-chip"><i class="fa fa-check-circle"></i> 4–5 Peldaños</span>
+            <span class="prod-spec-chip"><i class="fa fa-check-circle"></i> 500 kg</span>
+            <span class="prod-spec-chip"><i class="fa fa-check-circle"></i> Galvanizado</span>
+          </div>
+          <div class="prod-carousel-slide__btns">
+            <a href="{{route('web_tradicionales')}}" class="prod-btn prod-btn--outline">
+              <i class="fa fa-file-text-o"></i> Ver más
+            </a>
+            <a id="cotizar" href="#" class="prod-btn prod-btn--primary btn-cotizar-s"
+               data-product="Andamios Ligeros Tradicionales">
+              <i class="fa fa-comments"></i> Cotizar
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {{-- ── Slide 3: Banqueteros ── --}}
+      <div class="prod-carousel-slide item-carrousel">
+        <div class="prod-carousel-slide__media">
+          <div class="prod-carousel-slide__frame">
+            <img class="prod-carousel-slide__img"
+                 src="{{url('web/img/carrousel/Andamio-Ligero-Banquetero-Galvanizado.webp')}}"
+                 alt="Andamio Ligero Galvanizado Banquetero" loading="lazy">
+            <span class="prod-carousel-slide__model-badge">SBT</span>
+          </div>
+        </div>
+        <div class="prod-carousel-slide__info">
+          <p class="prod-carousel-slide__label">Andamios Ligeros · Espacios Reducidos</p>
+          <h3 class="prod-carousel-slide__title"><span>Banqueteros</span></h3>
+          <div class="prod-carousel-slide__divider"></div>
+          <p class="prod-carousel-slide__desc">
+            Ideal para espacios pequeños y trabajos en interior. No se debe apilar más
+            de 5 niveles. Modelos <strong style="color:#ffbb01">SBT-1</strong>,
+            <strong style="color:#ffbb01">SBT-2</strong>, <strong style="color:#ffbb01">SBT-5</strong>
+            y <strong style="color:#ffbb01">SBT-6</strong>.
+          </p>
+          <div class="prod-carousel-slide__specs">
+            <span class="prod-spec-chip"><i class="fa fa-check-circle"></i> Interior</span>
+            <span class="prod-spec-chip"><i class="fa fa-check-circle"></i> 500 kg</span>
+            <span class="prod-spec-chip"><i class="fa fa-check-circle"></i> Galvanizado</span>
+          </div>
+          <div class="prod-carousel-slide__btns">
+            <a href="{{route('web_banqueteros')}}" class="prod-btn prod-btn--outline">
+              <i class="fa fa-file-text-o"></i> Ver más
+            </a>
+            <a id="cotizar" href="#" class="prod-btn prod-btn--primary btn-cotizar-s"
+               data-product="Andamios Ligeros Banqueteros">
+              <i class="fa fa-comments"></i> Cotizar
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {{-- ── Slide 4: Plafoneros ── --}}
+      <div class="prod-carousel-slide item-carrousel">
+        <div class="prod-carousel-slide__media">
+          <div class="prod-carousel-slide__frame">
+            <img class="prod-carousel-slide__img"
+                 src="{{url('web/img/carrousel/andamio-ligero-galvanizado-barandal.webp')}}"
+                 alt="Andamio Ligero Galvanizado Plafonero" loading="lazy">
+            <span class="prod-carousel-slide__model-badge">SPL</span>
+          </div>
+        </div>
+        <div class="prod-carousel-slide__info">
+          <p class="prod-carousel-slide__label">Andamios Ligeros · Seguridad en Plataforma</p>
+          <h3 class="prod-carousel-slide__title"><span>Plafoneros</span></h3>
+          <div class="prod-carousel-slide__divider"></div>
+          <p class="prod-carousel-slide__desc">
+            Complemento perfecto para trabajar sobre la plataforma en el nivel más alto.
+            Pasamanos y rodapiés integrados para máxima seguridad.
+            Modelos <strong style="color:#ffbb01">SPL-1</strong> y <strong style="color:#ffbb01">SPL-2</strong>.
+          </p>
+          <div class="prod-carousel-slide__specs">
+            <span class="prod-spec-chip"><i class="fa fa-check-circle"></i> Pasamanos</span>
+            <span class="prod-spec-chip"><i class="fa fa-check-circle"></i> Rodapiés</span>
+            <span class="prod-spec-chip"><i class="fa fa-check-circle"></i> Galvanizado</span>
+          </div>
+          <div class="prod-carousel-slide__btns">
+            <a id="cotizar" href="#" class="prod-btn prod-btn--primary btn-cotizar-s"
+               data-product="Andamios Ligeros Plafoneros">
+              <i class="fa fa-comments"></i> Cotizar
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {{-- ── Slide 5: Pasarela ── --}}
+      <div class="prod-carousel-slide item-carrousel">
+        <div class="prod-carousel-slide__media">
+          <div class="prod-carousel-slide__frame">
+            <img class="prod-carousel-slide__img"
+                 src="{{url('web/img/carrousel/andamios-galvanizados-ligeros-tipo-pasarela.webp')}}"
+                 alt="Andamio Ligero Galvanizado Tipo Pasarela" loading="lazy">
+            <span class="prod-carousel-slide__model-badge">Pasarela</span>
+          </div>
+        </div>
+        <div class="prod-carousel-slide__info">
+          <p class="prod-carousel-slide__label">Andamios Ligeros · Tránsito Peatonal</p>
+          <h3 class="prod-carousel-slide__title"><span>Pasarela</span></h3>
+          <div class="prod-carousel-slide__divider"></div>
+          <p class="prod-carousel-slide__desc">
+            2 marcos que crean un puente seguro y amplio para el tránsito de peatones.
+            Compatible con el andamio tradicional estándar. Capacidad de 500 kg por módulo.
+          </p>
+          <div class="prod-carousel-slide__specs">
+            <span class="prod-spec-chip"><i class="fa fa-check-circle"></i> Puente peatonal</span>
+            <span class="prod-spec-chip"><i class="fa fa-check-circle"></i> 500 kg</span>
+            <span class="prod-spec-chip"><i class="fa fa-check-circle"></i> Galvanizado</span>
+          </div>
+          <div class="prod-carousel-slide__btns">
+            <a id="cotizar" href="#" class="prod-btn prod-btn--primary btn-cotizar-s"
+               data-product="Andamios Ligeros PASARELA">
+              <i class="fa fa-comments"></i> Cotizar
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {{-- ── Slide 6: Dobles ── --}}
+      <div class="prod-carousel-slide item-carrousel">
+        <div class="prod-carousel-slide__media">
+          <div class="prod-carousel-slide__frame">
+            <img class="prod-carousel-slide__img"
+                 src="{{url('web/img/carrousel/andamio-ligero-galvanizado-doble.webp')}}"
+                 alt="Andamio Ligero Tradicional Doble" loading="lazy">
+            <span class="prod-carousel-slide__model-badge">Doble 2X</span>
+          </div>
+        </div>
+        <div class="prod-carousel-slide__info">
+          <p class="prod-carousel-slide__label">Andamios Ligeros · Mayor Cobertura</p>
+          <h3 class="prod-carousel-slide__title"><span>Dobles</span></h3>
+          <div class="prod-carousel-slide__divider"></div>
+          <p class="prod-carousel-slide__desc">
+            Andamio doble ancho 2X. Con sus 5 m² de área permite trabajar más rápido
+            sin moverlo varias veces. Ideal para cubrir la mayor cantidad de área.
+            Soporta 500 kg.
+          </p>
+          <div class="prod-carousel-slide__specs">
+            <span class="prod-spec-chip"><i class="fa fa-check-circle"></i> 5 m² área</span>
+            <span class="prod-spec-chip"><i class="fa fa-check-circle"></i> 500 kg</span>
+            <span class="prod-spec-chip"><i class="fa fa-check-circle"></i> Galvanizado</span>
+          </div>
+          <div class="prod-carousel-slide__btns">
+            <a id="cotizar" href="#" class="prod-btn prod-btn--primary btn-cotizar-s"
+               data-product="Andamios Ligeros DOBLES">
+              <i class="fa fa-comments"></i> Cotizar
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {{-- ── Slide 7: Longitudinales ── --}}
+      <div class="prod-carousel-slide item-carrousel">
+        <div class="prod-carousel-slide__media">
+          <div class="prod-carousel-slide__frame">
+            <img class="prod-carousel-slide__img"
+                 src="{{url('web/img/carrousel/andamio-ligero-galvanizado-longitudinal.webp')}}"
+                 alt="Andamio Ligero Galvanizado Longitudinal" loading="lazy">
+            <span class="prod-carousel-slide__model-badge">SLT</span>
+          </div>
+        </div>
+        <div class="prod-carousel-slide__info">
+          <p class="prod-carousel-slide__label">Andamios Ligeros · Alta Estabilidad</p>
+          <h3 class="prod-carousel-slide__title"><span>Longitudinales</span></h3>
+          <div class="prod-carousel-slide__divider"></div>
+          <p class="prod-carousel-slide__desc">
+            4 mts entre crucetas para librar cualquier obstáculo. El MÁS ESTABLE de
+            los andamios. Ideal para espectaculares, publicitarios y luminarias.
+            Modelos <strong style="color:#ffbb01">SLT-1</strong> y <strong style="color:#ffbb01">SLT-2</strong>.
+          </p>
+          <div class="prod-carousel-slide__specs">
+            <span class="prod-spec-chip"><i class="fa fa-check-circle"></i> 4 m crucetas</span>
+            <span class="prod-spec-chip"><i class="fa fa-check-circle"></i> 500 kg</span>
+            <span class="prod-spec-chip"><i class="fa fa-check-circle"></i> Galvanizado</span>
+          </div>
+          <div class="prod-carousel-slide__btns">
+            <a id="cotizar" href="#" class="prod-btn prod-btn--primary btn-cotizar-s"
+               data-product="Andamios Ligeros Longitudinales">
+              <i class="fa fa-comments"></i> Cotizar
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>{{-- /owl-carousel --}}
+  </div>{{-- /track --}}
+
 </section>
-
-
-
 
 {{-- SEPARADOR CON PADRE--}}
 <div style="margin-top: -40px; margin-bottom: 40px;">
@@ -366,32 +403,32 @@
 			<h1>NUESTROS CLIENTES</h1>
 		</div>
 		<div class="owl-carousel" id="brand-logos">
-            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-3M.png')}}" alt="Cliente 3M" /></div>
-            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Abitat.png')}}" alt="Cliente Abitat" /></div>
-            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-AKRA.png')}}" alt="Cliente AKRA" /></div>
-            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Anahuac-Organizacion-Constructora.png')}}" alt="Cliente Anahuac Organizacion Constructora" /></div>
-            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-AUDI.png')}}" alt="Cliente AUDI" /></div>
-            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Autopistas-Michoacan.png')}}" alt="CCliente Autopistas Michoacan" /></div>
-            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-CEMEX.png')}}" alt="Cliente CEMEX" /></div>
-            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-CIMESA.png')}}" alt="Cliente CIMESA" /></div>
-            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Constructora-Anglo.png')}}" alt="Cliente Constructora Anglo" /></div>
-            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Constructora-CHUFANI.png')}}" alt="Cliente Constructora CHUFANI" /></div>
-            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Freyssinet.png')}}" alt="Cliente Freyssinet" /></div>
-            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-FUJITA.png')}}" alt="Cliente FUJITA" /></div>
-            <div class="item-cli"><img src="{{url('web/img/clientes/CLiente-GIM.png')}}" alt="CLiente GIM" /></div>
-            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Grupo-Copri.png')}}" alt="Cliente Grupo Copri" /></div>
-            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Grupo-DAGS.png')}}" alt="Cliente Grupo DAGS" /></div>
-            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Grupo-R.png')}}" alt="Cliente Grupo R" /></div>
-            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Hazama.png')}}" alt="Cliente Hazama" /></div>
-            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-ICA.png')}}" alt="Cliente ICA" /></div>
-            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Kepler.png')}}" alt="Cliente Kepler" /></div>
-            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Lackma-Constructora.png')}}" alt="Cliente Lackma Constructora" /></div>
-            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Metcon.png')}}" alt="Cliente Metcon" /></div>
-            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Pladis-Proyectos-Integrales.png')}}" alt="Cliente Pladis Proyectos Integrales" /></div>
-            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Postensa.png')}}" alt="Cliente Postensa" /></div>
-            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Saipem.png')}}" alt="Cliente Saipem" /></div>
-            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Vidrios-y-Cristales-Ontiveros.png')}}" alt="Cliente Vidrios y Cristales Ontiveros" /></div>
-            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Ximetria.png')}}" alt="Cliente Ximetria" /></div>
+                        <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-3M.png')}}" alt="Cliente 3M" loading="lazy" /></div>
+            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Abitat.png')}}" alt="Cliente Abitat" loading="lazy" /></div>
+            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-AKRA.png')}}" alt="Cliente AKRA" loading="lazy" /></div>
+            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Anahuac-Organizacion-Constructora.png')}}" alt="Cliente Anahuac Organizacion Constructora" loading="lazy" /></div>
+            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-AUDI.png')}}" alt="Cliente AUDI" loading="lazy" /></div>
+            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Autopistas-Michoacan.png')}}" alt="CCliente Autopistas Michoacan" loading="lazy" /></div>
+            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-CEMEX.png')}}" alt="Cliente CEMEX" loading="lazy" /></div>
+            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-CIMESA.png')}}" alt="Cliente CIMESA" loading="lazy" /></div>
+            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Constructora-Anglo.png')}}" alt="Cliente Constructora Anglo" loading="lazy" /></div>
+            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Constructora-CHUFANI.png')}}" alt="Cliente Constructora CHUFANI" loading="lazy" /></div>
+            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Freyssinet.png')}}" alt="Cliente Freyssinet" loading="lazy" /></div>
+            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-FUJITA.png')}}" alt="Cliente FUJITA" loading="lazy" /></div>
+            <div class="item-cli"><img src="{{url('web/img/clientes/CLiente-GIM.png')}}" alt="CLiente GIM" loading="lazy" /></div>
+            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Grupo-Copri.png')}}" alt="Cliente Grupo Copri" loading="lazy" /></div>
+            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Grupo-DAGS.png')}}" alt="Cliente Grupo DAGS" loading="lazy" /></div>
+            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Grupo-R.png')}}" alt="Cliente Grupo R" loading="lazy" /></div>
+            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Hazama.png')}}" alt="Cliente Hazama" loading="lazy" /></div>
+            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-ICA.png')}}" alt="Cliente ICA" loading="lazy" /></div>
+            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Kepler.png')}}" alt="Cliente Kepler" loading="lazy" /></div>
+            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Lackma-Constructora.png')}}" alt="Cliente Lackma Constructora" loading="lazy" /></div>
+            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Metcon.png')}}" alt="Cliente Metcon" loading="lazy" /></div>
+            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Pladis-Proyectos-Integrales.png')}}" alt="Cliente Pladis Proyectos Integrales" loading="lazy" /></div>
+            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Postensa.png')}}" alt="Cliente Postensa" loading="lazy" /></div>
+            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Saipem.png')}}" alt="Cliente Saipem" loading="lazy" /></div>
+            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Vidrios-y-Cristales-Ontiveros.png')}}" alt="Cliente Vidrios y Cristales Ontiveros" loading="lazy" /></div>
+            <div class="item-cli"><img src="{{url('web/img/clientes/Cliente-Ximetria.png')}}" alt="Cliente Ximetria" loading="lazy" /></div>
         </div>
 	</div>
 </section>
