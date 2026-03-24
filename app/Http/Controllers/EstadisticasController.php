@@ -30,6 +30,7 @@ class EstadisticasController extends Controller
 
         $totalIVA     = $ventas->sum('iva');
         $totalEnvios  = $ventas->sum('envio');
+        $totalEnviosPaqueteria = $ventas->sum('envio_paqueteria');
 
         $totalNeto = $totalVentas - $totalIVA - $totalEnvios;
 
@@ -38,7 +39,8 @@ class EstadisticasController extends Controller
         $totalCotizaciones = number_format($totalCotizaciones, 2);
         $promedioVentas    = number_format($promedioVentas, 2);
         $totalIVA          = number_format($totalIVA, 2);
-        $totalEnvios       = number_format($totalEnvios, 2);
+        $totalEnvios       = number_format($totalEnvios, 0);
+        $totalEnviosPaqueteria = number_format($totalEnviosPaqueteria, 0);
         $totalNeto         = number_format($totalNeto, 2);
 
 
@@ -56,7 +58,8 @@ class EstadisticasController extends Controller
                 'promedioVentas',
                 'vendedoresPrin',
                 'totalIVA',
-                'totalEnvios'
+                'totalEnvios',
+                'totalEnviosPaqueteria'
             )
         );
     }
@@ -189,11 +192,12 @@ class EstadisticasController extends Controller
                         // Nuevos agregados
                         $totalIVA    = (float) $qVentas->sum('iva');
                         $totalEnvios = (float) $qVentas->sum('envio');
+                        $totalEnviosPaqueteria = (float) $qVentas->sum('envio_paqueteria');
                         $numCotizaciones = (int) $qCotizaciones->count();
                         $totalCotizaciones = (float) $qCotizaciones->sum('total');
 
                         // Neto = total - iva - envio
-                        $totalNeto = $totalVentas - $totalIVA - $totalEnvios;
+                        $totalNeto = $totalVentas - $totalIVA - $totalEnvios - $totalEnviosPaqueteria;
 
                         // Vendedores filtrados
                         $vendedoresPrin = $this->getVendedoresPrin($fechaInicio, $fechaFin);
@@ -206,11 +210,12 @@ class EstadisticasController extends Controller
 
                             'numCotizaciones' => $numCotizaciones,
                             'numeroVentas'   => $numeroVentas,
-                            
+
                             'promedioVentas' => number_format($promedioVentas, 2),
 
                             'totalIVA'       => number_format($totalIVA, 2),
                             'totalEnvios'    => number_format($totalEnvios, 2),
+                            'totalEnviosPaqueteria' => number_format($totalEnviosPaqueteria, 2),
                             'totalNeto'      => number_format($totalNeto, 2),
 
                             'vendedoresPrin' => $vendedoresPrin,
